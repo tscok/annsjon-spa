@@ -9,11 +9,11 @@ Website for Lake Ånnsjön Bird Observatory (annsjon.org): a mostly static, text
 ## Commands
 
 - `npm run dev`: start the Vite dev server and open the browser
-- `npm run prod`: production build to `dist/`
+- `npm run prod`: typecheck, then production build to `dist/` (a type error fails the build)
 - `npm run preview`: serve the built `dist/`
 - `npx tsc --noEmit`: typecheck (`strict`, `noUnusedLocals`, `noUnusedParameters`)
 
-There are no tests or linter. To verify a change, run the typecheck and a production build.
+There are no tests or linter. To verify a change, run `npm run prod`. The typecheck does not cover `.mdx` files, so check MDX changes in the browser.
 
 Import from the app root with the `app/` alias (for example `import { H2 } from 'app/ui/text/heading'`). It is configured in both `vite.config.js` and `tsconfig.json`.
 
@@ -29,7 +29,7 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 
 **Navigation is separate from content.** Menu and breadcrumb entries are listed by hand in `app/utils/use-routes.ts`. Adding an MDX page does not add it to the menu.
 
-**UI strings (i18n):** dictionaries are in `app/i18n/dicts/{en,sv}.json`, grouped into namespaces (`pages`, `startpage`, `form`, ...). The keys are typed in `app/i18n/types.ts`. To add a string, add the key to `types.ts` **and** to both JSON files. Use it with `const t = useDictionary('namespace'); t('key')`, or with `<Translate namespace=... i18nKey=... />`. A missing translation renders the key itself.
+**UI strings (i18n):** dictionaries are in `app/i18n/dicts/{en,sv}.json`, grouped into namespaces (`pages`, `startpage`, `form`, ...). The `Dictionary` type in `app/i18n/types.ts` is derived from `sv.json`, which is the source of truth for keys, and `en.json` is type-checked against it in `provider.tsx`. To add a string, add the key to both JSON files. A key missing from `en.json` or an unknown key passed to `t()` is a type error. Use it with `const t = useDictionary('namespace'); t('key')`, or with `<Translate namespace=... i18nKey=... />`. A missing translation renders the key itself.
 
 **Start page** (`app/startpage/`): sections are composed in `startpage.tsx`. The intro text is MDX (`sections/mdx/intro-<locale>.mdx`). The events list in `sections/intro.tsx` picks entries from `app/data/events.ts` and translates their titles. `app/utils/dates.ts` (`isHistory`/`isOngoing`) uses the dates to style past and ongoing events.
 
