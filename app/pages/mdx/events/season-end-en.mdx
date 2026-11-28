@@ -1,8 +1,9 @@
 import { CalendarDates } from 'app/ui/misc/calendar-dates'
+import { events } from 'app/data/events'
 
 ## Late Summer Week ☀️🍂
 
-<CalendarDates from="2024-09-01" to="2024-09-07" withIcon />
+<CalendarDates {...events.seasonEnd.date} withIcon />
 
 **Only for members of the association.**
 

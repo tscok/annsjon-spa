@@ -1,8 +1,9 @@
 import { CalendarDates } from 'app/ui/misc/calendar-dates'
+import { events } from 'app/data/events'
 
 ## Sensommar&shy;vecka ☀️🍂
 
-<CalendarDates from="2024-09-01" to="2024-09-07" withIcon />
+<CalendarDates {...events.seasonEnd.date} withIcon />
 
 **Endast för medlemmar i föreningen.**
 

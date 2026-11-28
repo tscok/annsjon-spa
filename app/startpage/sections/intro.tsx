@@ -3,6 +3,7 @@ import Box from '@mui/material/Box'
 import Grid from '@mui/material/Unstable_Grid2'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
+import { events } from 'app/data/events'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { useLanguage } from 'app/language/use-language'
 import { PageSection } from 'app/ui/layout/page-section'
@@ -20,23 +21,11 @@ export const Intro = () => {
   const fileName = `./mdx/intro-${language.locale}.mdx`
   const Content = dynamic(mdx[fileName])
 
-  const events: EventItemProps[] = [
-    {
-      date: { from: '2026-06-06' },
-      title: t('event.open-house'),
-      href: '/events/open-house',
-    },
-    {
-      date: { from: '2026-06-01', to: '2026-06-15' },
-      title: t('event.survey'),
-      href: '/projects/surveys',
-    },
-    {
-      date: { from: '2026-06-30', to: '2026-09-15' },
-      title: t('event.ringing'),
-      href: '/projects/ringing',
-    },
-  ]
+  const startpageEvents: EventItemProps[] = [
+    events.openHouse,
+    events.survey,
+    events.ringing,
+  ].map((event) => ({ ...event, title: t(event.title) }))
 
   return (
     <PageSection>
@@ -63,7 +52,7 @@ export const Intro = () => {
               </ListItem>
             }
           >
-            {events.map((event) => (
+            {startpageEvents.map((event) => (
               <EventItem key={event.title} {...event} />
             ))}
           </List>
