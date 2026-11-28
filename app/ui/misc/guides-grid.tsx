@@ -1,5 +1,6 @@
 import Grid from '@mui/material/Unstable_Grid2'
-import { useGuides, GuideName } from 'app/utils/use-guides'
+import { GuideName } from 'app/data/guides'
+import { useGuides } from 'app/utils/use-guides'
 import { MediaCard } from './media-card'
 
 export const GuidesGrid = ({ exclude }: { exclude?: GuideName }) => {

@@ -16,7 +16,7 @@ import {
 } from 'app/ui/form'
 import { H2 } from 'app/ui/text/heading'
 import { Span } from 'app/ui/text/span'
-import { nationalities } from './nationalities'
+import { nationalities } from 'app/data/nationalities'
 import { FormState } from './form-state'
 
 export const Form = () => {
