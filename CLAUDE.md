@@ -1,0 +1,48 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Website for Lake Ånnsjön Bird Observatory (annsjon.org): a mostly static, text-heavy React SPA built with Vite, MDX, MUI (styled with Emotion) and TypeScript. The site is bilingual, Swedish (`sv`, the default) and English (`en`).
+
+## Commands
+
+- `npm run dev`: start the Vite dev server and open the browser
+- `npm run prod`: production build to `dist/`
+- `npm run preview`: serve the built `dist/`
+- `npx tsc --noEmit`: typecheck (`strict`, `noUnusedLocals`, `noUnusedParameters`)
+
+There are no tests or linter. To verify a change, run the typecheck and a production build.
+
+Import from the app root with the `app/` alias (for example `import { H2 } from 'app/ui/text/heading'`). It is configured in both `vite.config.js` and `tsconfig.json`.
+
+## Architecture
+
+**Provider chain** (`app/main.tsx`): `LanguageProvider` → `I18nProvider` → `ThemeProvider` → `Router`. The locale is stored in localStorage only after the user accepts the cookie banner (`enableCookies`). Otherwise it falls back to `sv`.
+
+**Content pages are MDX resolved by URL.** `app/router.tsx` has explicit routes only for `/` (the start page) and the volunteer application form. Every other path hits the `/*` catch-all, `app/pages/page.tsx`, which loads `app/pages/mdx/<pathname>-<locale>.mdx` through `import.meta.glob`. When no file matches, it falls back to `not-found-<locale>.mdx`. So:
+- A page at `/projects/ringing` is `app/pages/mdx/projects/ringing-sv.mdx` plus `ringing-en.mdx`.
+- **Every page needs both `-sv.mdx` and `-en.mdx` files.** A missing locale shows the not-found page in that language.
+- MDX files import React components directly (`app/ui/image`, `app/ui/misc/*`, and so on). Markdown elements (h2–h5, p, a, hr, blockquote) are mapped to themed components in `app/ui/mdx.ts`.
+- Some pages exist without a navigation entry (for example `events/*` and `cookies`) and are reached through links.
+
+**Navigation is separate from content.** Menu and breadcrumb entries are listed by hand in `app/utils/use-routes.ts`. Adding an MDX page does not add it to the menu.
+
+**UI strings (i18n):** dictionaries are in `app/i18n/dicts/{en,sv}.json`, grouped into namespaces (`pages`, `startpage`, `form`, ...). The keys are typed in `app/i18n/types.ts`. To add a string, add the key to `types.ts` **and** to both JSON files. Use it with `const t = useDictionary('namespace'); t('key')`, or with `<Translate namespace=... i18nKey=... />`. A missing translation renders the key itself.
+
+**Start page** (`app/startpage/`): sections are composed in `startpage.tsx`. The intro text is MDX (`sections/mdx/intro-<locale>.mdx`). The events list in `sections/intro.tsx` is a hardcoded array of `{ date: { from, to? }, title, href }` entries. `app/utils/dates.ts` (`isHistory`/`isOngoing`) uses these dates to style past and ongoing events.
+
+**Guides and projects cards** come from data arrays in `app/utils/use-guides.ts` and `use-projects.ts`, with card text taken from the `startpage` dictionary.
+
+**Volunteer application form** (`app/pages/volunteer/`): it uses a small custom form context (`app/form/`: provider, `use-form`) and MUI X date pickers (dayjs adapter, set up in `date-provider.tsx`). It submits `FormData` by POST to `/service.php` (`app/api/form-client.ts`), a server-side endpoint that is **not in this repo** and is unavailable in local dev.
+
+**Static assets:** images go in `public/images/`, downloadable files in `public/download/`. Reference them with absolute paths (`/images/...`). SVGs imported as components use the `?react` suffix (vite-plugin-svgr).
+
+## Recurring content updates
+
+Each season, event dates are changed in several places that must stay in sync:
+- the `events` array in `app/startpage/sections/intro.tsx`
+- the date text in the matching event MDX pages (such as `app/pages/mdx/events/open-house-{sv,en}.mdx`) and in project pages (`projects/surveys`, `projects/ringing`)
+
+Always edit the `sv` and `en` versions of content together.
