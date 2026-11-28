@@ -16,9 +16,7 @@ export default defineConfig({
       enforce: 'pre',
       ...mdx({ remarkPlugins: [remarkGfm] }),
     },
-    react({
-      jsxImportSource: '@emotion/react',
-    }),
+    react(),
     svgr({
       include: '**/*.svg?react',
       exclude: '',
