@@ -23,9 +23,4 @@ export const events = {
     title: 'event.ringing',
     href: '/projects/ringing',
   },
-  seasonEnd: {
-    date: { from: '2024-09-01', to: '2024-09-07' },
-    title: 'event.season-end',
-    href: '/events/season-end',
-  },
 } satisfies Record<string, EventData>
