@@ -23,9 +23,9 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 
 **Content pages are MDX resolved by URL.** `app/router.tsx` has explicit routes only for `/` (the start page) and the volunteer application form. Every other path hits the `/*` catch-all, `app/pages/page.tsx`, which loads `app/pages/mdx/<pathname>-<locale>.mdx` through `import.meta.glob`. When no file matches, it falls back to `not-found-<locale>.mdx`. So:
 - A page at `/projects/ringing` is `app/pages/mdx/projects/ringing-sv.mdx` plus `ringing-en.mdx`.
-- **Pages normally need both `-sv.mdx` and `-en.mdx` files.** A missing locale shows the not-found page in that language. Currently `reports/press-release` and the Great Snipe year reports (`projects/great-snipe/2004`–`2009`) exist only in Swedish.
+- **Pages normally need both `-sv.mdx` and `-en.mdx` files.** A missing locale shows the not-found page in that language.
 - MDX files import React components directly (`app/ui/image`, `app/ui/misc/*`, and so on). Markdown elements (h2–h5, p, a, hr, blockquote) are mapped to themed components in `app/ui/mdx.ts`.
-- Some pages exist without a navigation entry (for example `events/*` and `cookies`) and are reached through links.
+- Some pages exist without a navigation entry (for example `events/*` and `cookies`) and are reached through links. The Great Snipe year reports (`projects/great-snipe/2004`–`2009`) are deliberately not linked from anywhere, because of the gap in reports since 2009, but are kept for anyone arriving by URL. Don't remove them.
 
 **Navigation is separate from content.** Menu and breadcrumb entries are listed by hand in `app/utils/use-routes.ts`. Adding an MDX page does not add it to the menu.
 
