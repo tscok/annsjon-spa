@@ -11,12 +11,6 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Build checks
 
-- **Fail the build on broken content.** Add a small Node script, run in `npm run prod` before `tsc`, that checks:
-  - every `-sv.mdx` page has an `-en.mdx` twin, and the other way round
-  - every path in `app/hooks/use-routes.ts` and the `to`/`href` fields in `app/data/` matches an MDX file or a route in `app/router.tsx`
-  - internal links in MDX files (`](/...)`) point to existing pages, and `/download/...` and `/images/...` links point to files in `public/`
-
-  Today any of these mistakes silently shows the not-found page.
 - **Add a smoke test that runs the app in a browser.** There are no tests, and the typecheck doesn't cover MDX, so changes to routing, links or the language switch have to be clicked through by hand. A small Playwright script against `npm run preview` could visit every route in both languages, switch language on a deep page, and fail on console errors or the not-found page. This would also let Claude check its own changes.
 
 ## Dependencies

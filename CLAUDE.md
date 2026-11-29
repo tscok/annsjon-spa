@@ -9,11 +9,12 @@ Website for Lake Ånnsjön Bird Observatory (annsjon.org): a mostly static, text
 ## Commands
 
 - `npm run dev`: start the Vite dev server and open the browser
-- `npm run prod`: typecheck, then production build to `dist/` (a type error fails the build)
+- `npm run prod`: content check, typecheck, then production build to `dist/` (any failure stops the build)
+- `npm run check`: content check only (`scripts/check-content.mjs`): every MDX page has both `-sv` and `-en` files, and internal links, `src` paths, menu entries and data `to`/`href` fields point to an existing page, route or file in `public/`
 - `npm run preview`: serve the built `dist/`
 - `npx tsc --noEmit`: typecheck (`strict`, `noUnusedLocals`, `noUnusedParameters`)
 
-There are no tests or linter. To verify a change, run `npm run prod`. The typecheck does not cover `.mdx` files, so check MDX changes in the browser.
+There are no tests or linter. To verify a change, run `npm run prod`. The typecheck does not cover `.mdx` files: the content check catches missing locale files and broken paths in them, but check how MDX changes render in the browser.
 
 Import from the app root with the `app/` alias (for example `import { H2 } from 'app/ui/text/heading'`). It is configured in both `vite.config.js` and `tsconfig.json`.
 
