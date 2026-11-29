@@ -9,7 +9,7 @@ Website for Lake Ånnsjön Bird Observatory (annsjon.org): a mostly static, text
 ## Commands
 
 - `npm run dev`: start the Vite dev server and open the browser
-- `npm run prod`: content check, typecheck, then production build to `dist/` (any failure stops the build)
+- `npm run prod`: content check, typecheck, production build to `dist/`, then `scripts/sitemap.mjs` writes `dist/sitemap.xml` (any failure stops the build)
 - `npm run check`: content check only (`scripts/check-content.mjs`): every MDX page has both `-sv` and `-en` files, and internal links, `src` paths, menu entries and data `to`/`href` fields point to an existing page, route or file in `public/`
 - `npm run preview`: serve the built `dist/`
 - `npx tsc --noEmit`: typecheck (`strict`, `noUnusedLocals`, `noUnusedParameters`)
@@ -39,6 +39,8 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 **Volunteer application form** (`app/pages/volunteer/`): it uses a small custom form context (`app/form/`: provider, `use-form`) and MUI X date pickers (dayjs adapter, set up in `date-provider.tsx`). It submits `FormData` by POST to `/service.php` (`app/api/form-client.ts`), a server-side endpoint that is **not in this repo** and is unavailable in local dev.
 
 **Static assets:** images go in `public/images/`, downloadable files in `public/download/`. Reference them with absolute paths (`/images/...`). SVGs imported as components use the `?react` suffix (vite-plugin-svgr).
+
+**Server config:** the site runs on Apache. `public/.htaccess` (copied into `dist/`) redirects `www.` and plain `http://` to `https://annsjon.org`, rewrites client-side routes, including `/en/...`, to `index.html`, keeps `index.html` uncached and caches the hashed files in `/assets/` for good. Missing files under `assets/`, `images/` and `download/` return 404, not the app. `public/robots.txt` allows crawling everything and points to the generated sitemap. The sitemap lists every page that has both locale files, except those excluded in `scripts/sitemap.mjs` (not-found, the form confirmation, the Great Snipe year reports). Keep `/assets/` crawlable, because pages are rendered with JavaScript.
 
 ## Recurring content updates
 

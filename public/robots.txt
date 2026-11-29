@@ -1,0 +1,5 @@
+# Pages are rendered with JavaScript, so /assets/ must stay crawlable.
+User-agent: *
+Disallow:
+
+Sitemap: https://annsjon.org/sitemap.xml
