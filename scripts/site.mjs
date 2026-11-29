@@ -8,11 +8,12 @@ export const publicDir = join(root, 'public')
 export const distDir = join(root, 'dist')
 export const locales = ['sv', 'en']
 
-// Explicit routes like '/volunteer/application', plus '/'. The '*' catch-all
-// is skipped: it serves the MDX pages, which are looked up on disk.
+// Explicit routes like '/volunteer/application', plus '/'. Skipped: the '*'
+// catch-all, which serves the MDX pages looked up on disk, and the absolute
+// '/en?' locale route.
 export function appRoutes() {
   const source = readFileSync(join(appDir, 'router.tsx'), 'utf8')
-  const paths = [...source.matchAll(/\bpath: '([^'*]+)'/g)].map(
+  const paths = [...source.matchAll(/\bpath: '([^'/*?][^'*?]*)'/g)].map(
     ([, path]) => `/${path}`
   )
   return new Set(['/', ...paths])

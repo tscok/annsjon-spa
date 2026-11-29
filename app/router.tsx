@@ -16,8 +16,10 @@ const LanguageRoot = () => (
   </LanguageProvider>
 )
 
-const siteRoutes = (path: string): RouteObject => ({
-  path,
+// '/en?' is an optional segment: one route tree serves both '/about' and
+// '/en/about'.
+const siteRoutes: RouteObject = {
+  path: '/en?',
   errorElement: <ErrorBoundary />,
   element: <SiteLayout />,
   children: [
@@ -66,12 +68,12 @@ const siteRoutes = (path: string): RouteObject => ({
       ],
     },
   ],
-})
+}
 
 const config = createBrowserRouter([
   {
     element: <LanguageRoot />,
-    children: [siteRoutes('/'), siteRoutes('/en')],
+    children: [siteRoutes],
   },
 ])
 
