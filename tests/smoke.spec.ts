@@ -69,6 +69,8 @@ for (const locale of locales) {
 
 test('language toggle keeps the page and query', async ({ page }) => {
   await page.goto('/projects/ringing?x=1#top')
+  // A marker on the header survives only if the layout isn't remounted.
+  await page.getByRole('banner').evaluate((el) => (el.dataset.marker = 'kept'))
   await languageToggle(page).click()
   await expect(page).toHaveURL('/en/projects/ringing?x=1#top')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
@@ -76,6 +78,7 @@ test('language toggle keeps the page and query', async ({ page }) => {
   await languageToggle(page).click()
   await expect(page).toHaveURL('/projects/ringing?x=1#top')
   await expect(page.locator('html')).toHaveAttribute('lang', 'sv')
+  await expect(page.getByRole('banner')).toHaveAttribute('data-marker', 'kept')
 })
 
 test('links on English pages stay under /en', async ({ page }) => {
