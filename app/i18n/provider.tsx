@@ -1,32 +1,20 @@
-import { PropsWithChildren, useEffect, useCallback, useState } from 'react'
+import { PropsWithChildren, useMemo } from 'react'
 import { Locale } from 'app/types'
 import { I18nContext } from './context'
 import { Dictionary } from './types'
 import { useLanguage } from './use-language'
+import en from './dicts/en.json'
+import sv from './dicts/sv.json'
 
-const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
-  en: () => import('./dicts/en.json').then((dict) => dict.default),
-  sv: () => import('./dicts/sv.json').then((dict) => dict.default),
-}
+const dictionaries: Record<Locale, Dictionary> = { en, sv }
 
 export const I18nProvider = ({ children }: PropsWithChildren) => {
-  const [dictionary, setDictionary] = useState<Dictionary | undefined>()
   const { language } = useLanguage()
 
-  const changeDictionary = useCallback(async () => {
-    const dict = await dictionaries[language.locale]()
-    setDictionary(dict)
-  }, [language.locale])
-
-  useEffect(() => {
-    changeDictionary()
-  }, [language.locale])
-
-  if (!dictionary) return null
-
-  const value = {
-    dictionary,
-  }
+  const value = useMemo(
+    () => ({ dictionary: dictionaries[language.locale] }),
+    [language.locale]
+  )
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
