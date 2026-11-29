@@ -12,11 +12,12 @@ Website for Lake Ånnsjön Bird Observatory (annsjon.org): a mostly static, text
 - `npm run prod`: content check, typecheck, production build to `dist/`, then `scripts/sitemap.mjs` writes `dist/sitemap.xml` (any failure stops the build)
 - `npm run check`: content check only (`scripts/check-content.mjs`): every MDX page has both `-sv` and `-en` files, and internal links, `src` paths, menu entries and data `to`/`href` fields point to an existing page, route or file in `public/`
 - `npm run preview`: serve the built `dist/`
-- `npx tsc --noEmit`: typecheck (`strict`, `noUnusedLocals`, `noUnusedParameters`)
+- `npm test`: `npm run prod`, then the Playwright smoke test (`tests/smoke.spec.ts`) against `vite preview`. It visits every public page in both locales and fails on console errors, failed requests, missing files or the not-found page, and checks the language toggle, `/en` links and the `/` → `/en` redirect. `npx playwright test` reruns it without rebuilding. A new machine first needs `npx playwright install chromium`.
+- `npx tsc -b`: typecheck (`strict`, `noUnusedLocals`, `noUnusedParameters`). `tsconfig.json` only references two projects: `tsconfig.app.json` for `app/` (browser code, no Node types) and `tsconfig.node.json` for `playwright.config.ts`, `tests/` and `scripts/` (Node types).
 
-There are no tests or linter. To verify a change, run `npm run prod`. The typecheck does not cover `.mdx` files: the content check catches missing locale files and broken paths in them, but check how MDX changes render in the browser.
+There is no linter. To verify a change, run `npm test`. The typecheck does not cover `.mdx` files, but the content check and the smoke test do.
 
-Import from the app root with the `app/` alias (for example `import { H2 } from 'app/ui/text/heading'`). It is configured in both `vite.config.js` and `tsconfig.json`.
+Import from the app root with the `app/` alias (for example `import { H2 } from 'app/ui/text/heading'`). It is configured in both `vite.config.js` and `tsconfig.app.json`.
 
 ## Architecture
 
@@ -40,7 +41,7 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 
 **Static assets:** images go in `public/images/`, downloadable files in `public/download/`. Reference them with absolute paths (`/images/...`). SVGs imported as components use the `?react` suffix (vite-plugin-svgr).
 
-**Server config:** the site runs on Apache. `public/.htaccess` (copied into `dist/`) redirects `www.` and plain `http://` to `https://annsjon.org`, rewrites client-side routes, including `/en/...`, to `index.html`, keeps `index.html` uncached and caches the hashed files in `/assets/` for good. Missing files under `assets/`, `images/` and `download/` return 404, not the app. `public/robots.txt` allows crawling everything and points to the generated sitemap. The sitemap lists every page that has both locale files, except those excluded in `scripts/sitemap.mjs` (not-found, the form confirmation, the Great Snipe year reports). Keep `/assets/` crawlable, because pages are rendered with JavaScript.
+**Server config:** the site runs on Apache. `public/.htaccess` (copied into `dist/`) redirects `www.` and plain `http://` to `https://annsjon.org`, rewrites client-side routes, including `/en/...`, to `index.html`, keeps `index.html` uncached and caches the hashed files in `/assets/` for good. Missing files under `assets/`, `images/` and `download/` return 404, not the app. `public/robots.txt` allows crawling everything and points to the generated sitemap. The sitemap and the smoke test share one page list, `publicPages()` in `scripts/site.mjs`: every route and MDX page with both locale files, except snippets (MDX files imported by other MDX files, such as `volunteer/requirements/*`) and the unlisted pages (not-found, the form confirmation, the Great Snipe year reports). Keep `/assets/` crawlable, because pages are rendered with JavaScript.
 
 ## Recurring content updates
 

@@ -1,22 +1,13 @@
-// Writes dist/sitemap.xml after the Vite build: every page in both locales,
-// each pointing to its other-language version through hreflang links.
+// Writes dist/sitemap.xml after the Vite build: every public page (see
+// publicPages in site.mjs) in both locales, each pointing to its
+// other-language version through hreflang links.
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { appRoutes, distDir, locales, localizePath, mdxPages } from './site.mjs'
+import { distDir, locales, localizePath, publicPages } from './site.mjs'
 
 const origin = 'https://annsjon.org'
 
-// Deliberately left out of search: the not-found page, the form confirmation
-// and the Great Snipe year reports, which are kept only for old links.
-const excluded = [
-  /^\/not-found$/,
-  /^\/volunteer\/application\/sent$/,
-  /^\/projects\/great-snipe\/\d{4}$/,
-]
-
-const paths = [...new Set([...appRoutes(), ...mdxPages()])]
-  .filter((path) => !excluded.some((pattern) => pattern.test(path)))
-  .sort()
+const paths = publicPages()
 
 const url = (path, locale) => origin + localizePath(path, locale)
 

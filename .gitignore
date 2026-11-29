@@ -44,3 +44,7 @@ node_modules
 
 # Misc
 .DS_Store
+
+# Playwright
+test-results
+playwright-report
