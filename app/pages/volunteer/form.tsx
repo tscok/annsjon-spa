@@ -4,7 +4,7 @@ import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { useForm } from 'app/form/use-form'
-import { useLanguage } from 'app/language/use-language'
+import { useLanguage } from 'app/i18n/use-language'
 import {
   Autocomplete,
   Checkbox,

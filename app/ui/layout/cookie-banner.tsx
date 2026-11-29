@@ -7,7 +7,7 @@ import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import TrapFocus from '@mui/material/Unstable_TrapFocus'
 import Typography from '@mui/material/Typography'
-import { useLanguage } from 'app/language/use-language'
+import { useLanguage } from 'app/i18n/use-language'
 import { useDictionary } from 'app/i18n/use-dictionary'
 
 export const CookieBanner = () => {

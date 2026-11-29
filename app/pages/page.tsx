@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { useLocation } from 'react-router-dom'
 import { MdxComponents } from 'app/ui/mdx'
-import { useLanguage } from 'app/language/use-language'
+import { useLanguage } from 'app/i18n/use-language'
 import { MdxGlob, dynamic } from 'app/utils/dynamic-mdx'
 
 const mdx = import.meta.glob('./mdx/**/*.mdx') as MdxGlob

@@ -1,5 +1,5 @@
 import { PropsWithChildren, useCallback, useEffect, useState } from 'react'
-import { LanguageContext } from './context'
+import { LanguageContext } from './language-context'
 import { Language, Locale } from 'app/types'
 
 const languages: Record<Locale, Language> = {
