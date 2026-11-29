@@ -9,7 +9,7 @@ import useMediaQuery from '@mui/material/useMediaQuery'
 import useScrollTrigger from '@mui/material/useScrollTrigger'
 import { useLanguage } from 'app/language/use-language'
 import { useDictionary } from 'app/i18n/use-dictionary'
-import { useRoutes } from 'app/utils/use-routes'
+import { useRoutes } from 'app/hooks/use-routes'
 import { MobileNav } from '../navigation/mobile-nav'
 import { TabletNav } from '../navigation/tablet-nav'
 import { Emoji } from '../misc/emoji'
@@ -25,7 +25,7 @@ export const SiteHeader = () => {
   const trigger = useScrollTrigger({ disableHysteresis: true, threshold: 0 })
 
   const mainRoutes = routes.filter(
-    (route) => !['/', '/iba', '/reports'].includes(route.path)
+    (route) => !['/', '/iba', '/reports'].includes(route.path),
   )
 
   return (

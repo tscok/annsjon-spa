@@ -1,6 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import Box from '@mui/material/Box'
-import { useRoutes } from 'app/utils/use-routes'
+import { useRoutes } from 'app/hooks/use-routes'
 import { SideNav } from '../navigation/side-nav'
 import { PageContainer } from './page-container'
 

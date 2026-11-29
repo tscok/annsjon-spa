@@ -1,7 +1,7 @@
 import Grid from '@mui/material/Unstable_Grid2'
 import { MediaCard } from './media-card'
 import { ProjectName } from 'app/data/projects'
-import { useProjects } from 'app/utils/use-projects'
+import { useProjects } from 'app/hooks/use-projects'
 
 export const ProjectsGrid = ({
   columns = 2,

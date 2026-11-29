@@ -3,8 +3,8 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import DateIcon from '@mui/icons-material/TodaySharp'
 import MonthIcon from '@mui/icons-material/CalendarMonthSharp'
-import { useFormatDate } from 'app/utils/use-format-date'
 import { DateRange } from 'app/types'
+import { useLanguage } from 'app/language/use-language'
 
 const Icon = ({ endDate }: { endDate?: string }) =>
   endDate ? (
@@ -22,15 +22,26 @@ const Span = ({ children }: PropsWithChildren) => (
 type DatesProps = DateRange & { withIcon?: boolean }
 
 export const CalendarDates = ({ from, to, withIcon = false }: DatesProps) => {
-  const formatDate = useFormatDate()
+  const { language } = useLanguage()
+
+  const format = (dateStr: string) => {
+    try {
+      return new Intl.DateTimeFormat(language.locale, {
+        dateStyle: 'medium',
+      }).format(new Date(dateStr))
+    } catch (error) {
+      return dateStr
+    }
+  }
+
   return (
     <Stack component="span" direction="row" spacing={0.5}>
       {withIcon && <Icon endDate={to} />}
-      <Span>{formatDate(from)}</Span>
+      <Span>{format(from)}</Span>
       {to && (
         <>
           <Span>{`\u2013`}</Span>
-          <Span>{formatDate(to)}</Span>
+          <Span>{format(to)}</Span>
         </>
       )}
     </Stack>
