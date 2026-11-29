@@ -4,11 +4,8 @@ import { MdxComponents } from './components'
 import { LazyMdx } from './lazy-mdx'
 
 type Props = {
-  /** Lazy MDX components keyed by glob path, from `lazyMdx`. */
   files: LazyMdx
-  /** Glob path without the locale suffix, e.g. `./mdx/intro`. */
   path: string
-  /** Path to render when `path` has no file for the current locale. */
   fallback?: string
 }
 

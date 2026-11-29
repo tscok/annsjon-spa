@@ -56,6 +56,7 @@ export const LanguageProvider = ({ children }: PropsWithChildren) => {
     setAlternateLinks(pathname)
   }, [pathname])
 
+  // location.key is 'default' only on the initial load, so this redirects once.
   const redirectToPreferred =
     location.key === 'default' &&
     location.pathname === '/' &&
