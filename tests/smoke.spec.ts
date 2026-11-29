@@ -112,3 +112,42 @@ test('Great Snipe year reports still load by URL', async ({ page }) => {
     await expect(page.locator('main h2').first()).toBeVisible()
   }
 })
+
+test.describe('volunteer application', () => {
+  const outcomes = [
+    { name: 'success', status: 200, body: { status: 200 }, sent: true },
+    { name: 'HTTP error', status: 500, body: 'Internal error', sent: false },
+    { name: 'error in body', status: 200, body: { status: 400 }, sent: false },
+    { name: 'network failure', status: 0, body: null, sent: false },
+  ]
+
+  for (const outcome of outcomes) {
+    test(`shows the right result on ${outcome.name}`, async ({ page }) => {
+      await page.route('/service.php', (route) =>
+        outcome.status === 0
+          ? route.abort()
+          : route.fulfill({
+              status: outcome.status,
+              json: typeof outcome.body === 'object' ? outcome.body : undefined,
+              body: typeof outcome.body === 'string' ? outcome.body : undefined,
+            })
+      )
+
+      await page.goto('/en/volunteer/application')
+      await page.getByLabel('First name').fill('Ada')
+      await page.getByLabel('Last name').fill('Lovelace')
+      await page.getByRole('textbox', { name: 'Presentation' }).fill('Birds!')
+      await page.getByLabel('Email').fill('ada@example.com')
+      await page.getByRole('button', { name: 'Send application' }).click()
+
+      await expect(page).toHaveURL('/en/volunteer/application/sent')
+      const alert = page.getByRole('alert')
+      if (outcome.sent) {
+        await expect(alert).toContainText('Your application has been sent!')
+      } else {
+        await expect(alert).toContainText('could not be sent')
+        await expect(page.getByRole('textbox', { name: 'Your Data' })).toHaveValue(/Ada/)
+      }
+    })
+  }
+})
