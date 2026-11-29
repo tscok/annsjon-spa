@@ -1,7 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { LanguageProvider } from './language/provider'
-import { I18nProvider } from './i18n/provider'
+import { I18nProvider, LanguageProvider } from './i18n'
 import { ThemeProvider } from './ui/theme/theme-provider'
 import { Router } from './router'
 

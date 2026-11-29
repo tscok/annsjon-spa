@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography'
 import DateIcon from '@mui/icons-material/TodaySharp'
 import MonthIcon from '@mui/icons-material/CalendarMonthSharp'
 import { DateRange } from 'app/types'
-import { useLanguage } from 'app/language/use-language'
+import { useLanguage } from 'app/i18n/use-language'
 
 const Icon = ({ endDate }: { endDate?: string }) =>
   endDate ? (

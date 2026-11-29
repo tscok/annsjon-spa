@@ -2,7 +2,7 @@ import { PropsWithChildren, useEffect, useCallback, useState } from 'react'
 import { Locale } from 'app/types'
 import { I18nContext } from './context'
 import { Dictionary } from './types'
-import { useLanguage } from 'app/language/use-language'
+import { useLanguage } from './use-language'
 
 const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
   en: () => import('./dicts/en.json').then((dict) => dict.default),
