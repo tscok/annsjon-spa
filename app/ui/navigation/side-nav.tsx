@@ -32,13 +32,8 @@ export const SideNav = ({
         top: `${sideNavTop}px`,
       }}
     >
-      <MenuItem
-        aria-labelledby="side-nav-current-route"
-        component={LocaleLink}
-        to={route.path}
-      >
+      <MenuItem component={LocaleLink} to={route.path}>
         <ListItemText
-          id="side-nav-current-route"
           primary={route.name}
           primaryTypographyProps={{ fontWeight: 700 }}
         />
@@ -46,7 +41,6 @@ export const SideNav = ({
       {route.children?.map((child) => (
         <div key={child.path}>
           <MenuItem
-            aria-labelledby="side-nav-second-level-route"
             component={LocaleLink}
             selected={
               pathname === child.path ||
@@ -55,25 +49,19 @@ export const SideNav = ({
             sx={{ whiteSpace: 'normal' }}
             to={child.path}
           >
-            <ListItemText id="side-nav-second-level-route">
-              {child.name}
-            </ListItemText>
+            <ListItemText primary={child.name} />
           </MenuItem>
           {pathname.startsWith(child.path) && child.children && (
             <MenuList dense disablePadding>
               {child.children?.map(({ name, path }) => (
                 <MenuItem
                   key={path}
-                  aria-labelledby="side-nav-third-level-route"
                   component={LocaleLink}
                   selected={pathname === path}
                   to={path}
                   sx={{ pl: 4 }}
                 >
-                  <ListItemText
-                    id="side-nav-third-level-route"
-                    primary={name}
-                  />
+                  <ListItemText primary={name} />
                 </MenuItem>
               ))}
             </MenuList>
