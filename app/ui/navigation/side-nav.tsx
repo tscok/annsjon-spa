@@ -1,4 +1,4 @@
-import { Link as RouterLink } from 'react-router-dom'
+import { LocaleLink } from 'app/i18n/locale-link'
 import ListItemText from '@mui/material/ListItemText'
 import MenuList from '@mui/material/MenuList'
 import MenuItem from '@mui/material/MenuItem'
@@ -34,7 +34,7 @@ export const SideNav = ({
     >
       <MenuItem
         aria-labelledby="side-nav-current-route"
-        component={RouterLink}
+        component={LocaleLink}
         to={route.path}
       >
         <ListItemText
@@ -47,7 +47,7 @@ export const SideNav = ({
         <div key={child.path}>
           <MenuItem
             aria-labelledby="side-nav-second-level-route"
-            component={RouterLink}
+            component={LocaleLink}
             selected={
               pathname === child.path ||
               (pathname.startsWith(child.path) && !child.children)
@@ -65,7 +65,7 @@ export const SideNav = ({
                 <MenuItem
                   key={path}
                   aria-labelledby="side-nav-third-level-route"
-                  component={RouterLink}
+                  component={LocaleLink}
                   selected={pathname === path}
                   to={path}
                   sx={{ pl: 4 }}

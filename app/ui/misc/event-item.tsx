@@ -1,4 +1,4 @@
-import { Link as RouterLink } from 'react-router-dom'
+import { LocaleLink } from 'app/i18n/locale-link'
 import ChevronRightSharpIcon from '@mui/icons-material/ChevronRightSharp'
 import Avatar from '@mui/material/Avatar'
 import Typography from '@mui/material/Typography'
@@ -21,7 +21,7 @@ export const EventItem = ({ date, href, title }: EventItemProps) => {
 
   return (
     <ListItemButton
-      component={RouterLink}
+      component={LocaleLink}
       disabled={dateHasPassed}
       selected={dateOngoing}
       to={href}

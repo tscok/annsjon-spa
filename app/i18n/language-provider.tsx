@@ -1,6 +1,9 @@
 import { PropsWithChildren, useCallback, useEffect, useState } from 'react'
-import { LanguageContext } from './language-context'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Language, Locale } from 'app/types'
+import { setAlternateLinks } from './alternate-links'
+import { LanguageContext } from './language-context'
+import { getLocale, localizePath, stripLocale } from './locale-path'
 
 const languages: Record<Locale, Language> = {
   en: { emoji: '🇬🇧', locale: 'en', name: 'English' },
@@ -15,42 +18,61 @@ function setLocalStorageLocale(newLocale: Locale) {
   window.localStorage.setItem('locale', newLocale)
 }
 
-const fallbackLocale: Locale = 'sv'
-
 export const LanguageProvider = ({ children }: PropsWithChildren) => {
-  const storedLocale = getLocalStorageLocale()
-  const [cookiesEnabled, setCookiesEnabled] = useState(!!storedLocale)
-  const [locale, setLocale] = useState<Locale>(storedLocale ?? fallbackLocale)
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [cookiesEnabled, setCookiesEnabled] = useState(
+    () => !!getLocalStorageLocale()
+  )
+
+  const locale = getLocale(location.pathname)
+  const pathname = stripLocale(location.pathname)
+  const language = languages[locale]
+  const nextLanguage = locale === 'sv' ? languages.en : languages.sv
 
   const enableCookies = useCallback(() => {
     setLocalStorageLocale(locale)
     setCookiesEnabled(true)
   }, [locale])
 
-  const updateLocale = useCallback(
-    (newLocale: Locale) => {
-      if (cookiesEnabled) {
-        setLocalStorageLocale(newLocale)
-      }
-      setLocale(newLocale)
-    },
-    [cookiesEnabled, locale]
+  const changeLanguage = useCallback(() => {
+    if (cookiesEnabled) {
+      setLocalStorageLocale(nextLanguage.locale)
+    }
+    const { search, hash } = location
+    navigate(localizePath(pathname, nextLanguage.locale) + search + hash)
+  }, [cookiesEnabled, location, navigate, nextLanguage, pathname])
+
+  const localize = useCallback(
+    (path: string) => localizePath(path, locale),
+    [locale]
   )
 
   useEffect(() => {
-    // set HTML `lang` attribute
     document.documentElement.lang = locale
   }, [locale])
 
-  const language = locale === 'sv' ? languages.sv : languages.en
-  const nextLanguage = locale === 'sv' ? languages.en : languages.sv
+  useEffect(() => {
+    setAlternateLinks(pathname)
+  }, [pathname])
+
+  const redirectToPreferred =
+    location.key === 'default' &&
+    location.pathname === '/' &&
+    getLocalStorageLocale() === 'en'
+
+  if (redirectToPreferred) {
+    return <Navigate replace to={localizePath('/', 'en')} />
+  }
 
   const value = {
-    changeLanguage: () => updateLocale(nextLanguage.locale),
+    changeLanguage,
     cookiesEnabled,
     enableCookies,
     language,
+    localizePath: localize,
     nextLanguage,
+    pathname,
   }
 
   return (

@@ -1,4 +1,4 @@
-import { Link as RouterLink } from 'react-router-dom'
+import { LocaleLink } from 'app/i18n/locale-link'
 import Button from '@mui/material/Button'
 import MuiBreadcrumbs from '@mui/material/Breadcrumbs'
 import { Route } from 'app/types'
@@ -26,7 +26,7 @@ export const Breadcrumbs = ({
           <Button
             key={route.path}
             aria-current={isLast}
-            component={RouterLink}
+            component={LocaleLink}
             disabled={isLast}
             sx={{ minWidth: 0, textTransform: 'none' }}
             to={route.path}

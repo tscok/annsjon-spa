@@ -2,6 +2,7 @@ import { Navigate } from 'react-router-dom'
 import Alert from '@mui/material/Alert'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { useForm } from 'app/form/use-form'
+import { useLanguage } from 'app/i18n/use-language'
 import { interpolate } from 'app/utils/interpolate'
 import { TextArea } from 'app/ui/form'
 import { H2, H4 } from 'app/ui/text/heading'
@@ -14,6 +15,7 @@ export const FormSent = () => {
   const t = useDictionary('formSent')
   const t2 = useDictionary('pages')
   const { state, status } = useForm<FormState>()
+  const { localizePath } = useLanguage()
 
   if (status === 'error') {
     return (
@@ -56,5 +58,5 @@ export const FormSent = () => {
     )
   }
 
-  return <Navigate replace to="/volunteer/application" />
+  return <Navigate replace to={localizePath('/volunteer/application')} />
 }

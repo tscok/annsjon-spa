@@ -1,6 +1,7 @@
-import { Link as RouterLink, useLocation } from 'react-router-dom'
+import { LocaleLink } from 'app/i18n/locale-link'
 import Button, { ButtonProps } from '@mui/material/Button'
 import { useDictionary } from 'app/i18n/use-dictionary'
+import { useLanguage } from 'app/i18n/use-language'
 
 type VolunteerButtonProps = {
   disabled?: boolean
@@ -14,10 +15,10 @@ export const VolunteerButton = ({
   variant,
 }: VolunteerButtonProps) => {
   const t = useDictionary('pages')
-  const location = useLocation()
+  const { pathname } = useLanguage()
 
   const params = new URLSearchParams()
-  const parts = location.pathname.split('/')
+  const parts = pathname.split('/')
 
   if (parts.includes('projects')) {
     params.append('p', parts.pop() as string)
@@ -28,7 +29,7 @@ export const VolunteerButton = ({
     <Button
       disabled={disabled}
       disableElevation
-      component={RouterLink}
+      component={LocaleLink}
       size={size}
       to="/volunteer/application"
       variant={variant}

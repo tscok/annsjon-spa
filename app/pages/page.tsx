@@ -1,10 +1,10 @@
-import { useLocation } from 'react-router-dom'
+import { useLanguage } from 'app/i18n/use-language'
 import { MdxContent, MdxGlob, lazyMdx } from 'app/libs/mdx'
 
 const mdx = lazyMdx(import.meta.glob('./mdx/**/*.mdx') as MdxGlob)
 
 export const Page = () => {
-  const { pathname } = useLocation()
+  const { pathname } = useLanguage()
 
   return (
     <MdxContent

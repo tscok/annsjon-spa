@@ -1,4 +1,4 @@
-import { Link as RouterLink } from 'react-router-dom'
+import { LocaleLink } from 'app/i18n/locale-link'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import CardMedia from '@mui/material/CardMedia'
@@ -21,7 +21,7 @@ export function MediaCard<T extends string>({
     <Card
       aria-label={ariaLabel}
       aria-labelledby={id}
-      component={RouterLink}
+      component={LocaleLink}
       elevation={0}
       square
       sx={{

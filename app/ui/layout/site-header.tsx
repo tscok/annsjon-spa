@@ -1,4 +1,3 @@
-import { useLocation } from 'react-router-dom'
 import { Theme } from '@mui/material/styles'
 import AppBar from '@mui/material/AppBar'
 import Box from '@mui/material/Box'
@@ -18,8 +17,7 @@ import { SiteTitle } from './site-title'
 
 export const SiteHeader = () => {
   const t = useDictionary('site')
-  const { changeLanguage, nextLanguage } = useLanguage()
-  const { pathname } = useLocation()
+  const { changeLanguage, nextLanguage, pathname } = useLanguage()
   const routes = useRoutes()
   const isMobile = useMediaQuery<Theme>((theme) => theme.breakpoints.down('md'))
   const trigger = useScrollTrigger({ disableHysteresis: true, threshold: 0 })
