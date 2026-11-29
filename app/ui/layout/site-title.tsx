@@ -1,5 +1,5 @@
 import { PropsWithChildren } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
+import { LocaleLink } from 'app/i18n/locale-link'
 import Avatar from '@mui/material/Avatar'
 import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
@@ -14,7 +14,7 @@ export const SiteTitle = ({ children }: PropsWithChildren) => (
   <Link
     aria-label="homepage link"
     aria-labelledby="site-title"
-    component={RouterLink}
+    component={LocaleLink}
     to="/"
     underline="none"
   >

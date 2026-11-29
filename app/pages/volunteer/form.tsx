@@ -22,13 +22,13 @@ import { FormState } from './form-state'
 export const Form = () => {
   const t = useDictionary('form')
   const navigate = useNavigate()
-  const { language } = useLanguage()
+  const { language, localizePath } = useLanguage()
   const { onSubmit, onUpdate, state, status } = useForm<FormState>()
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     await onSubmit(new FormData(event.currentTarget))
-    navigate('/volunteer/application/sent', { replace: true })
+    navigate(localizePath('/volunteer/application/sent'), { replace: true })
   }
 
   return (

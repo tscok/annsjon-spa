@@ -6,7 +6,9 @@ export type LanguageContextProps = {
   cookiesEnabled: boolean
   enableCookies: () => void
   language: Language
+  localizePath: (path: string) => string
   nextLanguage: Language
+  pathname: string
 }
 
 export const LanguageContext = createContext<LanguageContextProps | null>(null)

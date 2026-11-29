@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
+import { LocaleLink } from 'app/i18n/locale-link'
 import Box from '@mui/material/Box'
 import Collapse from '@mui/material/Collapse'
 import Divider from '@mui/material/Divider'
@@ -56,7 +56,7 @@ export const MobileNav = ({
                 >
                   <ListItemButton
                     aria-labelledby="mobile-nav-main-route"
-                    component={RouterLink}
+                    component={LocaleLink}
                     onClick={() => setOpen(false)}
                     selected={route.path !== '/' && pathname === route.path}
                     to={route.path}
@@ -79,7 +79,7 @@ export const MobileNav = ({
                         <ListItemButton
                           key={child.path}
                           aria-labelledby="mobile-nav-sub-route"
-                          component={RouterLink}
+                          component={LocaleLink}
                           onClick={() => setOpen(false)}
                           selected={pathname === child.path}
                           sx={{ pl: 4 }}

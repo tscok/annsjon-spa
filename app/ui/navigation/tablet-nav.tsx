@@ -1,4 +1,4 @@
-import { Link as RouterLink } from 'react-router-dom'
+import { LocaleLink } from 'app/i18n/locale-link'
 import Tab from '@mui/material/Tab'
 import Tabs from '@mui/material/Tabs'
 import { Route } from 'app/types'
@@ -31,7 +31,7 @@ export const TabletNav = ({
         <Tab
           aria-label={route.name}
           key={route.path}
-          component={RouterLink}
+          component={LocaleLink}
           to={route.path}
           label={route.name}
           sx={{

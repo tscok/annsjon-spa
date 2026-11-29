@@ -1,10 +1,10 @@
-import { Link as RouterLink } from 'react-router-dom'
+import { LocaleLink } from 'app/i18n/locale-link'
 import Button, { ButtonProps } from '@mui/material/Button'
 
 export const FooterButton = (props: ButtonProps & { to?: string }) => (
   <Button
     {...props}
-    {...(props.to && { component: RouterLink })}
+    {...(props.to && { component: LocaleLink })}
     sx={{
       ...props.sx,
       color: 'common.white',

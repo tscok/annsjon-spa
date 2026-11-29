@@ -1,5 +1,5 @@
 import { PropsWithChildren } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
+import { LocaleLink } from 'app/i18n/locale-link'
 import Link, { LinkProps } from '@mui/material/Link'
 
 export const A = ({
@@ -61,7 +61,7 @@ export const A = ({
     )
   }
   return (
-    <Link component={RouterLink} sx={styles} to={href} underline={underline}>
+    <Link component={LocaleLink} sx={styles} to={href} underline={underline}>
       {children}
     </Link>
   )
