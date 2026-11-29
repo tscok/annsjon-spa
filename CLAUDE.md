@@ -44,3 +44,7 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 Event dates are changed each season in `app/data/events.ts` only. The start page and the event MDX pages (`<CalendarDates {...events.openHouse.date} />`) both read from it. To show or hide an event on the start page, edit the list in `app/startpage/sections/intro.tsx`.
 
 Always edit the `sv` and `en` versions of content together.
+
+## Follow-ups
+
+Open follow-ups and known issues are listed in `TODO.md`. When a change finishes an item, remove it from the list in the same change. Add anything newly found to be out of scope there.
