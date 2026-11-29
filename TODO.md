@@ -21,4 +21,4 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Small fixes
 
-- **The mobile menu can reset sections the visitor opened or closed.** `useExpandedRoutes` in `app/hooks/use-expanded-routes.ts` recalculates the expanded sections whenever `routes` changes, but `useRoutes()` returns a new array on every render. Any re-render of `SiteHeader`, such as the scroll shadow switching on or off, resets the menu to match the current page. Fixing it would mean memoizing `useRoutes()` on the locale, or making the effect depend only on `pathname`.
+- **Navigation links share duplicate `aria-labelledby` ids.** In `app/ui/navigation/mobile-nav.tsx`, every submenu link has `aria-labelledby="mobile-nav-sub-route"` and the label it points to has that same `id`. Every main entry does the same with `mobile-nav-main-route`. Ids must be unique, so screen readers announce each link with the first match's text: every submenu link is read as "Great snipe". `side-nav.tsx` uses the same pattern. Dropping `aria-labelledby` would let each link take its name from its own text.
