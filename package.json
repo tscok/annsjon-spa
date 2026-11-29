@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --open",
-    "prod": "tsc --noEmit && vite build",
+    "check": "node scripts/check-content.mjs",
+    "prod": "npm run check && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "repository": {
