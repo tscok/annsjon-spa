@@ -4,13 +4,16 @@ export class Api {
     method: 'GET' | 'POST',
     body?: FormData
   ) {
+    let response: Response
     try {
-      const response = await fetch(path, { method, body })
-      const data = await response.json()
-      return data
-    } catch (error) {
+      response = await fetch(path, { method, body })
+    } catch {
       throw new Error(`${method} request to ${path} failed`)
     }
+    if (!response.ok) {
+      throw new Error(`${method} request to ${path} failed: ${response.status}`)
+    }
+    return response.json()
   }
 
   post(path: string, body: FormData) {

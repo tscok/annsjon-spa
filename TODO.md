@@ -21,6 +21,5 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Small fixes
 
-- **`Api.makeRequest` in `app/api/api.ts` doesn't check `response.ok`.** It only works because `.json()` throws on an HTML error page.
 - **`VolunteerButton` in `app/ui/misc/volunteer-button.tsx` builds query `params` that are never used.** There's a TODO to pass the current project to the application form. Finish it or remove the dead code.
 - **`useExpandedRoutes` lists `routes` as a `useCallback` dependency it doesn't use.**
