@@ -21,8 +21,7 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Server
 
-- **Check the new `.htaccess` after the first deploy.** It now lives in `public/.htaccess` and ships with the build. Check with `curl -I`: `/` and `/en/about` should return `Cache-Control: no-cache`, a file in `/assets/` should return `max-age=31536000, immutable`, and a missing `/assets/x.js` should return 404. Also check that `http://annsjon.org/about`, `https://www.annsjon.org/about` and `http://www.annsjon.org/about` each return a single 301 to `https://annsjon.org/about`. A 500 error means the host doesn't allow one of the directives (`<If>` needs Apache 2.4). A redirect loop means HTTPS is handled in front of Apache: remove the `%{HTTPS} off` rule and ask the host how to detect HTTPS.
-- **Consider HSTS once the redirects are live.** `public/.htaccess` now sends `www.` and plain `http://` to `https://annsjon.org`. When that has worked for a while, `Header always set Strict-Transport-Security "max-age=31536000"` tells browsers to skip `http://` altogether. Only add it once HTTPS is known to be reliable: browsers then refuse plain HTTP for a year.
+- **Consider HSTS once the redirects have run for a while.** `public/.htaccess` has sent `www.` and plain `http://` to `https://annsjon.org` since 29 November 2026 (checked live). When that has worked for a while, `Header always set Strict-Transport-Security "max-age=31536000"` tells browsers to skip `http://` altogether. Only add it once HTTPS is known to be reliable: browsers then refuse plain HTTP for a year.
 
 ## Small fixes
 
