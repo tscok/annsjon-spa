@@ -24,7 +24,7 @@ export function useExpandedRoutes(
     (route: Route) => {
       setExpanded((prev) => ({ ...prev, [route.path]: !prev[route.path] }))
     },
-    [routes]
+    []
   )
 
   return [expanded, toggleExpanded]

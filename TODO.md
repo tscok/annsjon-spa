@@ -21,5 +21,4 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Small fixes
 
-- **`VolunteerButton` in `app/ui/misc/volunteer-button.tsx` builds query `params` that are never used.** There's a TODO to pass the current project to the application form. Finish it or remove the dead code.
-- **`useExpandedRoutes` lists `routes` as a `useCallback` dependency it doesn't use.**
+- **The mobile menu can reset sections the visitor opened or closed.** `useExpandedRoutes` in `app/hooks/use-expanded-routes.ts` recalculates the expanded sections whenever `routes` changes, but `useRoutes()` returns a new array on every render. Any re-render of `SiteHeader`, such as the scroll shadow switching on or off, resets the menu to match the current page. Fixing it would mean memoizing `useRoutes()` on the locale, or making the effect depend only on `pathname`.
