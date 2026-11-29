@@ -21,7 +21,6 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Small fixes
 
-- **Switching language can briefly show menu and button labels in the old language.** `I18nProvider` keeps the old dictionary until the new one has loaded. Preloading both dictionaries (they're small) or bundling them would fix it.
 - **Switching language remounts the whole layout,** because `/` and `/en` are separate route trees in `app/router.tsx`. It's harmless now, but would matter if the layout ever holds state.
 - **`Api.makeRequest` in `app/api/api.ts` doesn't check `response.ok`.** It only works because `.json()` throws on an HTML error page.
 - **`VolunteerButton` in `app/ui/misc/volunteer-button.tsx` builds query `params` that are never used.** There's a TODO to pass the current project to the application form. Finish it or remove the dead code.
