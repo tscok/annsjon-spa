@@ -14,7 +14,7 @@ import ListItemIcon from '@mui/material/ListItemIcon'
 import ListItemText from '@mui/material/ListItemText'
 import MenuIcon from '@mui/icons-material/Menu'
 import { Language, Route } from 'app/types'
-import { useExpandedRoutes } from 'app/utils/use-expanded-routes'
+import { useExpandedRoutes } from 'app/hooks/use-expanded-routes'
 import { Emoji } from '../misc/emoji'
 
 export const MobileNav = ({
