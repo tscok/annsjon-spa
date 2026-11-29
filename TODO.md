@@ -21,5 +21,4 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Small fixes
 
-- **`VolunteerButton` in `app/ui/misc/volunteer-button.tsx` builds query `params` that are never used.** There's a TODO to pass the current project to the application form. Finish it or remove the dead code.
-- **`useExpandedRoutes` lists `routes` as a `useCallback` dependency it doesn't use.**
+- **Navigation links share duplicate `aria-labelledby` ids.** In `app/ui/navigation/mobile-nav.tsx`, every submenu link has `aria-labelledby="mobile-nav-sub-route"` and the label it points to has that same `id`. Every main entry does the same with `mobile-nav-main-route`. Ids must be unique, so screen readers announce each link with the first match's text: every submenu link is read as "Great snipe". `side-nav.tsx` uses the same pattern. Dropping `aria-labelledby` would let each link take its name from its own text.

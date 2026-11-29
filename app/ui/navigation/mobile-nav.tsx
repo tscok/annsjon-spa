@@ -28,7 +28,7 @@ export const MobileNav = ({
   pathname: string
   routes: Route[]
 }) => {
-  const [expanded, toggleExpanded] = useExpandedRoutes(pathname, routes)
+  const [expanded, toggleExpanded] = useExpandedRoutes(pathname)
   const [open, setOpen] = useState(false)
 
   return (

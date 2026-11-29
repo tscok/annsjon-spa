@@ -1,4 +1,12 @@
+import { I18nKey } from 'app/i18n/types'
+
 export type Route = { name: string; path: string; children?: Route[] }
+
+export type RouteData = {
+  name: I18nKey<'pages'>
+  path: string
+  children?: RouteData[]
+}
 
 export type Locale = 'en' | 'sv'
 

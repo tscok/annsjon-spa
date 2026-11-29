@@ -151,3 +151,33 @@ test.describe('volunteer application', () => {
     })
   }
 })
+
+test.describe('mobile menu', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('keeps a section the visitor closed while the header re-renders', async ({
+    page,
+  }) => {
+    await page.goto('/en/projects/ringing')
+    await page.getByRole('button', { name: 'open navigation menu' }).click()
+
+    const drawer = page.locator('.MuiDrawer-paper')
+    const childLink = drawer.getByText('Great snipe', { exact: true })
+    await expect(childLink).toBeVisible()
+
+    await drawer
+      .getByRole('listitem')
+      .filter({ hasText: 'Projects' })
+      .getByRole('button')
+      .click()
+    await expect(childLink).toHaveCount(0)
+
+    // Scrolling flips the header's scroll shadow, which re-renders it.
+    await page.evaluate(() => {
+      window.scrollTo(0, 300)
+      window.dispatchEvent(new Event('scroll'))
+    })
+    await page.waitForTimeout(300)
+    await expect(childLink).toHaveCount(0)
+  })
+})
