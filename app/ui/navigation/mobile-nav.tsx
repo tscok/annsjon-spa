@@ -55,14 +55,12 @@ export const MobileNav = ({
                   }
                 >
                   <ListItemButton
-                    aria-labelledby="mobile-nav-main-route"
                     component={LocaleLink}
                     onClick={() => setOpen(false)}
                     selected={route.path !== '/' && pathname === route.path}
                     to={route.path}
                   >
                     <ListItemText
-                      id="mobile-nav-main-route"
                       primary={route.name}
                       primaryTypographyProps={{ fontWeight: 500 }}
                     />
@@ -78,17 +76,13 @@ export const MobileNav = ({
                       {route.children.map((child) => (
                         <ListItemButton
                           key={child.path}
-                          aria-labelledby="mobile-nav-sub-route"
                           component={LocaleLink}
                           onClick={() => setOpen(false)}
                           selected={pathname === child.path}
                           sx={{ pl: 4 }}
                           to={child.path}
                         >
-                          <ListItemText
-                            id="mobile-nav-sub-route"
-                            primary={child.name}
-                          />
+                          <ListItemText primary={child.name} />
                         </ListItemButton>
                       ))}
                     </List>

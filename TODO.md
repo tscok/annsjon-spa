@@ -18,7 +18,3 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 ## Server
 
 - **Consider HSTS once the redirects have run for a while.** `public/.htaccess` has sent `www.` and plain `http://` to `https://annsjon.org` since 29 November 2026 (checked live). When that has worked for a while, `Header always set Strict-Transport-Security "max-age=31536000"` tells browsers to skip `http://` altogether. Only add it once HTTPS is known to be reliable: browsers then refuse plain HTTP for a year.
-
-## Small fixes
-
-- **Navigation links share duplicate `aria-labelledby` ids.** In `app/ui/navigation/mobile-nav.tsx`, every submenu link has `aria-labelledby="mobile-nav-sub-route"` and the label it points to has that same `id`. Every main entry does the same with `mobile-nav-main-route`. Ids must be unique, so screen readers announce each link with the first match's text: every submenu link is read as "Great snipe". `side-nav.tsx` uses the same pattern. Dropping `aria-labelledby` would let each link take its name from its own text.
