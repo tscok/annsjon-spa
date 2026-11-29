@@ -9,10 +9,6 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 - **Decide whether to pick the language from browser settings.** First-time visitors to `/` always get Swedish. Using `navigator.language` would help English speakers, but Google's crawler would then be sent from `/` to `/en` and might not index the Swedish start page. If it's added, only do it for real visitors.
 - **Consider removing the cookie banner.** Since #146, the URL decides the language, so the stored locale is only used to send a returning visitor from `/` to `/en`. If that redirect is dropped, nothing is stored and the banner, `enableCookies` and the cookies page could go. If it's kept, the current texts are still accurate.
 
-## Build checks
-
-- **Add a smoke test that runs the app in a browser.** There are no tests, and the typecheck doesn't cover MDX, so changes to routing, links or the language switch have to be clicked through by hand. A small Playwright script against `npm run preview` could visit every route in both languages, switch language on a deep page, and fail on console errors or the not-found page. This would also let Claude check its own changes.
-
 ## Dependencies
 
 - **Upgrade React Router (6 → 7) first.** `npm audit` reports high-severity issues in `@remix-run/router`, which `react-router-dom` 6 depends on. In v7 the package is just `react-router`.
