@@ -1,10 +1,8 @@
-import { Theme } from '@mui/material/styles'
 import AppBar from '@mui/material/AppBar'
 import Box from '@mui/material/Box'
 import MuiDivider from '@mui/material/Divider'
 import IconButton from '@mui/material/IconButton'
 import Toolbar from '@mui/material/Toolbar'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import useScrollTrigger from '@mui/material/useScrollTrigger'
 import { useLanguage } from 'app/i18n/use-language'
 import { useDictionary } from 'app/i18n/use-dictionary'
@@ -19,7 +17,6 @@ export const SiteHeader = () => {
   const t = useDictionary('site')
   const { changeLanguage, nextLanguage, pathname } = useLanguage()
   const routes = useRoutes()
-  const isMobile = useMediaQuery<Theme>((theme) => theme.breakpoints.down('md'))
   const trigger = useScrollTrigger({ disableHysteresis: true, threshold: 0 })
 
   const mainRoutes = routes.filter(
@@ -38,16 +35,17 @@ export const SiteHeader = () => {
       <Toolbar>
         <SiteTitle>{t('title')}</SiteTitle>
         <Box sx={{ flexGrow: 1 }} />
-        {isMobile ? (
+        <Box display={{ xs: 'block', md: 'none' }}>
           <MobileNav
             nextLanguage={nextLanguage}
             onChangeLanguage={changeLanguage}
             pathname={pathname}
             routes={routes}
           />
-        ) : (
+        </Box>
+        <Box alignSelf="stretch" display={{ xs: 'none', md: 'flex' }}>
           <TabletNav pathname={pathname} routes={mainRoutes} />
-        )}
+        </Box>
         <Box alignItems="center" display={{ xs: 'none', sm: 'flex' }}>
           <Divider vertical />
           <IconButton

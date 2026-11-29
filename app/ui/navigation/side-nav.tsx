@@ -2,8 +2,7 @@ import { LocaleLink } from 'app/i18n/locale-link'
 import ListItemText from '@mui/material/ListItemText'
 import MenuList from '@mui/material/MenuList'
 import MenuItem from '@mui/material/MenuItem'
-import { Theme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import Box from '@mui/material/Box'
 import { Route } from 'app/types'
 import { Breadcrumbs } from './breadcrumbs'
 
@@ -17,57 +16,57 @@ export const SideNav = ({
   pathname: string
   route: Route
 }) => {
-  const isMobile = useMediaQuery<Theme>((theme) => theme.breakpoints.down('md'))
-
-  if (isMobile) {
-    return <Breadcrumbs pathname={pathname} route={route} />
-  }
-
   return (
-    <MenuList
-      sx={{
-        borderRight: '1px solid',
-        borderColor: 'divider',
-        position: 'sticky',
-        top: `${sideNavTop}px`,
-      }}
-    >
-      <MenuItem component={LocaleLink} to={route.path}>
-        <ListItemText
-          primary={route.name}
-          primaryTypographyProps={{ fontWeight: 700 }}
-        />
-      </MenuItem>
-      {route.children?.map((child) => (
-        <div key={child.path}>
-          <MenuItem
-            component={LocaleLink}
-            selected={
-              pathname === child.path ||
-              (pathname.startsWith(child.path) && !child.children)
-            }
-            sx={{ whiteSpace: 'normal' }}
-            to={child.path}
-          >
-            <ListItemText primary={child.name} />
-          </MenuItem>
-          {pathname.startsWith(child.path) && child.children && (
-            <MenuList dense disablePadding>
-              {child.children?.map(({ name, path }) => (
-                <MenuItem
-                  key={path}
-                  component={LocaleLink}
-                  selected={pathname === path}
-                  to={path}
-                  sx={{ pl: 4 }}
-                >
-                  <ListItemText primary={name} />
-                </MenuItem>
-              ))}
-            </MenuList>
-          )}
-        </div>
-      ))}
-    </MenuList>
+    <>
+      <Box display={{ xs: 'block', md: 'none' }}>
+        <Breadcrumbs pathname={pathname} route={route} />
+      </Box>
+      <MenuList
+        sx={{
+          borderRight: '1px solid',
+          borderColor: 'divider',
+          display: { xs: 'none', md: 'block' },
+          position: 'sticky',
+          top: `${sideNavTop}px`,
+        }}
+      >
+        <MenuItem component={LocaleLink} to={route.path}>
+          <ListItemText
+            primary={route.name}
+            primaryTypographyProps={{ fontWeight: 700 }}
+          />
+        </MenuItem>
+        {route.children?.map((child) => (
+          <div key={child.path}>
+            <MenuItem
+              component={LocaleLink}
+              selected={
+                pathname === child.path ||
+                (pathname.startsWith(child.path) && !child.children)
+              }
+              sx={{ whiteSpace: 'normal' }}
+              to={child.path}
+            >
+              <ListItemText primary={child.name} />
+            </MenuItem>
+            {pathname.startsWith(child.path) && child.children && (
+              <MenuList dense disablePadding>
+                {child.children?.map(({ name, path }) => (
+                  <MenuItem
+                    key={path}
+                    component={LocaleLink}
+                    selected={pathname === path}
+                    to={path}
+                    sx={{ pl: 4 }}
+                  >
+                    <ListItemText primary={name} />
+                  </MenuItem>
+                ))}
+              </MenuList>
+            )}
+          </div>
+        ))}
+      </MenuList>
+    </>
   )
 }
