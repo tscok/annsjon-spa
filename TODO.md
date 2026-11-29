@@ -19,10 +19,10 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 - **Other major upgrades, one branch each:** React 18 → 19 (and `@types/react*`), MUI 5 → 7 (including `@mui/x-date-pickers`; `Unstable_Grid2` is now `Grid`), Vite 5 → 7 (and `@vitejs/plugin-react`, `vite-plugin-svgr`).
 - **Run `npm audit` again after the upgrades.** Most of the reported issues (babel, esbuild, nanoid, picomatch, js-yaml, mdast-util-to-hast) are in build-time packages and should go away with the upgrades. Fix any that are left over.
 
-## Server (config not in this repo)
+## Server
 
-- **Check that the server sends `index.html` for `/en/...` addresses**, the same way it does for other deep links.
-- **Set caching headers:** long-lived and `immutable` for `/assets/*` (the file names include a content hash), `no-cache` for `index.html`. The `<meta http-equiv="cache-control">` tag that was removed never had any effect.
+- **Check the new `.htaccess` after the first deploy.** It now lives in `public/.htaccess` and ships with the build. Check with `curl -I`: `/` and `/en/about` should return `Cache-Control: no-cache`, a file in `/assets/` should return `max-age=31536000, immutable`, and a missing `/assets/x.js` should return 404. Also check that `http://annsjon.org/about`, `https://www.annsjon.org/about` and `http://www.annsjon.org/about` each return a single 301 to `https://annsjon.org/about`. A 500 error means the host doesn't allow one of the directives (`<If>` needs Apache 2.4). A redirect loop means HTTPS is handled in front of Apache: remove the `%{HTTPS} off` rule and ask the host how to detect HTTPS.
+- **Consider HSTS once the redirects are live.** `public/.htaccess` now sends `www.` and plain `http://` to `https://annsjon.org`. When that has worked for a while, `Header always set Strict-Transport-Security "max-age=31536000"` tells browsers to skip `http://` altogether. Only add it once HTTPS is known to be reliable: browsers then refuse plain HTTP for a year.
 
 ## Small fixes
 

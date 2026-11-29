@@ -3,12 +3,7 @@
 // source, so paths built at runtime (template strings) aren't checked.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
-
-const root = join(import.meta.dirname, '..')
-const appDir = join(root, 'app')
-const pagesDir = join(appDir, 'pages', 'mdx')
-const publicDir = join(root, 'public')
-const locales = ['sv', 'en']
+import { appDir, appRoutes, isMdxPage, locales, publicDir, root } from './site.mjs'
 
 const errors = []
 const rel = (file) => relative(root, file)
@@ -28,17 +23,8 @@ for (const file of sourceFiles.filter((file) => file.endsWith('.mdx'))) {
   }
 }
 
-// Explicit routes like 'volunteer/application'. The '*' catch-all is skipped:
-// it serves MDX pages, which isPage checks on disk.
-const routerSource = readFileSync(join(appDir, 'router.tsx'), 'utf8')
-const appRoutes = new Set(
-  [...routerSource.matchAll(/\bpath: '([^'*]+)'/g)].map(([, path]) => `/${path}`)
-)
-appRoutes.add('/')
-
-const isPage = (path) =>
-  appRoutes.has(path) ||
-  locales.every((locale) => existsSync(join(pagesDir, `${path}-${locale}.mdx`)))
+const routes = appRoutes()
+const isPage = (path) => routes.has(path) || isMdxPage(path)
 
 // Absolute paths in JSX attributes and TS objects (`href="/x"`, `to: '/x'`)
 // and in Markdown links (`[text](/x)`).

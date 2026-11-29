@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --open",
     "check": "node scripts/check-content.mjs",
-    "prod": "npm run check && tsc --noEmit && vite build",
+    "prod": "npm run check && tsc --noEmit && vite build && node scripts/sitemap.mjs",
     "preview": "vite preview"
   },
   "repository": {
