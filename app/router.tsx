@@ -1,9 +1,5 @@
-import {
-  createBrowserRouter,
-  Outlet,
-  RouteObject,
-  RouterProvider,
-} from 'react-router-dom'
+import { createBrowserRouter, Outlet, RouteObject } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
 import { I18nProvider, LanguageProvider } from './i18n'
 import { ErrorBoundary } from './ui/layout/error-boundary'
 import { SiteLayout } from './ui/layout/site-layout'

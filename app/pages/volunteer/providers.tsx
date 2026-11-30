@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router'
 import { FormProvider } from 'app/form/provider'
 import { DateProvider } from './date-provider'
 import { formState } from './form-state'
