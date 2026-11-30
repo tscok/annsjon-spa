@@ -6,6 +6,10 @@ updates:
       interval: monthly
     cooldown:
       default-days: 7
+    ignore:
+      # Major versions follow the Node version in .nvmrc and are bumped with it.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       # The first matching group wins, so the families come before the catch-all.
       mui:
