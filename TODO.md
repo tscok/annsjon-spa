@@ -11,6 +11,7 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Dependencies
 
+- **Move back to TypeScript 7 once typescript-eslint supports it.** TypeScript 7.0 has no JavaScript API, and typescript-eslint 8 only works with TypeScript up to 6.0 or with 7.1 (in beta as of December 2026), so the project stays on 6.0 for now and Dependabot ignores `typescript` 7. TypeScript 7 typechecks this code with no changes and about three times faster.
 - **Upgrade React 18 → 19** (and `@types/react*`).
 - **Make the typecheck notice dependency upgrades.** `tsc -b` keeps its results in `node_modules/.tmp/*.tsbuildinfo` and skips the check when no source file changed, so after the MUI 9 upgrade it reported no errors while `tsc -b --force` found 31. `npm run prod` runs the cached version. Using `--force` there, or clearing the cache after `npm install`, would close the gap.
 - **Silence the `HydrateFallback` warning.** Since React Router 7, the dev console warns `No HydrateFallback element provided to render during initial hydration` on every page load, because the first matched routes are `lazy`. A `HydrateFallback` on the root route (or loading those routes eagerly) removes it.

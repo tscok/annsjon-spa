@@ -20,7 +20,7 @@ export function FormProvider<T extends object>({
       setStatus('loading')
       const response = await formClient.submit(data)
       setStatus(response.status === 200 ? 'success' : 'error')
-    } catch (e) {
+    } catch {
       setStatus('error')
     }
   }

@@ -10,6 +10,9 @@ updates:
       # Major versions follow the Node version in .nvmrc and are bumped with it.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # typescript-eslint doesn't support TypeScript 7.0 (see TODO.md).
+      - dependency-name: 'typescript'
+        versions: ['>=7']
     groups:
       # The first matching group wins, so the families come before the catch-all.
       mui:
