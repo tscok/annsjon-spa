@@ -7,5 +7,5 @@ export const LocaleLink = forwardRef<HTMLAnchorElement, LinkProps>(
     const { localizePath } = useLanguage()
     const localizedTo = typeof to === 'string' ? localizePath(to) : to
     return <Link ref={ref} to={localizedTo} {...props} />
-  }
+  },
 )

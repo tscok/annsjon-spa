@@ -2,7 +2,7 @@ export class Api {
   private async makeRequest(
     path: string,
     method: 'GET' | 'POST',
-    body?: FormData
+    body?: FormData,
   ) {
     let response: Response
     try {

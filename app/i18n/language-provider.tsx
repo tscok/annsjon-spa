@@ -22,7 +22,7 @@ export const LanguageProvider = ({ children }: PropsWithChildren) => {
   const location = useLocation()
   const navigate = useNavigate()
   const [cookiesEnabled, setCookiesEnabled] = useState(
-    () => !!getLocalStorageLocale()
+    () => !!getLocalStorageLocale(),
   )
 
   const locale = getLocale(location.pathname)
@@ -45,7 +45,7 @@ export const LanguageProvider = ({ children }: PropsWithChildren) => {
 
   const localize = useCallback(
     (path: string) => localizePath(path, locale),
-    [locale]
+    [locale],
   )
 
   useEffect(() => {

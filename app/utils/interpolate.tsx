@@ -2,7 +2,7 @@ import { Fragment, ReactNode } from 'react'
 
 export function interpolate(
   text: string,
-  values: Record<string, ReactNode>
+  values: Record<string, ReactNode>,
 ): string | JSX.Element[] {
   const pattern = /([$][0-9]+)/g
   const matches = text.match(pattern)

@@ -3,7 +3,7 @@ import { projects, ProjectName } from 'app/data/projects'
 import { MediaCardType } from 'app/types'
 
 export function useProjects(
-  excludeName?: ProjectName
+  excludeName?: ProjectName,
 ): MediaCardType<ProjectName>[] {
   const t = useDictionary('startpage')
 

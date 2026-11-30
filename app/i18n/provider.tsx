@@ -13,7 +13,7 @@ export const I18nProvider = ({ children }: PropsWithChildren) => {
 
   const value = useMemo(
     () => ({ dictionary: dictionaries[language.locale] }),
-    [language.locale]
+    [language.locale],
   )
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
