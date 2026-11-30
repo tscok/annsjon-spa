@@ -1,0 +1,33 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      # The first matching group wins, so the families come before the catch-all.
+      mui:
+        patterns: ['@mui/*', '@emotion/*']
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
+      build:
+        patterns:
+          - 'vite'
+          - '@vitejs/*'
+          - 'vite-plugin-*'
+          - '@mdx-js/*'
+          - 'remark-*'
+          - '@types/mdx'
+      minor-and-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
