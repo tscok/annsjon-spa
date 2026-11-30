@@ -12,10 +12,11 @@ Website for Lake Ånnsjön Bird Observatory (annsjon.org): a mostly static, text
 - `npm run prod`: content check, typecheck, production build to `dist/`, then `scripts/sitemap.mjs` writes `dist/sitemap.xml` (any failure stops the build)
 - `npm run check`: content check only (`scripts/check-content.mjs`): every MDX page has both `-sv` and `-en` files, and internal links, `src` paths, menu entries and data `to`/`href` fields point to an existing page, route or file in `public/`
 - `npm run preview`: serve the built `dist/`
-- `npm test`: `npm run prod`, then the Playwright smoke test (`tests/smoke.spec.ts`) against `vite preview`. It visits every public page in both locales and fails on console errors, failed requests, missing files or the not-found page, and checks the language toggle, `/en` links and the `/` → `/en` redirect. The volunteer form tests stand in for `/service.php` with `page.route`, covering success, an HTTP error, `"status": 400` in the body and a network failure. `npx playwright test` reruns it without rebuilding. A new machine first needs `npx playwright install chromium`.
+- `npm test`: `prettier --check .`, then `npm run prod`, then the Playwright smoke test (`tests/smoke.spec.ts`) against `vite preview`. It visits every public page in both locales and fails on console errors, failed requests, missing files or the not-found page, and checks the language toggle, `/en` links and the `/` → `/en` redirect. The volunteer form tests stand in for `/service.php` with `page.route`, covering success, an HTTP error, `"status": 400` in the body and a network failure. `npx playwright test` reruns it without rebuilding. A new machine first needs `npx playwright install chromium`.
+- `npm run format`: format everything with Prettier (`.prettierrc`: no semicolons, single quotes). `.prettierignore` skips MDX files, because Prettier only parses MDX 1.
 - `npx tsc -b`: typecheck (`strict`, `noUnusedLocals`, `noUnusedParameters`). `tsconfig.json` only references two projects: `tsconfig.app.json` for `app/` (browser code, no Node types) and `tsconfig.node.json` for `playwright.config.ts`, `tests/` and `scripts/` (Node types).
 
-There is no linter. To verify a change, run `npm test`. The typecheck does not cover `.mdx` files, but the content check and the smoke test do.
+There is no linter, only Prettier for formatting. To verify a change, run `npm test`. The typecheck does not cover `.mdx` files, but the content check and the smoke test do.
 
 Import from the app root with the `app/` alias (for example `import { H2 } from 'app/ui/text/heading'`). It is configured in both `vite.config.js` and `tsconfig.app.json`.
 

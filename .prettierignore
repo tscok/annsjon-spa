@@ -1,0 +1,3 @@
+# Prettier only parses MDX 1; the pages use MDX 3.
+*.mdx
+package-lock.json
