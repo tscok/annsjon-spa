@@ -11,8 +11,7 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Dependencies
 
-- **Upgrade React Router (6 → 7) first.** `npm audit fix` brought `@remix-run/router` up to 1.23.4, but `npm audit` still reports a moderate open-redirect issue (backslash paths in `<Link>` and `useNavigate`) that is only fixed in v7. In v7 the package is just `react-router`.
-- **Other major upgrades, one branch each:** React 18 → 19 (and `@types/react*`), MUI 5 → 7 (including `@mui/x-date-pickers`; `Unstable_Grid2` is now `Grid`), Vite 5 → 8 (and `@vitejs/plugin-react`, `vite-plugin-svgr`). The Vite upgrade fixes the remaining esbuild issue, which only affects the local dev server.
+- **Major upgrades, one branch each:** React 18 → 19 (and `@types/react*`), MUI 5 → 7 (including `@mui/x-date-pickers`; `Unstable_Grid2` is now `Grid`), Vite 5 → 8 (and `@vitejs/plugin-react`, `vite-plugin-svgr`). The Vite upgrade fixes the remaining esbuild issue, which only affects the local dev server.
 - **Run `npm audit` again after the upgrades.** Fix anything left over.
 
 ## Server
