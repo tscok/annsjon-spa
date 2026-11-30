@@ -18,15 +18,15 @@ const alternates = (path) =>
   ]
     .map(
       ([hreflang, href]) =>
-        `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}"/>`
+        `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}"/>`,
     )
     .join('\n')
 
 const entries = paths.flatMap((path) =>
   locales.map(
     (locale) =>
-      `  <url>\n    <loc>${url(path, locale)}</loc>\n${alternates(path)}\n  </url>`
-  )
+      `  <url>\n    <loc>${url(path, locale)}</loc>\n${alternates(path)}\n  </url>`,
+  ),
 )
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

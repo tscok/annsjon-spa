@@ -11,5 +11,5 @@ root.render(
     <ThemeProvider>
       <Router />
     </ThemeProvider>
-  </StrictMode>
+  </StrictMode>,
 )

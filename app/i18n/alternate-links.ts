@@ -1,12 +1,16 @@
 import { Locale } from 'app/types'
 import { localizePath } from './locale-path'
 
-const hreflangs: Record<string, Locale> = { sv: 'sv', en: 'en', 'x-default': 'sv' }
+const hreflangs: Record<string, Locale> = {
+  sv: 'sv',
+  en: 'en',
+  'x-default': 'sv',
+}
 
 export function setAlternateLinks(path: string) {
   for (const [hreflang, locale] of Object.entries(hreflangs)) {
     let link = document.head.querySelector<HTMLLinkElement>(
-      `link[rel="alternate"][hreflang="${hreflang}"]`
+      `link[rel="alternate"][hreflang="${hreflang}"]`,
     )
     if (!link) {
       link = document.createElement('link')

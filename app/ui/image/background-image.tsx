@@ -10,7 +10,7 @@ type CreditProps = {
 
 const getCreditStyle = (
   { content, placement = 'left', variant = 'dark' }: CreditProps,
-  theme: Theme
+  theme: Theme,
 ) => {
   const bgColor = variant === 'dark' ? 'black' : 'white'
   const color = variant === 'dark' ? 'white' : 'black'

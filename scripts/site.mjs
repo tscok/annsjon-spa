@@ -14,7 +14,7 @@ export const locales = ['sv', 'en']
 export function appRoutes() {
   const source = readFileSync(join(appDir, 'router.tsx'), 'utf8')
   const paths = [...source.matchAll(/\bpath: '([^'/*?][^'*?]*)'/g)].map(
-    ([, path]) => `/${path}`
+    ([, path]) => `/${path}`,
   )
   return new Set(['/', ...paths])
 }
@@ -41,7 +41,9 @@ export function mdxSnippets() {
   for (const file of readdirSync(pagesDir, { recursive: true })) {
     if (!file.endsWith('.mdx')) continue
     const source = readFileSync(join(pagesDir, file), 'utf8')
-    for (const [, target] of source.matchAll(/^import .+ from '(\.[^']+)-(?:sv|en)\.mdx'/gm)) {
+    for (const [, target] of source.matchAll(
+      /^import .+ from '(\.[^']+)-(?:sv|en)\.mdx'/gm,
+    )) {
       const path = join(dirname(join(pagesDir, file)), target)
       snippets.add(`/${relative(pagesDir, path).split('\\').join('/')}`)
     }

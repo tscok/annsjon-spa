@@ -52,7 +52,7 @@ for (const locale of locales) {
       await expect(page.locator('html')).toHaveAttribute('lang', locale)
       await expect(page.locator('main h2').first()).toBeVisible()
       await expect(
-        page.getByRole('heading', { name: notFoundHeading[locale] })
+        page.getByRole('heading', { name: notFoundHeading[locale] }),
       ).toHaveCount(0)
       await page.waitForLoadState('networkidle')
       expect(errors).toEqual([])
@@ -62,7 +62,7 @@ for (const locale of locales) {
   test(`unknown page shows not-found in ${locale}`, async ({ page }) => {
     await page.goto(localize('/no-such-page', locale))
     await expect(
-      page.getByRole('heading', { name: notFoundHeading[locale] })
+      page.getByRole('heading', { name: notFoundHeading[locale] }),
     ).toBeVisible()
   })
 }
@@ -88,7 +88,7 @@ test('links on English pages stay under /en', async ({ page }) => {
     .evaluateAll((links) => links.map((link) => link.getAttribute('href')))
 
   const internal = hrefs.filter(
-    (href) => href && !/^\/(download|images|assets)\//.test(href)
+    (href) => href && !/^\/(download|images|assets)\//.test(href),
   )
   expect(internal.length).toBeGreaterThan(10)
   for (const href of internal) {
@@ -107,7 +107,7 @@ test('Great Snipe year reports still load by URL', async ({ page }) => {
   for (const year of [2004, 2009]) {
     await page.goto(`/projects/great-snipe/${year}`)
     await expect(
-      page.getByRole('heading', { name: notFoundHeading.sv })
+      page.getByRole('heading', { name: notFoundHeading.sv }),
     ).toHaveCount(0)
     await expect(page.locator('main h2').first()).toBeVisible()
   }
@@ -130,7 +130,7 @@ test.describe('volunteer application', () => {
               status: outcome.status,
               json: typeof outcome.body === 'object' ? outcome.body : undefined,
               body: typeof outcome.body === 'string' ? outcome.body : undefined,
-            })
+            }),
       )
 
       await page.goto('/en/volunteer/application')
@@ -146,7 +146,9 @@ test.describe('volunteer application', () => {
         await expect(alert).toContainText('Your application has been sent!')
       } else {
         await expect(alert).toContainText('could not be sent')
-        await expect(page.getByRole('textbox', { name: 'Your Data' })).toHaveValue(/Ada/)
+        await expect(
+          page.getByRole('textbox', { name: 'Your Data' }),
+        ).toHaveValue(/Ada/)
       }
     })
   }

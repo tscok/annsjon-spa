@@ -3,7 +3,14 @@
 // source, so paths built at runtime (template strings) aren't checked.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { appDir, appRoutes, isMdxPage, locales, publicDir, root } from './site.mjs'
+import {
+  appDir,
+  appRoutes,
+  isMdxPage,
+  locales,
+  publicDir,
+  root,
+} from './site.mjs'
 
 const errors = []
 const rel = (file) => relative(root, file)
@@ -18,7 +25,9 @@ for (const file of sourceFiles.filter((file) => file.endsWith('.mdx'))) {
   const [, base, locale] = match
   for (const other of locales.filter((l) => l !== locale)) {
     if (!existsSync(`${base}-${other}.mdx`)) {
-      errors.push(`${rel(file)}: missing ${other} version ${rel(`${base}-${other}.mdx`)}`)
+      errors.push(
+        `${rel(file)}: missing ${other} version ${rel(`${base}-${other}.mdx`)}`,
+      )
     }
   }
 }
@@ -43,7 +52,9 @@ for (const file of sourceFiles) {
         const path = link.replace(/[?#].*$/, '').replace(/(.)\/$/, '$1')
         const where = `${rel(file)}:${index + 1}`
         if (path === '/en' || path.startsWith('/en/')) {
-          errors.push(`${where}: ${link} has a locale prefix; links stay locale-free`)
+          errors.push(
+            `${where}: ${link} has a locale prefix; links stay locale-free`,
+          )
         } else if (/\.[a-z0-9]+$/i.test(path)) {
           // A file extension means a static asset, not a page.
           if (!existsSync(join(publicDir, decodeURIComponent(path)))) {
