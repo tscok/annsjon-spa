@@ -8,8 +8,12 @@ import path from 'path'
 export default defineConfig({
   resolve: {
     alias: {
-      app: path.resolve(__dirname, './app'),
+      app: path.resolve(import.meta.dirname, 'app'),
     },
+  },
+  // @mui/icons-material 5 subpath imports are CommonJS; drop with MUI 7.
+  legacy: {
+    inconsistentCjsInterop: true,
   },
   plugins: [
     {
