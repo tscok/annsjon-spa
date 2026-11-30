@@ -16,7 +16,7 @@ Website for Lake Ånnsjön Bird Observatory (annsjon.org): a mostly static, text
 - `npm run format`: format everything with Prettier (`.prettierrc`: no semicolons, single quotes). `.prettierignore` skips MDX files, because Prettier only parses MDX 1.
 - `npx tsc -b`: typecheck (`strict`, `noUnusedLocals`, `noUnusedParameters`). `tsconfig.json` only references two projects: `tsconfig.app.json` for `app/` (browser code, no Node types) and `tsconfig.node.json` for `playwright.config.ts`, `tests/` and `scripts/` (Node types).
 
-There is no linter, only Prettier for formatting. To verify a change, run `npm test`. GitHub Actions (`.github/workflows/test.yml`) runs `npm test` on every pull request and push to `master`, on the Node version in `.nvmrc`. The typecheck does not cover `.mdx` files, but the content check and the smoke test do.
+There is no linter, only Prettier for formatting. To verify a change, run `npm test`. GitHub Actions (`.github/workflows/test.yml`) runs `npm test` on every pull request and push to `master`, on the Node version in `.nvmrc`. Dependabot (`.github/dependabot.yml`) opens grouped update PRs once a month: MUI, React and the build tools each get one PR, all other minor and patch updates share one, and other major updates come one per package. The typecheck does not cover `.mdx` files, but the content check and the smoke test do.
 
 Import from the app root with the `app/` alias (for example `import { H2 } from 'app/ui/text/heading'`). It is configured in both `vite.config.js` and `tsconfig.app.json`.
 
