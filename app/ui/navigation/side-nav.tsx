@@ -18,7 +18,7 @@ export const SideNav = ({
 }) => {
   return (
     <>
-      <Box display={{ xs: 'block', md: 'none' }}>
+      <Box sx={{ display: { xs: 'block', md: 'none' } }}>
         <Breadcrumbs pathname={pathname} route={route} />
       </Box>
       <MenuList
@@ -33,7 +33,7 @@ export const SideNav = ({
         <MenuItem component={LocaleLink} to={route.path}>
           <ListItemText
             primary={route.name}
-            primaryTypographyProps={{ fontWeight: 700 }}
+            slotProps={{ primary: { sx: { fontWeight: 700 } } }}
           />
         </MenuItem>
         {route.children?.map((child) => (

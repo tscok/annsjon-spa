@@ -38,7 +38,7 @@ export const EventItem = ({ date, href, title }: EventItemProps) => {
         </Avatar>
       </ListItemAvatar>
       <ListItemText
-        primary={<Typography fontWeight={500}>{title}</Typography>}
+        primary={<Typography sx={{ fontWeight: 500 }}>{title}</Typography>}
         secondary={<CalendarDates from={date.from} to={date.to} />}
       />
       <ChevronRightSharpIcon />

@@ -18,7 +18,7 @@ export const SiteTitle = ({ children }: PropsWithChildren) => (
     to="/"
     underline="none"
   >
-    <Stack alignItems="center" direction="row" spacing={1}>
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
       <Avatar
         sx={{ backgroundColor: 'transparent', width: size, height: size }}
       >

@@ -11,7 +11,8 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Dependencies
 
-- **Major upgrades, one branch each:** React 18 → 19 (and `@types/react*`), MUI 5 → 7 (including `@mui/x-date-pickers`; `Unstable_Grid2` is now `Grid`). After the MUI upgrade, remove `legacy.inconsistentCjsInterop` from `vite.config.js`: it's only there because `@mui/icons-material` 5 subpath imports are CommonJS.
+- **Upgrade React 18 → 19** (and `@types/react*`).
+- **Make the typecheck notice dependency upgrades.** `tsc -b` keeps its results in `node_modules/.tmp/*.tsbuildinfo` and skips the check when no source file changed, so after the MUI 9 upgrade it reported no errors while `tsc -b --force` found 31. `npm run prod` runs the cached version. Using `--force` there, or clearing the cache after `npm install`, would close the gap.
 - **Silence the `HydrateFallback` warning.** Since React Router 7, the dev console warns `No HydrateFallback element provided to render during initial hydration` on every page load, because the first matched routes are `lazy`. A `HydrateFallback` on the root route (or loading those routes eagerly) removes it.
 
 ## Server

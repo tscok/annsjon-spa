@@ -135,9 +135,8 @@ export const Form = () => {
       </Stack>
       <Stack
         direction={{ xs: 'column', md: 'row' }}
-        justifyContent="space-between"
-        mt={2}
         spacing={{ xs: 2 }}
+        sx={{ justifyContent: 'space-between', mt: 2 }}
       >
         <Span small>{t('mandatory-fields')}</Span>
         <Button

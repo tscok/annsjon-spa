@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box'
-import Grid from '@mui/material/Unstable_Grid2'
+import Grid from '@mui/material/Grid'
 import Typography from '@mui/material/Typography'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { BackgroundImage } from 'app/ui/image/background-image'
@@ -19,8 +19,8 @@ export const Directions = () => {
         }}
       >
         <Grid container columnSpacing={4}>
-          <Grid md={6}></Grid>
-          <Grid md={6}>
+          <Grid size={{ md: 6 }}></Grid>
+          <Grid size={{ md: 6 }}>
             <Typography
               component="div"
               variant="h3"

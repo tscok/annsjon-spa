@@ -20,16 +20,15 @@ export const SiteFooter = () => {
   return (
     <PageSection bgColor="dark">
       <Stack
-        alignItems="center"
         direction={{ xs: 'column', lg: 'row' }}
-        justifyContent="space-between"
+        sx={{ alignItems: 'center', justifyContent: 'space-between' }}
       >
-        <Stack justifyContent="space-between">
+        <Stack sx={{ justifyContent: 'space-between' }}>
           <Stack
-            alignItems="center"
             component="nav"
             direction={{ xs: 'column', md: 'row' }}
             spacing={1}
+            sx={{ alignItems: 'center' }}
           >
             {routes.map((route) => (
               <FooterButton
@@ -42,7 +41,7 @@ export const SiteFooter = () => {
             ))}
           </Stack>
           <Stack sx={{ mt: 4, alignItems: { xs: 'center', lg: 'start' } }}>
-            <Stack alignItems="center" direction="row">
+            <Stack direction="row" sx={{ alignItems: 'center' }}>
               <FooterButton
                 aria-label="change language"
                 onClick={changeLanguage}
@@ -61,9 +60,8 @@ export const SiteFooter = () => {
             </Stack>
             <div>
               <Typography
-                color="common.white"
                 variant="caption"
-                sx={{ ml: 0.5 }}
+                sx={{ color: 'common.white', ml: 0.5 }}
               >
                 {interpolate(t('webmaster'), {
                   $1: (

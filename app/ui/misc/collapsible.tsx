@@ -23,7 +23,7 @@ export const Collapsible = ({
   subtitle,
   title,
 }: CollapsibleProps) => (
-  <Box my={3} mx={{ md: -2 }}>
+  <Box sx={{ my: 3, mx: { md: -2 } }}>
     <Accordion
       expanded={expanded}
       disableGutters
