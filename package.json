@@ -11,6 +11,9 @@
     "test": "prettier --check . && npm run prod && playwright test",
     "format": "prettier --write ."
   },
+  "engines": {
+    "node": ">=22.12"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tscok/annsjon-spa.git"
