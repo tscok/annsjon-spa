@@ -83,6 +83,7 @@ test('language toggle keeps the page and query', async ({ page }) => {
 
 test('links on English pages stay under /en', async ({ page }) => {
   await page.goto('/en/projects')
+  await expect(page.locator('main h2').first()).toBeVisible()
   const hrefs = await page
     .locator('a[href^="/"]')
     .evaluateAll((links) => links.map((link) => link.getAttribute('href')))
