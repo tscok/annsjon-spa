@@ -45,6 +45,11 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 
 **Server config:** the site runs on Apache. `public/.htaccess` (copied into `dist/`) redirects `www.` and plain `http://` to `https://annsjon.org`, rewrites client-side routes, including `/en/...`, to `index.html`, keeps `index.html` uncached and caches the hashed files in `/assets/` for good. Missing files under `assets/`, `images/` and `download/` return 404, not the app. `public/robots.txt` allows crawling everything and points to the generated sitemap. The sitemap and the smoke test share one page list, `publicPages()` in `scripts/site.mjs`: every route and MDX page with both locale files, except snippets (MDX files imported by other MDX files, such as `volunteer/requirements/*`) and the unlisted pages (not-found, the form confirmation, the Great Snipe year reports). Keep `/assets/` crawlable, because pages are rendered with JavaScript.
 
+## Conventions
+
+- **Comment only edge cases.** Don't add comments that restate the code or JSDoc on props and helpers. A short comment is right where the reason for the code isn't obvious and a reader would otherwise "fix" it and break something, for example `location.key === 'default'` only matching the initial page load. Build scripts with regex or heuristic logic, such as `scripts/check-content.mjs`, are an exception: a short header and comments on the patterns and skips help there. Explain design choices in the PR description instead.
+- **Fix inside existing abstractions.** Keep the existing classes, files and layers and fix the problem in place, even when an abstraction has only one user (`app/api/api.ts` and `form-client.ts` stay, for example). If removing a layer seems worthwhile, suggest it separately instead of doing it as part of a fix.
+
 ## Recurring content updates
 
 Event dates are changed each season in `app/data/events.ts` only. The start page and the event MDX pages (`<CalendarDates {...events.openHouse.date} />`) both read from it. To show or hide an event on the start page, edit the list in `app/startpage/sections/intro.tsx`.
