@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box'
-import Grid from '@mui/material/Unstable_Grid2'
+import Grid from '@mui/material/Grid'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
 import { events } from 'app/data/events'
@@ -23,12 +23,12 @@ export const Intro = () => {
   return (
     <PageSection>
       <Grid container columnSpacing={6} rowSpacing={3}>
-        <Grid xs={12} sm={10} md={6}>
-          <Box px={{ sm: 0, md: 3 }}>
+        <Grid size={{ xs: 12, sm: 10, md: 6 }}>
+          <Box sx={{ px: { sm: 0, md: 3 } }}>
             <MdxContent files={mdx} path="./mdx/intro" />
           </Box>
         </Grid>
-        <Grid xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <List
             dense
             sx={{

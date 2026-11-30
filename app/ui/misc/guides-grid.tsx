@@ -1,4 +1,4 @@
-import Grid from '@mui/material/Unstable_Grid2'
+import Grid from '@mui/material/Grid'
 import { GuideName } from 'app/data/guides'
 import { useGuides } from 'app/hooks/use-guides'
 import { MediaCard } from './media-card'
@@ -9,7 +9,7 @@ export const GuidesGrid = ({ exclude }: { exclude?: GuideName }) => {
   return (
     <Grid container columnSpacing={4} rowSpacing={3}>
       {guides.map((guide) => (
-        <Grid key={guide.id} sm={6}>
+        <Grid key={guide.id} size={{ sm: 6 }}>
           <MediaCard
             {...guide}
             ariaLabel="guide link"

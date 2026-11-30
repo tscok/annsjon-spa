@@ -35,7 +35,7 @@ export const Divider = ({ children, light, vertical }: DividerProps) => {
   return (
     <Hr>
       {children && (
-        <Typography variant="caption" color="GrayText">
+        <Typography variant="caption" sx={{ color: 'GrayText' }}>
           {children}
         </Typography>
       )}

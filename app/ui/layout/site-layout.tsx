@@ -12,7 +12,7 @@ export const SiteLayout = ({ children }: { children?: ReactNode }) => (
   <>
     <Container disableGutters maxWidth="lg">
       <Paper elevation={3} square>
-        <Stack minHeight="100vh">
+        <Stack sx={{ minHeight: '100vh' }}>
           <SiteHeader />
           <SiteMain>
             {children ?? <Outlet />}

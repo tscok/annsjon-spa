@@ -44,11 +44,10 @@ export const DatePicker = ({
     onChange={(date) => onChange?.(dateToString(date, format))}
     slotProps={{
       textField: {
-        autoComplete: 'off',
         fullWidth: true,
         helperText,
         id,
-        onBlur: (event) => onBlur?.(event.target.value),
+        onBlur: () => onBlur?.(value ?? ''),
         required,
       },
     }}

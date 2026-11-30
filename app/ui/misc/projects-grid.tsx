@@ -1,4 +1,4 @@
-import Grid from '@mui/material/Unstable_Grid2'
+import Grid from '@mui/material/Grid'
 import { MediaCard } from './media-card'
 import { ProjectName } from 'app/data/projects'
 import { useProjects } from 'app/hooks/use-projects'
@@ -15,7 +15,7 @@ export const ProjectsGrid = ({
   return (
     <Grid container columnSpacing={4} rowSpacing={3}>
       {projects.map((project) => (
-        <Grid key={project.id} sm={12 / columns}>
+        <Grid key={project.id} size={{ sm: 12 / columns }}>
           <MediaCard
             {...project}
             ariaLabel="project link"

@@ -13,7 +13,7 @@ export const Accommodation = () => (
         <ListItemText
           disableTypography
           primary={
-            <Typography variant="body1" fontWeight={500}>
+            <Typography variant="body1" sx={{ fontWeight: 500 }}>
               {accommodator.name}
             </Typography>
           }

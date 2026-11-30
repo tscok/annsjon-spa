@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Button from '@mui/material/Button'
 import Container from '@mui/material/Container'
 import Fade from '@mui/material/Fade'
-import Grid from '@mui/material/Unstable_Grid2'
+import Grid from '@mui/material/Grid'
 import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import TrapFocus from '@mui/material/Unstable_TrapFocus'
@@ -44,27 +44,33 @@ export const CookieBanner = () => {
         >
           <Container disableGutters maxWidth="lg">
             <Grid container rowSpacing={2} sx={{ px: { xs: 3, lg: 6 }, py: 5 }}>
-              <Grid xs={12} md={8}>
+              <Grid size={{ xs: 12, md: 8 }}>
                 <Typography component="div" variant="h5">
                   {t('title')}
                 </Typography>
-                <Typography variant="body1" mt={3}>
+                <Typography variant="body1" sx={{ mt: 3 }}>
                   {t('body.pt1')}
                 </Typography>
-                <Typography variant="body1" mt={2} mb={{ xs: 2, md: 0 }}>
+                <Typography
+                  variant="body1"
+                  sx={{ mt: 2, mb: { xs: 2, md: 0 } }}
+                >
                   {t('body.pt2')}
                 </Typography>
               </Grid>
               <Grid
-                xs={12}
-                md={4}
+                size={{ xs: 12, md: 4 }}
                 sx={{
                   alignItems: 'flex-end',
                   display: { xs: 'block', md: 'flex' },
                   justifyContent: 'flex-end',
                 }}
               >
-                <Stack direction="row" justifyContent="flex-end" spacing={2}>
+                <Stack
+                  direction="row"
+                  spacing={2}
+                  sx={{ justifyContent: 'flex-end' }}
+                >
                   <Button onClick={handleDecline}>{t('reject')}</Button>
                   <Button onClick={handleAccept} variant="contained">
                     {t('allow')}

@@ -14,7 +14,11 @@ const Icon = ({ endDate }: { endDate?: string }) =>
   )
 
 const Span = ({ children }: PropsWithChildren) => (
-  <Typography color="text.secondary" component="span" variant="caption">
+  <Typography
+    component="span"
+    variant="caption"
+    sx={{ color: 'text.secondary' }}
+  >
     {children}
   </Typography>
 )

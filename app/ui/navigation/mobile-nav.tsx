@@ -40,7 +40,7 @@ export const MobileNav = ({
         <MenuIcon />
       </IconButton>
       <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
-        <Box width={300}>
+        <Box sx={{ width: 300 }}>
           <List component="nav">
             {routes.map((route) => (
               <Fragment key={route.path}>
@@ -62,7 +62,7 @@ export const MobileNav = ({
                   >
                     <ListItemText
                       primary={route.name}
-                      primaryTypographyProps={{ fontWeight: 500 }}
+                      slotProps={{ primary: { sx: { fontWeight: 500 } } }}
                     />
                   </ListItemButton>
                 </ListItem>
@@ -104,7 +104,7 @@ export const MobileNav = ({
                 <ListItemText
                   id="mobile-nav-change-language"
                   primary={nextLanguage.name}
-                  primaryTypographyProps={{ fontWeight: 500 }}
+                  slotProps={{ primary: { sx: { fontWeight: 500 } } }}
                 />
               </ListItemButton>
             </ListItem>

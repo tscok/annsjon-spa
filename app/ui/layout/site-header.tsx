@@ -35,7 +35,7 @@ export const SiteHeader = () => {
       <Toolbar>
         <SiteTitle>{t('title')}</SiteTitle>
         <Box sx={{ flexGrow: 1 }} />
-        <Box display={{ xs: 'block', md: 'none' }}>
+        <Box sx={{ display: { xs: 'block', md: 'none' } }}>
           <MobileNav
             nextLanguage={nextLanguage}
             onChangeLanguage={changeLanguage}
@@ -43,10 +43,10 @@ export const SiteHeader = () => {
             routes={routes}
           />
         </Box>
-        <Box alignSelf="stretch" display={{ xs: 'none', md: 'flex' }}>
+        <Box sx={{ alignSelf: 'stretch', display: { xs: 'none', md: 'flex' } }}>
           <TabletNav pathname={pathname} routes={mainRoutes} />
         </Box>
-        <Box alignItems="center" display={{ xs: 'none', sm: 'flex' }}>
+        <Box sx={{ alignItems: 'center', display: { xs: 'none', sm: 'flex' } }}>
           <Divider vertical />
           <IconButton
             aria-label="change language"
