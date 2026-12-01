@@ -33,7 +33,7 @@ export const CalendarDates = ({ from, to, withIcon = false }: DatesProps) => {
       return new Intl.DateTimeFormat(language.locale, {
         dateStyle: 'medium',
       }).format(new Date(dateStr))
-    } catch (error) {
+    } catch {
       return dateStr
     }
   }

@@ -22,33 +22,33 @@ const siteRoutes: RouteObject = {
     {
       index: true,
       lazy: async () => {
-        let { StartPage } = await import('./startpage/startpage')
+        const { StartPage } = await import('./startpage/startpage')
         return { Component: StartPage }
       },
     },
     {
       lazy: async () => {
-        let { PageLayout } = await import('./ui/layout/page-layout')
+        const { PageLayout } = await import('./ui/layout/page-layout')
         return { Component: PageLayout }
       },
       children: [
         {
           lazy: async () => {
-            let { Providers } = await import('./pages/volunteer/providers')
+            const { Providers } = await import('./pages/volunteer/providers')
             return { Component: Providers }
           },
           children: [
             {
               path: 'volunteer/application',
               lazy: async () => {
-                let { Form } = await import('./pages/volunteer/form')
+                const { Form } = await import('./pages/volunteer/form')
                 return { Component: Form }
               },
             },
             {
               path: 'volunteer/application/sent',
               lazy: async () => {
-                let { FormSent } = await import('./pages/volunteer/form-sent')
+                const { FormSent } = await import('./pages/volunteer/form-sent')
                 return { Component: FormSent }
               },
             },
@@ -57,7 +57,7 @@ const siteRoutes: RouteObject = {
         {
           path: '*',
           lazy: async () => {
-            let { Page } = await import('./pages/page')
+            const { Page } = await import('./pages/page')
             return { Component: Page }
           },
         },
