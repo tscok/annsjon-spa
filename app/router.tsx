@@ -69,6 +69,9 @@ const siteRoutes: RouteObject = {
 const config = createBrowserRouter([
   {
     element: <LanguageRoot />,
+    // The first page load waits for lazy route chunks. Without a fallback,
+    // React Router logs a warning on every load.
+    HydrateFallback: () => null,
     children: [siteRoutes],
   },
 ])
