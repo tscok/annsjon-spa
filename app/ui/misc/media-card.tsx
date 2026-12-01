@@ -32,11 +32,13 @@ export function MediaCard<T extends string>({
       to={to}
     >
       <CardMedia
-        component="div"
+        alt=""
+        component="img"
         image={media.src}
+        loading="lazy"
         sx={{
-          backgroundPosition: media.position,
           height: media.height ?? 150,
+          objectPosition: media.position,
         }}
       />
       <CardContent sx={{ px: 0 }}>
