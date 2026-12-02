@@ -1,13 +1,10 @@
 import { Route } from 'app/types'
 
-const isWithin = (pathname: string, path: string) =>
-  path === '/' || pathname === path || pathname.startsWith(`${path}/`)
-
 export function getBreadcrumbs(route: Route, pathname: string) {
   const result: Route[] = []
 
   function getCrumbs(routes: Route[]) {
-    const route = routes.find(({ path }) => isWithin(pathname, path))
+    const route = routes.find(({ path }) => pathname.startsWith(path))
     if (route) {
       result.push({ name: route.name, path: route.path })
     }
