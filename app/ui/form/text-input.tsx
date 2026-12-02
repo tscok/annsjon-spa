@@ -34,24 +34,20 @@ export const YearField = ({
   value = '',
   ...props
 }: YearFieldProps) => {
-  const year = new Date().getFullYear()
-  const min = year - 100
-  const max = year - 16
-  const range = `${min}\u2013${max}`
-  const outOfRange = (input: string) =>
-    input.length === 4 && (Number(input) < min || Number(input) > max)
+  const latest = new Date().getFullYear() - 15
+  const hint = `\u2264 ${latest}`
+  const tooYoung = (input: string) =>
+    input.length === 4 && Number(input) > latest
 
   return (
     <MuiTextField
       {...props}
       autoComplete="bday-year"
-      error={outOfRange(value)}
+      error={tooYoung(value)}
       fullWidth
-      helperText={outOfRange(value) ? range : helperText}
+      helperText={tooYoung(value) ? hint : helperText}
       onChange={(event) => {
-        event.target.setCustomValidity(
-          outOfRange(event.target.value) ? range : '',
-        )
+        event.target.setCustomValidity(tooYoung(event.target.value) ? hint : '')
         onChange?.(event.target.value)
       }}
       slotProps={{

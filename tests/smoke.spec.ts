@@ -164,12 +164,10 @@ test.describe('volunteer application', () => {
   }
 })
 
-test('volunteer application rejects an out-of-range birth year', async ({
-  page,
-}) => {
+test('volunteer application rejects applicants under 15', async ({ page }) => {
   await page.goto('/en/volunteer/application')
   const year = page.getByLabel('Year of Birth')
-  await year.fill('1900')
+  await year.fill(String(new Date().getFullYear() - 14))
   await expect(year).toHaveAttribute('aria-invalid', 'true')
   await page.getByLabel('First name').fill('Ada')
   await page.getByLabel('Last name').fill('Lovelace')
