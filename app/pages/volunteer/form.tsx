@@ -13,7 +13,7 @@ import {
   Select,
   TextArea,
   TextField,
-  YearPicker,
+  YearField,
 } from 'app/ui/form'
 import { H2 } from 'app/ui/text/heading'
 import { Span } from 'app/ui/text/span'
@@ -72,8 +72,8 @@ export const Form = () => {
             ]}
             value={state.gender}
           />
-          <YearPicker
-            id="dob-year-picker"
+          <YearField
+            id="dob-year-field"
             label={t('dob')}
             name="birth"
             onChange={(value) => onUpdate('birth', value)}

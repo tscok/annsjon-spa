@@ -11,6 +11,8 @@ type TextFieldProps = {
   value?: string
 }
 
+type YearFieldProps = Omit<TextFieldProps, 'type'>
+
 type TextAreaProps = TextFieldProps & {
   defaultValue?: string
   minRows?: number
@@ -25,6 +27,40 @@ export const TextField = ({ onChange, value, ...props }: TextFieldProps) => (
     value={value}
   />
 )
+
+export const YearField = ({
+  helperText,
+  onChange,
+  value = '',
+  ...props
+}: YearFieldProps) => {
+  const year = new Date().getFullYear()
+  const min = year - 100
+  const max = year - 16
+  const range = `${min}\u2013${max}`
+  const outOfRange = (input: string) =>
+    input.length === 4 && (Number(input) < min || Number(input) > max)
+
+  return (
+    <MuiTextField
+      {...props}
+      autoComplete="bday-year"
+      error={outOfRange(value)}
+      fullWidth
+      helperText={outOfRange(value) ? range : helperText}
+      onChange={(event) => {
+        event.target.setCustomValidity(
+          outOfRange(event.target.value) ? range : '',
+        )
+        onChange?.(event.target.value)
+      }}
+      slotProps={{
+        htmlInput: { inputMode: 'numeric', maxLength: 4, pattern: '\\d{4}' },
+      }}
+      value={value}
+    />
+  )
+}
 
 export const TextArea = ({
   minRows = 3,

@@ -141,11 +141,15 @@ test.describe('volunteer application', () => {
       await page.getByLabel('Last name').fill('Lovelace')
       await page.getByRole('textbox', { name: 'Presentation' }).fill('Birds!')
       await page.getByLabel('Email').fill('ada@example.com')
+      await page.getByLabel('Year of Birth').fill('1985')
       await page.getByRole('button', { name: 'Send application' }).click()
 
       await expect(page).toHaveURL('/en/volunteer/application/sent')
       expect(postData, 'honeypot is posted empty').toMatch(
         /name="extra"\r\n\r\n\r\n/,
+      )
+      expect(postData, 'birth year is posted').toMatch(
+        /name="birth"\r\n\r\n1985\r\n/,
       )
       const alert = page.getByRole('alert')
       if (outcome.sent) {
@@ -158,6 +162,21 @@ test.describe('volunteer application', () => {
       }
     })
   }
+})
+
+test('volunteer application rejects an out-of-range birth year', async ({
+  page,
+}) => {
+  await page.goto('/en/volunteer/application')
+  const year = page.getByLabel('Year of Birth')
+  await year.fill('1900')
+  await expect(year).toHaveAttribute('aria-invalid', 'true')
+  await page.getByLabel('First name').fill('Ada')
+  await page.getByLabel('Last name').fill('Lovelace')
+  await page.getByRole('textbox', { name: 'Presentation' }).fill('Birds!')
+  await page.getByLabel('Email').fill('ada@example.com')
+  await page.getByRole('button', { name: 'Send application' }).click()
+  await expect(page).toHaveURL('/en/volunteer/application')
 })
 
 test.describe('mobile menu', () => {

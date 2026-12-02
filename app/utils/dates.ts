@@ -1,10 +1,16 @@
-import dayjs from 'dayjs'
 import { DateRange } from 'app/types'
 
+// sv-SE formats as YYYY-MM-DD, which compares as text with the event dates.
+// Stockholm time, because that's where the events happen.
+const today = () =>
+  new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' }).format(
+    new Date(),
+  )
+
 export function isHistory(date: DateRange) {
-  return dayjs() > dayjs(date.to ?? date.from).endOf('day')
+  return today() > (date.to ?? date.from)
 }
 
 export function isOngoing(date: DateRange) {
-  return dayjs() > dayjs(date.from) && !isHistory(date)
+  return today() >= date.from && !isHistory(date)
 }
