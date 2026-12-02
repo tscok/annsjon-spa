@@ -15,5 +15,10 @@
     "noUnusedParameters": true,
     "skipLibCheck": true
   },
-  "include": ["playwright.config.ts", "tests", "scripts"]
+  "include": [
+    "playwright.config.ts",
+    "tests",
+    "scripts",
+    "app/utils/parse-phone.ts"
+  ]
 }
