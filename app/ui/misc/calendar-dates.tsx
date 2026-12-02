@@ -30,8 +30,6 @@ export const CalendarDates = ({ from, to, withIcon = false }: DatesProps) => {
 
   const format = (dateStr: string) => {
     try {
-      // A date-only string is parsed as midnight UTC. Without timeZone, a
-      // visitor west of UTC would see the day before.
       return new Intl.DateTimeFormat(language.locale, {
         dateStyle: 'medium',
         timeZone: 'UTC',
