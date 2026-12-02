@@ -19,5 +19,4 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Misc
 
-- Review `getBreadcrumbs`: it matches path prefixes without a segment boundary
 - Review pages and navigation
