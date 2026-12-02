@@ -19,5 +19,4 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Misc
 
-- Review helper functions: `parsePhone` only removes the first hyphen, and `getBreadcrumbs` matches path prefixes without a segment boundary
 - Review pages and navigation
