@@ -32,6 +32,7 @@ export const CalendarDates = ({ from, to, withIcon = false }: DatesProps) => {
     try {
       return new Intl.DateTimeFormat(language.locale, {
         dateStyle: 'medium',
+        timeZone: 'UTC',
       }).format(new Date(dateStr))
     } catch {
       return dateStr

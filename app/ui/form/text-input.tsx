@@ -11,6 +11,8 @@ type TextFieldProps = {
   value?: string
 }
 
+type YearFieldProps = Omit<TextFieldProps, 'type'>
+
 type TextAreaProps = TextFieldProps & {
   defaultValue?: string
   minRows?: number
@@ -22,6 +24,17 @@ export const TextField = ({ onChange, value, ...props }: TextFieldProps) => (
     autoComplete="off"
     fullWidth
     onChange={(event) => onChange?.(event.target.value)}
+    value={value}
+  />
+)
+
+export const YearField = ({ onChange, value, ...props }: YearFieldProps) => (
+  <MuiTextField
+    {...props}
+    autoComplete="bday-year"
+    fullWidth
+    onChange={(event) => onChange?.(event.target.value)}
+    slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 4 } }}
     value={value}
   />
 )
