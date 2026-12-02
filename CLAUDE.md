@@ -38,7 +38,7 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 
 **Start page** (`app/startpage/`): sections are composed in `startpage.tsx`. The intro text is MDX (`sections/mdx/intro-<locale>.mdx`). The events list in `sections/intro.tsx` picks entries from `app/data/events.ts` and translates their titles. `app/utils/dates.ts` (`isHistory`/`isOngoing`) uses the dates to style past and ongoing events.
 
-**Static data** lives in `app/data/`: `events.ts`, `accommodators.ts`, `guides.ts`, `projects.ts` and `nationalities.ts`. These files hold plain data only. Hooks that translate or filter it, such as `useGuides` and `useProjects`, stay in `app/utils/`. Text fields in guides, projects and events are `startpage` dictionary keys, not display text.
+**Static data** lives in `app/data/`: `events.ts`, `accommodators.ts`, `guides.ts`, `projects.ts` and `nationalities.ts`. These files hold plain data only. Hooks that translate or filter it, such as `useGuides` and `useProjects`, live in `app/hooks/`, and `app/utils/` holds plain helper functions. Text fields in guides, projects and events are `startpage` dictionary keys, not display text.
 
 **Volunteer application form** (`app/pages/volunteer/`): it uses a small custom form context (`app/form/`: provider, `use-form`) and MUI X date pickers (dayjs adapter, set up in `date-provider.tsx`). It submits `FormData` by POST to `/service.php` (`app/api/form-client.ts`). That endpoint is `public/service.php`, which is deployed with the site and mails the application to volunteer@annsjon.org. It answers with `{"status": 200}` or `{"status": 400}` in the body. PHP doesn't run in local dev or under `vite preview`, so the smoke test stands in for it.
 
