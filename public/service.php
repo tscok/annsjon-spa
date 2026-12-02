@@ -87,14 +87,6 @@ $headers = [
   'Reply-To' => $email,
 ];
 
-// -f sets the envelope sender, which SPF checks and bounces go to. On Linux
-// this is what the old ini_set('sendmail_from') did on Windows.
-$sent = mail(
-  'volunteer@annsjon.org',
-  $subject,
-  $message,
-  $headers,
-  '-fnoreply@annsjon.org',
-);
+$sent = mail('volunteer@annsjon.org', $subject, $message, $headers);
 
 respond($sent ? 200 : 400);
