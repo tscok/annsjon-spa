@@ -21,3 +21,4 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 - Review helper functions: `parsePhone` only removes the first hyphen, and `getBreadcrumbs` matches path prefixes without a segment boundary
 - Review pages and navigation
+- Consider `en-GB` for English dates in `CalendarDates`: `'en'` gives US-style "Jun 6, 2026", `'en-GB'` gives "6 Jun 2026"
