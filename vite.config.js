@@ -44,6 +44,9 @@ export default defineConfig({
       },
     },
   },
+  test: {
+    include: ['app/**/*.test.ts'],
+  },
   plugins: [
     {
       enforce: 'pre',

@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test'
-import { parsePhone } from '../app/utils/parse-phone'
+import { expect, test } from 'vitest'
+import { parsePhone } from './parse-phone'
 
 const cases = [
   ['070 - 209 02 31', '+46702090231'],
