@@ -21,4 +21,3 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 - Review date handling and helper functions
 - Review pages and navigation
-- CLAUDE.md says hooks live in app/utils which is incorrect, should be app/hooks
