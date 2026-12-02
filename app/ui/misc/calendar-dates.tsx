@@ -30,7 +30,7 @@ export const CalendarDates = ({ from, to, withIcon = false }: DatesProps) => {
 
   const format = (dateStr: string) => {
     try {
-      return new Intl.DateTimeFormat(language.locale, {
+      return new Intl.DateTimeFormat(language.dateLocale, {
         dateStyle: 'medium',
         timeZone: 'UTC',
       }).format(new Date(dateStr))
