@@ -28,35 +28,16 @@ export const TextField = ({ onChange, value, ...props }: TextFieldProps) => (
   />
 )
 
-export const YearField = ({
-  helperText,
-  onChange,
-  value = '',
-  ...props
-}: YearFieldProps) => {
-  const latest = new Date().getFullYear() - 15
-  const hint = `\u2264 ${latest}`
-  const tooYoung = (input: string) =>
-    input.length === 4 && Number(input) > latest
-
-  return (
-    <MuiTextField
-      {...props}
-      autoComplete="bday-year"
-      error={tooYoung(value)}
-      fullWidth
-      helperText={tooYoung(value) ? hint : helperText}
-      onChange={(event) => {
-        event.target.setCustomValidity(tooYoung(event.target.value) ? hint : '')
-        onChange?.(event.target.value)
-      }}
-      slotProps={{
-        htmlInput: { inputMode: 'numeric', maxLength: 4, pattern: '\\d{4}' },
-      }}
-      value={value}
-    />
-  )
-}
+export const YearField = ({ onChange, value, ...props }: YearFieldProps) => (
+  <MuiTextField
+    {...props}
+    autoComplete="bday-year"
+    fullWidth
+    onChange={(event) => onChange?.(event.target.value)}
+    slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 4 } }}
+    value={value}
+  />
+)
 
 export const TextArea = ({
   minRows = 3,

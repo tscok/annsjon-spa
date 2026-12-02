@@ -164,19 +164,6 @@ test.describe('volunteer application', () => {
   }
 })
 
-test('volunteer application rejects applicants under 15', async ({ page }) => {
-  await page.goto('/en/volunteer/application')
-  const year = page.getByLabel('Year of Birth')
-  await year.fill(String(new Date().getFullYear() - 14))
-  await expect(year).toHaveAttribute('aria-invalid', 'true')
-  await page.getByLabel('First name').fill('Ada')
-  await page.getByLabel('Last name').fill('Lovelace')
-  await page.getByRole('textbox', { name: 'Presentation' }).fill('Birds!')
-  await page.getByLabel('Email').fill('ada@example.com')
-  await page.getByRole('button', { name: 'Send application' }).click()
-  await expect(page).toHaveURL('/en/volunteer/application')
-})
-
 test.describe('mobile menu', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
