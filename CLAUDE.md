@@ -40,7 +40,7 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 
 **Static data** lives in `app/data/`: `events.ts`, `accommodators.ts`, `guides.ts`, `projects.ts` and `nationalities.ts`. These files hold plain data only. Hooks that translate or filter it, such as `useGuides` and `useProjects`, stay in `app/utils/`. Text fields in guides, projects and events are `startpage` dictionary keys, not display text.
 
-**Volunteer application form** (`app/pages/volunteer/`): it uses a small custom form context (`app/form/`: provider, `use-form`) and MUI X date pickers (dayjs adapter, set up in `date-provider.tsx`). It submits `FormData` by POST to `/service.php` (`app/api/form-client.ts`), a server-side endpoint that is **not in this repo** and is unavailable in local dev.
+**Volunteer application form** (`app/pages/volunteer/`): it uses a small custom form context (`app/form/`: provider, `use-form`) and MUI X date pickers (dayjs adapter, set up in `date-provider.tsx`). It submits `FormData` by POST to `/service.php` (`app/api/form-client.ts`). That endpoint is `public/service.php`, which is deployed with the site and mails the application to volunteer@annsjon.org. It answers with `{"status": 200}` or `{"status": 400}` in the body. PHP doesn't run in local dev or under `vite preview`, so the smoke test stands in for it.
 
 **Static assets:** images go in `public/images/`, downloadable files in `public/download/`. Reference them with absolute paths (`/images/...`). SVGs imported as components use the `?react` suffix (vite-plugin-svgr).
 
