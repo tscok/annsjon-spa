@@ -124,15 +124,17 @@ test.describe('volunteer application', () => {
 
   for (const outcome of outcomes) {
     test(`shows the right result on ${outcome.name}`, async ({ page }) => {
-      await page.route('/service.php', (route) =>
-        outcome.status === 0
+      let postData = ''
+      await page.route('/service.php', (route) => {
+        postData = route.request().postData() ?? ''
+        return outcome.status === 0
           ? route.abort()
           : route.fulfill({
               status: outcome.status,
               json: typeof outcome.body === 'object' ? outcome.body : undefined,
               body: typeof outcome.body === 'string' ? outcome.body : undefined,
-            }),
-      )
+            })
+      })
 
       await page.goto('/en/volunteer/application')
       await page.getByLabel('First name').fill('Ada')
@@ -142,6 +144,9 @@ test.describe('volunteer application', () => {
       await page.getByRole('button', { name: 'Send application' }).click()
 
       await expect(page).toHaveURL('/en/volunteer/application/sent')
+      expect(postData, 'honeypot is posted empty').toMatch(
+        /name="extra"\r\n\r\n\r\n/,
+      )
       const alert = page.getByRole('alert')
       if (outcome.sent) {
         await expect(alert).toContainText('Your application has been sent!')

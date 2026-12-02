@@ -15,7 +15,6 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Server
 
-- **Add a honeypot field to the volunteer form.** `public/service.php` now rejects a missing email or empty "about" text, but bots can still fill in the form and mail volunteer@. A hidden field that `service.php` requires to be empty would stop most of them.
 - **Consider HSTS once the redirects have run for a while.** `public/.htaccess` has sent `www.` and plain `http://` to `https://annsjon.org` since 29 November 2026 (checked live). When that has worked for a while, `Header always set Strict-Transport-Security "max-age=31536000"` tells browsers to skip `http://` altogether. Only add it once HTTPS is known to be reliable: browsers then refuse plain HTTP for a year.
 
 ## Misc

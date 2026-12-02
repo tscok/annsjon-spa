@@ -1,5 +1,6 @@
-import { FormEvent } from 'react'
+import { SubmitEvent } from 'react'
 import { useNavigate } from 'react-router'
+import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
 import { useDictionary } from 'app/i18n/use-dictionary'
@@ -25,7 +26,7 @@ export const Form = () => {
   const { language, localizePath } = useLanguage()
   const { onSubmit, onUpdate, state, status } = useForm<FormState>()
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     await onSubmit(new FormData(event.currentTarget))
     navigate(localizePath('/volunteer/application/sent'), { replace: true })
@@ -34,6 +35,12 @@ export const Form = () => {
   return (
     <form onSubmit={handleSubmit}>
       <H2>{t('title')}</H2>
+      {/* Honeypot: service.php rejects the application if this is filled in.
+          Moved off-screen rather than display: none, which some bots skip,
+          and named so browser autofill leaves it alone. */}
+      <Box aria-hidden sx={{ position: 'absolute', left: '-10000px' }}>
+        <input autoComplete="off" name="extra" tabIndex={-1} type="text" />
+      </Box>
       <Stack spacing={{ xs: 2, md: 4 }}>
         <Fieldset>
           <TextField

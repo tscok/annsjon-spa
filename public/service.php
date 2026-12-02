@@ -33,7 +33,14 @@ $about = field('about');
 
 // The browser checks these too, but the endpoint can be posted to directly.
 // FILTER_VALIDATE_EMAIL also rejects line breaks, so $email is safe in a header.
-if (filter_var($email, FILTER_VALIDATE_EMAIL) === false || $about === '') {
+// "extra" is the form's hidden honeypot field: only bots fill it in. A 400
+// rather than a fake success, so a person whose browser filled it in sees
+// the error page and its fallback instead of being silently dropped.
+if (
+  filter_var($email, FILTER_VALIDATE_EMAIL) === false ||
+  $about === '' ||
+  field('extra') !== ''
+) {
   respond(400);
 }
 
