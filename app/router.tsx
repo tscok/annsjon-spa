@@ -34,21 +34,21 @@ const siteRoutes: RouteObject = {
       children: [
         {
           lazy: async () => {
-            const { Providers } = await import('./pages/volunteer/providers')
+            const { Providers } = await import('./volunteer-form/providers')
             return { Component: Providers }
           },
           children: [
             {
               path: 'volunteer/application',
               lazy: async () => {
-                const { Form } = await import('./pages/volunteer/form')
+                const { Form } = await import('./volunteer-form/form')
                 return { Component: Form }
               },
             },
             {
               path: 'volunteer/application/sent',
               lazy: async () => {
-                const { FormSent } = await import('./pages/volunteer/form-sent')
+                const { FormSent } = await import('./volunteer-form/form-sent')
                 return { Component: FormSent }
               },
             },
