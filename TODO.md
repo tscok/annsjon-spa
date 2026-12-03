@@ -19,4 +19,4 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Misc
 
-- Review pages and navigation
+- **Navigation:** rename `app/data/routes.ts` to `menu.ts` (it holds the menu, not the router's routes), make `check-content` fail when an MDX page is neither in the menu nor on a short list of pages deliberately left out of it (`events/*`, `cookies`, the Great Snipe year reports, `not-found`), and make `useExpandedRoutes` match whole path segments like `getBreadcrumbs`.

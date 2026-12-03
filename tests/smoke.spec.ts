@@ -104,6 +104,21 @@ test('returning English visitor is sent from / to /en', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 })
 
+test('drafts, partials and index paths have no URL of their own', async ({
+  page,
+}) => {
+  for (const path of [
+    '/about/support',
+    '/ringing-requirements',
+    '/projects/index',
+  ]) {
+    await page.goto(path)
+    await expect(
+      page.getByRole('heading', { name: notFoundHeading.sv }),
+    ).toBeVisible()
+  }
+})
+
 test('Great Snipe year reports still load by URL', async ({ page }) => {
   for (const year of [2004, 2009]) {
     await page.goto(`/projects/great-snipe/${year}`)
