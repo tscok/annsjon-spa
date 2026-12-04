@@ -20,3 +20,4 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 ## Misc
 
 - **Navigation:** rename `app/data/routes.ts` to `menu.ts` (it holds the menu, not the router's routes), make `check-content` fail when an MDX page is neither in the menu nor on a short list of pages deliberately left out of it (`events/*`, `cookies`, the Great Snipe year reports, `not-found`), and make `useExpandedRoutes` match whole path segments like `getBreadcrumbs`.
+- **More space between long list items.** `Li` in `app/ui/text/list.tsx` has a 0.25rem bottom margin, which suits short items (the packing list, `reports`) but makes items that wrap over several lines run together, as in the quoted observations on `projects/great-snipe/background`. One option is more space only in lists whose items wrap, or `Li` at the full body line height.
