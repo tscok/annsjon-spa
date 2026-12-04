@@ -1,5 +1,6 @@
 import AppBar from '@mui/material/AppBar'
 import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
 import MuiDivider from '@mui/material/Divider'
 import IconButton from '@mui/material/IconButton'
 import Toolbar from '@mui/material/Toolbar'
@@ -32,31 +33,37 @@ export const SiteHeader = () => {
         boxShadow: trigger ? '0px 2px 14px -2px rgba(0,0,0,0.1)' : 'none',
       }}
     >
-      <Toolbar>
-        <SiteTitle>{t('title')}</SiteTitle>
-        <Box sx={{ flexGrow: 1 }} />
-        <Box sx={{ display: { xs: 'block', md: 'none' } }}>
-          <MobileNav
-            nextLanguage={nextLanguage}
-            onChangeLanguage={changeLanguage}
-            pathname={pathname}
-            routes={routes}
-          />
-        </Box>
-        <Box sx={{ alignSelf: 'stretch', display: { xs: 'none', md: 'flex' } }}>
-          <TabletNav pathname={pathname} routes={mainRoutes} />
-        </Box>
-        <Box sx={{ alignItems: 'center', display: { xs: 'none', sm: 'flex' } }}>
-          <Divider vertical />
-          <IconButton
-            aria-label="change language"
-            color="inherit"
-            onClick={changeLanguage}
+      <Container disableGutters maxWidth="lg">
+        <Toolbar>
+          <SiteTitle>{t('title')}</SiteTitle>
+          <Box sx={{ flexGrow: 1 }} />
+          <Box sx={{ display: { xs: 'block', md: 'none' } }}>
+            <MobileNav
+              nextLanguage={nextLanguage}
+              onChangeLanguage={changeLanguage}
+              pathname={pathname}
+              routes={routes}
+            />
+          </Box>
+          <Box
+            sx={{ alignSelf: 'stretch', display: { xs: 'none', md: 'flex' } }}
           >
-            <Emoji>{nextLanguage.emoji}</Emoji>
-          </IconButton>
-        </Box>
-      </Toolbar>
+            <TabletNav pathname={pathname} routes={mainRoutes} />
+          </Box>
+          <Box
+            sx={{ alignItems: 'center', display: { xs: 'none', sm: 'flex' } }}
+          >
+            <Divider vertical />
+            <IconButton
+              aria-label="change language"
+              color="inherit"
+              onClick={changeLanguage}
+            >
+              <Emoji>{nextLanguage.emoji}</Emoji>
+            </IconButton>
+          </Box>
+        </Toolbar>
+      </Container>
       <MuiDivider sx={{ mt: '-1px' }} />
     </AppBar>
   )

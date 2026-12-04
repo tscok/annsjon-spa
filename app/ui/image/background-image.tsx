@@ -1,6 +1,6 @@
 import { PropsWithChildren } from 'react'
 import Box from '@mui/material/Box'
-import { alpha, Theme } from '@mui/material/styles'
+import { alpha, Breakpoint, Theme } from '@mui/material/styles'
 
 type CreditProps = {
   content: string
@@ -41,7 +41,7 @@ export const BackgroundImage = ({
   src,
 }: PropsWithChildren<{
   creditProps?: CreditProps
-  height?: number
+  height?: number | Partial<Record<Breakpoint, number>>
   margin?: string | number
   position?: string
   size?: string

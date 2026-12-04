@@ -10,7 +10,7 @@ export const Hero = () => {
         placement: 'right',
         variant: 'light',
       }}
-      height={320}
+      height={{ xs: 320, lg: 440, xl: 480 }}
       src="/images/annsjon1_steve-dahlfors.jpg"
     />
   )
