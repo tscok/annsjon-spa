@@ -1,5 +1,5 @@
 import type { Theme } from '@mui/material'
-import { createTheme } from '@mui/material/styles'
+import { createTheme, PaletteOptions } from '@mui/material/styles'
 import { sans, serif } from './fonts'
 
 const defaultTheme = createTheme()
@@ -88,12 +88,19 @@ const typography: Partial<Theme['typography']> = {
   },
 }
 
-const palette: Partial<Theme['palette']> = {
+const palette: PaletteOptions = {
   ...defaultTheme.palette,
   mode: 'light',
+  primary: { main: '#1D5A73' },
+  info: { main: '#17384A' },
+  text: {
+    primary: 'rgb(30, 42, 48)',
+    secondary: 'rgba(30, 42, 48, 0.7)',
+    disabled: 'rgba(30, 42, 48, 0.38)',
+  },
   background: {
     ...defaultTheme.palette.background,
-    default: 'rgb(243, 243, 243)',
+    default: 'rgb(239, 237, 231)',
     paper: 'rgb(255, 255, 255)',
   },
 }
