@@ -6,14 +6,15 @@ const defaultTheme = createTheme()
 
 const mobile = defaultTheme.breakpoints.down('sm')
 
+// Not spread from defaultTheme.typography: its variants each name Roboto, which
+// isn't loaded, so buttons and other variants not listed here fell back to it.
 const typography: Partial<Theme['typography']> = {
-  ...defaultTheme.typography,
   fontFamily: sans,
   h1: {
     ...defaultTheme.typography.h1,
     fontFamily: serif,
     fontSize: '2.5rem',
-    fontWeight: 400,
+    fontWeight: 500,
     letterSpacing: 0,
     lineHeight: 1.15,
     [mobile]: { fontSize: '2rem' },
@@ -22,7 +23,7 @@ const typography: Partial<Theme['typography']> = {
     ...defaultTheme.typography.h2,
     fontFamily: serif,
     fontSize: '1.75rem',
-    fontWeight: 400,
+    fontWeight: 500,
     letterSpacing: 0,
     lineHeight: 1.25,
     [mobile]: { fontSize: '1.5rem' },
@@ -39,7 +40,7 @@ const typography: Partial<Theme['typography']> = {
   h4: {
     ...defaultTheme.typography.h4,
     fontFamily: sans,
-    fontSize: '1rem',
+    fontSize: '1.125rem',
     fontWeight: 700,
     letterSpacing: 0,
     lineHeight: 1.4,
@@ -53,29 +54,35 @@ const typography: Partial<Theme['typography']> = {
   h6: {
     ...defaultTheme.typography.h6,
     fontFamily: sans,
-    fontSize: '1rem',
+    fontSize: '1.0625rem',
     fontWeight: 300,
     textTransform: 'uppercase',
   },
   body1: {
     ...defaultTheme.typography.body1,
     fontFamily: sans,
-    fontSize: '1.0625rem',
-    fontWeight: 400,
-    letterSpacing: 0,
-    lineHeight: 1.7,
-  },
-  body2: {
-    ...defaultTheme.typography.body2,
-    fontFamily: sans,
-    fontSize: '0.9375rem',
+    fontSize: '1.125rem',
     fontWeight: 400,
     letterSpacing: 0,
     lineHeight: 1.6,
   },
+  body2: {
+    ...defaultTheme.typography.body2,
+    fontFamily: sans,
+    fontSize: '1rem',
+    fontWeight: 400,
+    letterSpacing: 0,
+    lineHeight: 1.55,
+  },
+  button: {
+    ...defaultTheme.typography.button,
+    fontFamily: sans,
+    fontSize: '0.9375rem',
+  },
   caption: {
     ...defaultTheme.typography.caption,
     fontFamily: sans,
+    fontSize: '0.8125rem',
     fontWeight: 400,
     lineHeight: 2,
   },

@@ -6,7 +6,7 @@ import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { Image } from '../image/image'
-import { serif } from '../theme/fonts'
+import { brand } from '../theme/fonts'
 
 import logotype from 'app/assets/faf_logo.svg'
 
@@ -35,7 +35,7 @@ export const SiteTitle = ({ children }: PropsWithChildren) => {
           id="site-title"
           sx={{
             color: 'common.black',
-            fontFamily: serif,
+            fontFamily: brand,
             fontSize: { xs: '1rem', sm: '1.2rem', lg: '1.5rem' },
             fontWeight: 400,
             letterSpacing: '-0.01562em',
