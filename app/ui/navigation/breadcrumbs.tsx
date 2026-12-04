@@ -28,7 +28,7 @@ export const Breadcrumbs = ({
             aria-current={isLast}
             component={LocaleLink}
             disabled={isLast}
-            sx={{ minWidth: 0, textTransform: 'none' }}
+            sx={{ minWidth: 0 }}
             to={route.path}
           >
             {route.name}
