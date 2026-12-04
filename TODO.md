@@ -9,10 +9,6 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 - **Decide whether to pick the language from browser settings.** First-time visitors to `/` always get Swedish. Using `navigator.language` would help English speakers, but Google's crawler would then be sent from `/` to `/en` and might not index the Swedish start page. If it's added, only do it for real visitors.
 - **Consider removing the cookie banner.** Since #146, the URL decides the language, so the stored locale is only used to send a returning visitor from `/` to `/en`. If that redirect is dropped, nothing is stored and the banner, `enableCookies` and the cookies page could go. If it's kept, the current texts are still accurate.
 
-## Content
-
-- **Give the English FAQ's first questions a section.** `volunteer/information-en.mdx` starts with seven `###` questions directly under the `#` title, before the first `##` section ("Travel & directions"), so the levels skip. A `## General` heading above them would fix it. The Swedish page is shorter and flat, so it has no such gap.
-
 ## Dependencies
 
 - **Move back to TypeScript 7 once typescript-eslint supports it.** TypeScript 7.0 has no JavaScript API, and typescript-eslint 8 only works with TypeScript up to 6.0 or with 7.1 (in beta as of December 2026), so the project stays on 6.0 for now and Dependabot ignores `typescript` 7. TypeScript 7 typechecks this code with no changes and about three times faster.
