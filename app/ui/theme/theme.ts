@@ -56,6 +56,7 @@ const typography: Partial<Theme['typography']> = {
     fontFamily: sans,
     fontSize: '1.0625rem',
     fontWeight: 300,
+    letterSpacing: '0.08em',
     textTransform: 'uppercase',
   },
   body1: {
@@ -78,6 +79,8 @@ const typography: Partial<Theme['typography']> = {
     ...defaultTheme.typography.button,
     fontFamily: sans,
     fontSize: '0.9375rem',
+    letterSpacing: 0,
+    textTransform: 'none',
   },
   caption: {
     ...defaultTheme.typography.caption,

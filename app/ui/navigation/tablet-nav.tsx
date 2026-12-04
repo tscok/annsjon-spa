@@ -37,9 +37,8 @@ export const TabletNav = ({
           sx={{
             color: 'text.primary',
             fontFamily: sans,
-            fontSize: '0.7625rem',
+            fontSize: '1rem',
             minWidth: 0,
-            textTransform: 'uppercase',
             px: { md: 1.5, lg: 2 },
           }}
           value={route.path}
