@@ -29,11 +29,12 @@ const typography: Partial<Theme['typography']> = {
   },
   h3: {
     ...defaultTheme.typography.h3,
-    fontFamily: sans,
-    fontSize: '1.125rem',
-    fontWeight: 600,
+    fontFamily: serif,
+    fontSize: '1.375rem',
+    fontWeight: 700,
     letterSpacing: 0,
-    lineHeight: 1.4,
+    lineHeight: 1.3,
+    [mobile]: { fontSize: '1.25rem' },
   },
   h4: {
     ...defaultTheme.typography.h4,
