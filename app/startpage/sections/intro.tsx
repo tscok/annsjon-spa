@@ -2,11 +2,11 @@ import Box from '@mui/material/Box'
 import Grid from '@mui/material/Grid'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
+import Typography from '@mui/material/Typography'
 import { events } from 'app/data/events'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { PageSection } from 'app/ui/layout/page-section'
 import { EventItem, EventItemProps } from 'app/ui/misc/event-item'
-import { H5 } from 'app/ui/text/heading'
 import { MdxContent, MdxGlob, lazyMdx } from 'app/libs/mdx'
 
 const mdx = lazyMdx(import.meta.glob('./mdx/**/*.mdx') as MdxGlob)
@@ -39,7 +39,9 @@ export const Intro = () => {
             }}
             subheader={
               <ListItem>
-                <H5>{t('events.title')}</H5>
+                <Typography component="h2" variant="h5">
+                  {t('events.title')}
+                </Typography>
               </ListItem>
             }
           >

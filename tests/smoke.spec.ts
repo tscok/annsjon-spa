@@ -38,6 +38,13 @@ function trackErrors(page: Page) {
   return errors
 }
 
+// The start page's h1 is the site name in the header, other pages have their own.
+const expectOnePageTitle = async (page: Page) => {
+  const h1 = page.getByRole('heading', { level: 1 })
+  await expect(h1).toBeVisible()
+  await expect(h1).toHaveCount(1)
+}
+
 const languageToggle = (page: Page) =>
   page.getByRole('banner').getByRole('button', { name: 'change language' })
 
@@ -50,7 +57,7 @@ for (const locale of locales) {
       await page.goto(url)
 
       await expect(page.locator('html')).toHaveAttribute('lang', locale)
-      await expect(page.locator('main h2').first()).toBeVisible()
+      await expectOnePageTitle(page)
       await expect(
         page.getByRole('heading', { name: notFoundHeading[locale] }),
       ).toHaveCount(0)
@@ -83,7 +90,7 @@ test('language toggle keeps the page and query', async ({ page }) => {
 
 test('links on English pages stay under /en', async ({ page }) => {
   await page.goto('/en/projects')
-  await expect(page.locator('main h2').first()).toBeVisible()
+  await expectOnePageTitle(page)
   const hrefs = await page
     .locator('a[href^="/"]')
     .evaluateAll((links) => links.map((link) => link.getAttribute('href')))
@@ -125,7 +132,7 @@ test('Great Snipe year reports still load by URL', async ({ page }) => {
     await expect(
       page.getByRole('heading', { name: notFoundHeading.sv }),
     ).toHaveCount(0)
-    await expect(page.locator('main h2').first()).toBeVisible()
+    await expectOnePageTitle(page)
   }
 })
 

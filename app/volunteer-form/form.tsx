@@ -15,7 +15,7 @@ import {
   TextField,
   YearField,
 } from 'app/ui/form'
-import { H2 } from 'app/ui/text/heading'
+import { H1 } from 'app/ui/text/heading'
 import { Span } from 'app/ui/text/span'
 import { nationalities } from 'app/data/nationalities'
 import { FormState } from './form-state'
@@ -34,7 +34,7 @@ export const Form = () => {
 
   return (
     <form onSubmit={handleSubmit}>
-      <H2>{t('title')}</H2>
+      <H1>{t('title')}</H1>
       {/* Honeypot: service.php rejects the application if this is filled in.
           Moved off-screen rather than display: none, which some bots skip,
           and named so browser autofill leaves it alone. */}

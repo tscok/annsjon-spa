@@ -5,7 +5,7 @@ import { useForm } from 'app/form/use-form'
 import { useLanguage } from 'app/i18n/use-language'
 import { interpolate } from 'app/utils/interpolate'
 import { TextArea } from 'app/ui/form'
-import { H2, H4 } from 'app/ui/text/heading'
+import { H1, H2 } from 'app/ui/text/heading'
 import { A } from 'app/ui/text/a'
 import { P } from 'app/ui/text/p'
 import { getFallback } from './get-fallback'
@@ -20,11 +20,11 @@ export const FormSent = () => {
   if (status === 'error') {
     return (
       <>
-        <H2>{t('title')}</H2>
+        <H1>{t('title')}</H1>
         <Alert severity="error" sx={{ mb: 4 }}>
           {t('alert.error')}
         </Alert>
-        <H4>{t('fallback.title')}</H4>
+        <H2>{t('fallback.title')}</H2>
         <P>
           {interpolate(t('fallback.body'), {
             $1: <A href="mailto:volunteer@annsjon.org" />,
@@ -43,7 +43,7 @@ export const FormSent = () => {
   if (status === 'success') {
     return (
       <>
-        <H2>{t('title')}</H2>
+        <H1>{t('title')}</H1>
         <Alert severity="success" sx={{ mb: 4 }}>
           {t('alert.success')}
         </Alert>

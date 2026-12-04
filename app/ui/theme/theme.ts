@@ -4,30 +4,45 @@ import { sans, serif } from './fonts'
 
 const defaultTheme = createTheme()
 
+const mobile = defaultTheme.breakpoints.down('sm')
+
 const typography: Partial<Theme['typography']> = {
   ...defaultTheme.typography,
   fontFamily: sans,
   h1: {
-    // only used in layout/site-title
     ...defaultTheme.typography.h1,
     fontFamily: serif,
+    fontSize: '2.5rem',
     fontWeight: 400,
+    letterSpacing: 0,
+    lineHeight: 1.15,
+    [mobile]: { fontSize: '2rem' },
   },
   h2: {
     ...defaultTheme.typography.h2,
     fontFamily: serif,
-    fontSize: '3rem',
-    marginBottom: '2rem',
+    fontSize: '1.75rem',
+    fontWeight: 400,
+    letterSpacing: 0,
+    lineHeight: 1.25,
+    [mobile]: { fontSize: '1.5rem' },
   },
   h3: {
     ...defaultTheme.typography.h3,
     fontFamily: serif,
-    fontSize: '2.5rem',
+    fontSize: '1.375rem',
+    fontWeight: 700,
+    letterSpacing: 0,
+    lineHeight: 1.3,
+    [mobile]: { fontSize: '1.25rem' },
   },
   h4: {
     ...defaultTheme.typography.h4,
-    fontFamily: serif,
-    fontSize: '2rem',
+    fontFamily: sans,
+    fontSize: '1rem',
+    fontWeight: 700,
+    letterSpacing: 0,
+    lineHeight: 1.4,
   },
   h5: {
     ...defaultTheme.typography.h5,
@@ -45,13 +60,18 @@ const typography: Partial<Theme['typography']> = {
   body1: {
     ...defaultTheme.typography.body1,
     fontFamily: sans,
+    fontSize: '1.0625rem',
     fontWeight: 400,
+    letterSpacing: 0,
+    lineHeight: 1.7,
   },
   body2: {
     ...defaultTheme.typography.body2,
     fontFamily: sans,
-    fontSize: '0.9rem',
+    fontSize: '0.9375rem',
     fontWeight: 400,
+    letterSpacing: 0,
+    lineHeight: 1.6,
   },
   caption: {
     ...defaultTheme.typography.caption,
