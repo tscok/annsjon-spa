@@ -27,7 +27,9 @@ export function MediaCard<T extends string>({
       sx={{
         flex: 1,
         textDecoration: 'none',
-        '&:hover h5': { textDecoration: 'underline' },
+        '@media (hover: hover)': {
+          '&:hover h5': { textDecoration: 'underline' },
+        },
       }}
       to={to}
     >
@@ -40,13 +42,7 @@ export function MediaCard<T extends string>({
         }}
       />
       <CardContent sx={{ px: 0 }}>
-        <Typography
-          id={id}
-          variant="h5"
-          sx={{
-            textDecoration: { xs: 'underline', md: 'none' },
-          }}
-        >
+        <Typography id={id} variant="h5">
           {title}
         </Typography>
         <Typography component="p" sx={{ mt: 2 }}>
