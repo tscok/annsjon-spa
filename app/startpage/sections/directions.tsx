@@ -24,7 +24,7 @@ export const Directions = () => {
             <Typography
               component="div"
               variant="h3"
-              sx={{ color: 'common.white' }}
+              sx={{ color: 'common.white', fontSize: '2.5rem' }}
             >
               {t('directions.title')}
             </Typography>

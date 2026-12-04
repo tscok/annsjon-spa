@@ -4,7 +4,7 @@ import { useDictionary } from 'app/i18n/use-dictionary'
 import { interpolate } from 'app/utils/interpolate'
 import { PageContainer } from './page-container'
 import { SiteLayout } from './site-layout'
-import { H2, H3 } from '../text/heading'
+import { H1, H2 } from '../text/heading'
 import { P } from '../text/p'
 import { A } from '../text/a'
 
@@ -16,8 +16,8 @@ export const ErrorBoundary = () => {
     <SiteLayout>
       <PageContainer>
         <Box component="article" sx={{ gridColumnStart: 2 }}>
-          <H2>{isRouteErrorResponse(error) ? error.status : t('status')}</H2>
-          <H3>{t('title')}</H3>
+          <H1>{isRouteErrorResponse(error) ? error.status : t('status')}</H1>
+          <H2>{t('title')}</H2>
           <P>
             {interpolate(t('body'), {
               $1: <A href="mailto:webmaster@annsjon.org" />,

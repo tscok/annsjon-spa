@@ -7,7 +7,7 @@ export const P = ({
   children,
   variant = 'body1',
 }: PropsWithChildren<{ variant?: Variant }>) => (
-  <Typography variant={variant} sx={{ my: '1.25rem' }}>
+  <Typography variant={variant} sx={{ mt: 0, mb: '1rem' }}>
     {children}
   </Typography>
 )
