@@ -1,14 +1,15 @@
 import { useState } from 'react'
+import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Container from '@mui/material/Container'
 import Fade from '@mui/material/Fade'
-import Grid from '@mui/material/Grid'
 import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import TrapFocus from '@mui/material/Unstable_TrapFocus'
 import Typography from '@mui/material/Typography'
 import { useLanguage } from 'app/i18n/use-language'
 import { useDictionary } from 'app/i18n/use-dictionary'
+import { A } from 'app/ui/text/a'
 
 export const CookieBanner = () => {
   const t = useDictionary('cookieDialog')
@@ -43,41 +44,31 @@ export const CookieBanner = () => {
           }}
         >
           <Container disableGutters maxWidth="lg">
-            <Grid container rowSpacing={2} sx={{ px: { xs: 3, lg: 6 }, py: 5 }}>
-              <Grid size={{ xs: 12, md: 8 }}>
-                <Typography component="div" variant="h5">
-                  {t('title')}
-                </Typography>
-                <Typography variant="body1" sx={{ mt: 3 }}>
-                  {t('body.pt1')}
-                </Typography>
-                <Typography
-                  variant="body1"
-                  sx={{ mt: 2, mb: { xs: 2, md: 0 } }}
-                >
-                  {t('body.pt2')}
-                </Typography>
-              </Grid>
-              <Grid
-                size={{ xs: 12, md: 4 }}
-                sx={{
-                  alignItems: 'flex-end',
-                  display: { xs: 'block', md: 'flex' },
-                  justifyContent: 'flex-end',
-                }}
-              >
-                <Stack
-                  direction="row"
-                  spacing={2}
-                  sx={{ justifyContent: 'flex-end' }}
-                >
-                  <Button onClick={handleDecline}>{t('reject')}</Button>
-                  <Button onClick={handleAccept} variant="contained">
-                    {t('allow')}
-                  </Button>
-                </Stack>
-              </Grid>
-            </Grid>
+            <Stack
+              direction="row"
+              spacing={2}
+              sx={{
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                px: { xs: 2, sm: 3, lg: 6 },
+                py: 1.5,
+              }}
+            >
+              <Typography variant="body2">
+                {t('body')}{' '}
+                <Box component="span" sx={{ whiteSpace: 'nowrap' }}>
+                  <A href="/cookies">{t('readMore')}</A>
+                </Box>
+              </Typography>
+              <Stack direction="row" spacing={1} sx={{ flexShrink: 0 }}>
+                <Button onClick={handleDecline} variant="outlined">
+                  {t('reject')}
+                </Button>
+                <Button onClick={handleAccept} variant="contained">
+                  {t('allow')}
+                </Button>
+              </Stack>
+            </Stack>
           </Container>
         </Paper>
       </Fade>

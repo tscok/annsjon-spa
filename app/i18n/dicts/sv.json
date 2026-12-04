@@ -1,8 +1,7 @@
 {
   "cookieDialog": {
-    "title": "Vi använder kakor",
-    "body.pt1": "För att du ska kunna uppleva denna webbplats på bästa sätt använder vi cookies och liknande teknologier för att lagra och/eller hämta viss information på din enhet.",
-    "body.pt2": "Med ditt tillstånd använder vi en permanent cookie för att lagra språkinställningar.",
+    "body": "Vi vill spara ditt språkval i en cookie.",
+    "readMore": "Läs mer",
     "reject": "Neka",
     "allow": "Godkänn"
   },
