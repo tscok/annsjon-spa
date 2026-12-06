@@ -7,9 +7,11 @@ import Typography from '@mui/material/Typography'
 export const PageSection = ({
   bgColor,
   children,
+  id,
   title,
 }: PropsWithChildren<{
   bgColor?: 'dark' | 'light'
+  id?: string
   title?: string
 }>) => {
   const backgroundColor = (theme: Theme) => {
@@ -19,7 +21,7 @@ export const PageSection = ({
   }
 
   return (
-    <Box sx={{ backgroundColor, py: 4 }}>
+    <Box id={id} sx={{ backgroundColor, py: 4, scrollMarginTop: 64 }}>
       <Container disableGutters maxWidth="lg">
         {title && (
           <Typography

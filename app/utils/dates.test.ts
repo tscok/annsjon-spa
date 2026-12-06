@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { isHistory, isOngoing } from './dates'
+import { getSeason, isHistory, isOngoing } from './dates'
 
 const day = { from: '2026-06-06' }
 const range = { from: '2026-06-01', to: '2026-06-15' }
@@ -43,5 +43,44 @@ describe('Stockholm time', () => {
     // 22:30 UTC on 6 June is already 7 June in Stockholm.
     at('2026-06-06T22:30:00Z')
     expect(isHistory(day)).toBe(true)
+  })
+})
+
+describe('the season', () => {
+  const snipe = {
+    name: 'snipe',
+    date: { from: '2026-05-21', to: '2026-05-24' },
+  }
+  const survey = {
+    name: 'survey',
+    date: { from: '2026-06-01', to: '2026-06-15' },
+  }
+  const openHouse = { name: 'openHouse', date: { from: '2026-06-06' } }
+  const ringing = {
+    name: 'ringing',
+    date: { from: '2026-06-30', to: '2026-09-15' },
+  }
+  const season = () => getSeason([openHouse, survey, ringing, snipe])
+
+  test('before, during, between and after the events', () => {
+    vi.useFakeTimers()
+    at('2026-04-01T12:00:00+02:00')
+    expect(season()).toEqual({ state: 'before', first: snipe })
+    at('2026-05-22T12:00:00+02:00')
+    expect(season()).toEqual({ state: 'ongoing', current: snipe })
+    at('2026-05-27T12:00:00+02:00')
+    expect(season()).toEqual({ state: 'between', next: survey })
+    at('2026-06-20T12:00:00+02:00')
+    expect(season()).toEqual({ state: 'between', next: ringing })
+    at('2026-10-01T12:00:00+02:00')
+    expect(season()).toEqual({ state: 'after', last: ringing })
+  })
+
+  test('of two ongoing events, the one that ends first is shown', () => {
+    vi.useFakeTimers()
+    at('2026-06-06T12:00:00+02:00')
+    expect(season()).toEqual({ state: 'ongoing', current: openHouse })
+    at('2026-06-07T12:00:00+02:00')
+    expect(season()).toEqual({ state: 'ongoing', current: survey })
   })
 })

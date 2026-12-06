@@ -40,7 +40,7 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 
 **UI strings (i18n):** dictionaries are in `app/i18n/dicts/{en,sv}.json`, grouped into namespaces (`pages`, `startpage`, `form`, ...). The `Dictionary` type in `app/i18n/types.ts` is derived from `sv.json`, which is the source of truth for keys, and `en.json` is type-checked against it in `provider.tsx`. To add a string, add the key to both JSON files. A key missing from `en.json` or an unknown key passed to `t()` is a type error. Use it with `const t = useDictionary('namespace'); t('key')`, or with `<Translate namespace=... i18nKey=... />`. A missing translation renders the key itself.
 
-**Start page** (`app/startpage/`): sections are composed in `startpage.tsx`. The events list in `sections/events.tsx` picks entries from `app/data/events.ts` and translates their titles. `app/utils/dates.ts` (`isHistory`/`isOngoing`) uses the dates to style past and ongoing events.
+**Start page** (`app/startpage/`): sections are composed in `startpage.tsx`. Every event in `app/data/events.ts` is part of the season programme (`sections/events.tsx`), sorted by date, with its title, text and link label as `startpage` dictionary keys. The band under the hero (`sections/season.tsx`) uses `getSeason` in `app/utils/dates.ts` to say whether the season is coming, under way or over, so it follows the dates without manual changes. `isHistory`/`isOngoing` style past and ongoing events.
 
 **Static data** lives in `app/data/`: `events.ts`, `accommodators.ts`, `guides.ts`, `projects.ts` and `nationalities.ts`. These files hold plain data only. Hooks that translate or filter it, such as `useGuides` and `useProjects`, live in `app/hooks/`, and `app/utils/` holds plain helper functions. Text fields in guides, projects and events are `startpage` dictionary keys, not display text.
 
@@ -57,7 +57,7 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 
 ## Recurring content updates
 
-Event dates are changed each season in `app/data/events.ts` only. The start page and the event MDX pages (`<CalendarDates {...events.openHouse.date} />`) both read from it. To show or hide an event on the start page, edit the list in `app/startpage/sections/events.tsx`.
+Event dates are changed each season in `app/data/events.ts` only. The start page and the event MDX pages (`<CalendarDates {...events.openHouse.date} />`) both read from it. Every event in it appears in the start page programme, and the season year is taken from the earliest date.
 
 Always edit the `sv` and `en` versions of content together.
 
