@@ -94,7 +94,7 @@
     "event.great-snipe.cta": "Om projektet",
     "event.great-snipe.text": "Nätfångst på spelplatserna i Handölsdalen, där några dubbelbeckasiner får GPS-loggrar. Tillsammans med forskare från Lunds universitet.",
     "event.open-house": "Ånnsjödagen / Öppet hus",
-    "event.open-house.cta": "Se dagens program",
+    "event.open-house.cta": "Se programmet",
     "event.open-house.text": "Guidad fågelskådning i Ånn, årsmöte, öppet hus på fågelstationen i Handöl och nattexkursion till ett dubbelbeckasinspel.",
     "event.ringing": "Ringmärkning",
     "event.ringing.cta": "Om ringmärkning",
@@ -108,7 +108,7 @@
     "season.before": "Säsongen $1 börjar $2.",
     "season.between": "Säsongen pågår. Nästa: $1 från $2.",
     "season.ongoing": "Säsongen pågår: $1 till $2.",
-    "season.programme": "Se programmet",
+    "season.programme": "Se säsongens program",
     "season.title": "Säsongen $1",
     "season.today": "Säsongen pågår: $1 i dag."
   },

@@ -94,7 +94,7 @@
     "event.great-snipe.cta": "About the project",
     "event.great-snipe.text": "Catching Great Snipes on their leks in Handölsdalen and fitting a few of them with GPS loggers, together with scientists from Lund University.",
     "event.open-house": "Open House",
-    "event.open-house.cta": "See the day’s programme",
+    "event.open-house.cta": "See the programme",
     "event.open-house.text": "Guided birdwatching in Ånn, the annual meeting, open house at the observatory in Handöl and a night trip to a Great Snipe lek.",
     "event.ringing": "Bird ringing",
     "event.ringing.cta": "About bird ringing",
@@ -108,7 +108,7 @@
     "season.before": "The $1 season starts on $2.",
     "season.between": "The season is under way. Next: $1 from $2.",
     "season.ongoing": "The season is under way: $1 until $2.",
-    "season.programme": "See the programme",
+    "season.programme": "See the season’s programme",
     "season.title": "Season $1",
     "season.today": "The season is under way: $1 today."
   },
