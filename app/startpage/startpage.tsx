@@ -1,9 +1,9 @@
-import { Directions, Intro, Guides, Hero, Projects } from './sections'
+import { Directions, Events, Guides, Hero, Projects } from './sections'
 
 export const StartPage = () => (
   <>
     <Hero />
-    <Intro />
+    <Events />
     <Projects />
     <Guides />
     <Directions />
