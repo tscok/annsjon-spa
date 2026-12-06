@@ -1,3 +1,4 @@
+import EventNoteIcon from '@mui/icons-material/EventNote'
 import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
@@ -44,7 +45,7 @@ export const EventsBanner = () => {
         })
       case 'after':
         return interpolate(t('season.after'), {
-          $1: seasonYear,
+          $1: strong('season.closed'),
           $2: String(Number(seasonYear) + 1),
         })
     }
@@ -61,17 +62,23 @@ export const EventsBanner = () => {
           py: 2,
         }}
       >
-        <Typography>{message()}</Typography>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'flex-start' }}>
+          <EventNoteIcon sx={{ color: 'primary.main', mt: 0.25 }} />
+          <Typography>{message()}</Typography>
+        </Stack>
         {season.state === 'after' ? (
           <Link
             component={LocaleLink}
-            sx={{ flexShrink: 0, fontWeight: 500 }}
+            sx={{ flexShrink: 0, fontWeight: 500, pl: { xs: 4.5, md: 0 } }}
             to="/volunteer/application"
           >
             {t('season.apply')}
           </Link>
         ) : (
-          <Link href="#program" sx={{ flexShrink: 0, fontWeight: 500 }}>
+          <Link
+            href="#program"
+            sx={{ flexShrink: 0, fontWeight: 500, pl: { xs: 4.5, md: 0 } }}
+          >
             {t('season.programme')}
           </Link>
         )}
