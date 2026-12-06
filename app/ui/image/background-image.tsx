@@ -43,7 +43,7 @@ export const BackgroundImage = ({
   creditProps?: CreditProps
   height?: number | Partial<Record<Breakpoint, number>>
   margin?: string | number
-  position?: string
+  position?: string | Partial<Record<Breakpoint, string>>
   size?: string
   src: string
 }>) => {
