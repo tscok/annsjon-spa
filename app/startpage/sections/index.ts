@@ -1,6 +1,6 @@
 export * from './directions'
 export * from './events'
+export * from './events-banner'
 export * from './guides'
 export * from './hero'
 export * from './projects'
-export * from './season'

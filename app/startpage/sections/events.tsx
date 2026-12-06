@@ -16,6 +16,7 @@ export const Events = () => {
 
   return (
     <PageSection
+      bgColor="light"
       id="program"
       title={t('season.title').replace('$1', seasonYear)}
     >
