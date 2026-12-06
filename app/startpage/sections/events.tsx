@@ -9,7 +9,7 @@ import { LocaleLink } from 'app/i18n/locale-link'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { PageSection } from 'app/ui/layout/page-section'
 import { CalendarDates } from 'app/ui/misc/calendar-dates'
-import { isHistory, isOngoing } from 'app/utils/dates'
+import { isOngoing } from 'app/utils/dates'
 
 export const Events = () => {
   const t = useDictionary('startpage')
@@ -30,7 +30,6 @@ export const Events = () => {
                 display: 'flex',
                 flexDirection: 'column',
                 height: '100%',
-                opacity: isHistory(event.date) ? 0.6 : 1,
               }}
             >
               <CardContent sx={{ flexGrow: 1 }}>
