@@ -30,7 +30,7 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 
 - `/projects/ringing` and `/en/projects/ringing` are `app/pages/projects/ringing-sv.mdx` and `ringing-en.mdx`.
 - A page with sub-pages is a folder with an `index` page: `/projects` is `app/pages/projects/index-sv.mdx`. `/projects/index` itself is not a page.
-- Pages with an explicit route have their own folder outside `app/pages/`: `app/startpage/` for `/` (React sections plus its intro MDX) and `app/volunteer-form/` for `/volunteer/application`. `app/router.tsx` maps them to their URLs.
+- Pages with an explicit route have their own folder outside `app/pages/`: `app/startpage/` for `/` (React sections) and `app/volunteer-form/` for `/volunteer/application`. `app/router.tsx` maps them to their URLs.
 - MDX without a URL lives outside `app/pages/`: `app/partials/` holds MDX that pages import (for example `partials/ringing-requirements-sv.mdx`), and `app/drafts/` holds unpublished pages in folders that mirror their future URL (publish with `git mv app/drafts/about app/pages/about`). The content check still covers both, so they need both locale files and valid links.
 - **Pages normally need both `-sv.mdx` and `-en.mdx` files.** A missing locale shows the not-found page in that language.
 - MDX files import React components directly (`app/ui/image`, `app/ui/misc/*`, and so on). Markdown elements (h1–h4, p, a, hr, blockquote, ul, ol, li) are mapped to themed components in `app/libs/mdx/components.ts`. Each page starts with one `#` heading, its only h1, and the levels below it don't skip (the start page's h1 is the hero title in `app/startpage/sections/hero.tsx`). The heading components in `app/ui/text/` carry the spacing between content blocks, so the theme variants only set type. Component titles outside content (collapsibles, cards, the cookie banner) use the `h5` variant, and their sizes don't follow the content scale. Content is rendered with `<MdxContent files={lazyMdx(import.meta.glob(...))} path=... />` from `app/libs/mdx`, which appends the locale, wraps in `Suspense` and applies those components.
@@ -40,7 +40,7 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 
 **UI strings (i18n):** dictionaries are in `app/i18n/dicts/{en,sv}.json`, grouped into namespaces (`pages`, `startpage`, `form`, ...). The `Dictionary` type in `app/i18n/types.ts` is derived from `sv.json`, which is the source of truth for keys, and `en.json` is type-checked against it in `provider.tsx`. To add a string, add the key to both JSON files. A key missing from `en.json` or an unknown key passed to `t()` is a type error. Use it with `const t = useDictionary('namespace'); t('key')`, or with `<Translate namespace=... i18nKey=... />`. A missing translation renders the key itself.
 
-**Start page** (`app/startpage/`): sections are composed in `startpage.tsx`. The intro text is MDX (`sections/mdx/intro-<locale>.mdx`). The events list in `sections/intro.tsx` picks entries from `app/data/events.ts` and translates their titles. `app/utils/dates.ts` (`isHistory`/`isOngoing`) uses the dates to style past and ongoing events.
+**Start page** (`app/startpage/`): sections are composed in `startpage.tsx`. Every event in `app/data/events.ts` is part of the season programme (`sections/events.tsx`), sorted by date, with its title, text and link label as `startpage` dictionary keys. The banner under the hero (`sections/events-banner.tsx`) uses `getSeason` in `app/utils/dates.ts` to say whether the season is coming, under way or over, so it follows the dates without manual changes. `isOngoing` highlights the event under way.
 
 **Static data** lives in `app/data/`: `events.ts`, `accommodators.ts`, `guides.ts`, `projects.ts` and `nationalities.ts`. These files hold plain data only. Hooks that translate or filter it, such as `useGuides` and `useProjects`, live in `app/hooks/`, and `app/utils/` holds plain helper functions. Text fields in guides, projects and events are `startpage` dictionary keys, not display text.
 
@@ -57,7 +57,7 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 
 ## Recurring content updates
 
-Event dates are changed each season in `app/data/events.ts` only. The start page and the event MDX pages (`<CalendarDates {...events.openHouse.date} />`) both read from it. To show or hide an event on the start page, edit the list in `app/startpage/sections/intro.tsx`.
+Event dates are changed each season in `app/data/events.ts` only. The start page and the event MDX pages (`<CalendarDates {...events.openHouse.date} />`) both read from it. Every event in it appears in the start page programme, and the season year is taken from the earliest date.
 
 Always edit the `sv` and `en` versions of content together.
 

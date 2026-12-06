@@ -1,26 +1,49 @@
 import { Dictionary } from 'app/i18n/types'
 import { DateRange } from 'app/types'
 
+type StartpageKey = keyof Dictionary['startpage']
+
 type EventData = {
+  cta: StartpageKey
   date: DateRange
   href: string
-  title: keyof Dictionary['startpage']
+  text: StartpageKey
+  title: StartpageKey
 }
 
 export const events = {
-  openHouse: {
-    date: { from: '2026-06-06' },
-    title: 'event.open-house',
-    href: '/events/open-house',
+  greatSnipe: {
+    cta: 'event.great-snipe.cta',
+    date: { from: '2026-05-21', to: '2026-05-24' },
+    href: '/projects/great-snipe',
+    text: 'event.great-snipe.text',
+    title: 'event.great-snipe',
   },
   survey: {
+    cta: 'event.survey.cta',
     date: { from: '2026-06-01', to: '2026-06-15' },
-    title: 'event.survey',
     href: '/projects/surveys',
+    text: 'event.survey.text',
+    title: 'event.survey',
+  },
+  openHouse: {
+    cta: 'event.open-house.cta',
+    date: { from: '2026-06-06' },
+    href: '/events/open-house',
+    text: 'event.open-house.text',
+    title: 'event.open-house',
   },
   ringing: {
+    cta: 'event.ringing.cta',
     date: { from: '2026-06-30', to: '2026-09-15' },
-    title: 'event.ringing',
     href: '/projects/ringing',
+    text: 'event.ringing.text',
+    title: 'event.ringing',
   },
 } satisfies Record<string, EventData>
+
+export const programme: EventData[] = Object.values(events).sort((a, b) =>
+  a.date.from.localeCompare(b.date.from),
+)
+
+export const seasonYear = programme[0].date.from.slice(0, 4)

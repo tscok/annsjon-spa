@@ -52,5 +52,3 @@ export const CalendarDates = ({ from, to, withIcon = false }: DatesProps) => {
     </Stack>
   )
 }
-
-export { DateIcon, MonthIcon }
