@@ -16,28 +16,26 @@ export const Hero = () => {
         placement: 'right',
         variant: 'light',
       }}
-      position={{ xs: '35% 55%', sm: '50% 72%' }}
-      src="/images/annsjon_mikael-carlsson.jpg"
+      position={{ xs: '35% 50%', sm: '50% 58%' }}
+      src="/images/hero_mikael-carlsson.jpg"
     >
       <Box
         sx={{
           background:
-            'linear-gradient(to top, rgba(10, 30, 40, 0.7) 0%, rgba(10, 30, 40, 0.35) 55%, rgba(10, 30, 40, 0.05) 85%)',
+            'linear-gradient(to bottom, rgba(10, 30, 40, 0.55) 0%, rgba(10, 30, 40, 0.3) 45%, rgba(10, 30, 40, 0) 75%)',
           inset: 0,
           position: 'absolute',
         }}
       />
+      {/* The text sits in the sky, and the bottom padding keeps the lake below it clear */}
       <Container
         maxWidth="lg"
         sx={{
           color: 'common.white',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'flex-end',
-          minHeight: { xs: 320, lg: 440, xl: 480 },
-          pb: { xs: 5, sm: 8 },
+          minHeight: { xs: 540, sm: 480 },
+          pb: 17.5,
           position: 'relative',
-          pt: { xs: 15, sm: 8 },
+          pt: { xs: 4, sm: 7 },
           px: { xs: 2, sm: 3, lg: 6 },
           textShadow: '0 1px 10px rgba(0, 0, 0, 0.35)',
         }}
