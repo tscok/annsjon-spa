@@ -1,6 +1,5 @@
 import { PropsWithChildren } from 'react'
 import { LocaleLink } from 'app/i18n/locale-link'
-import { useLanguage } from 'app/i18n/use-language'
 import Avatar from '@mui/material/Avatar'
 import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
@@ -13,9 +12,6 @@ import logotype from 'app/assets/faf_logo.svg'
 const size = { sm: 40, lg: 56 }
 
 export const SiteTitle = ({ children }: PropsWithChildren) => {
-  const { pathname } = useLanguage()
-
-  // The start page has no page title of its own, so the site name is its h1.
   return (
     <Link
       aria-label="homepage link"
@@ -31,7 +27,7 @@ export const SiteTitle = ({ children }: PropsWithChildren) => {
           <Image alt="FÅF logotype" src={logotype} />
         </Avatar>
         <Typography
-          component={pathname === '/' ? 'h1' : 'span'}
+          component="span"
           id="site-title"
           sx={{
             color: 'common.black',
