@@ -1,6 +1,8 @@
-import Box from '@mui/material/Box'
+import Card from '@mui/material/Card'
+import CardActions from '@mui/material/CardActions'
+import CardContent from '@mui/material/CardContent'
+import Grid from '@mui/material/Grid'
 import Link from '@mui/material/Link'
-import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { programme, seasonYear } from 'app/data/events'
 import { LocaleLink } from 'app/i18n/locale-link'
@@ -17,51 +19,35 @@ export const Events = () => {
       id="program"
       title={t('season.title').replace('$1', seasonYear)}
     >
-      <Box
-        component="ul"
-        sx={{
-          display: 'grid',
-          gap: { xs: 2, sm: 3 },
-          gridTemplateColumns: {
-            xs: '1fr',
-            sm: '1fr 1fr',
-            lg: 'repeat(4, 1fr)',
-          },
-          listStyle: 'none',
-          m: 0,
-          p: 0,
-        }}
-      >
-        {programme.map((event) => {
-          const ongoing = isOngoing(event.date)
-          return (
-            <Stack
-              component="li"
-              key={event.title}
-              spacing={1}
+      <Grid container spacing={3}>
+        {programme.map((event) => (
+          <Grid key={event.title} size={{ xs: 12, sm: 6, lg: 3 }}>
+            <Card
+              variant="outlined"
               sx={{
-                backgroundColor: 'background.paper',
-                border: '1px solid',
-                borderColor: ongoing ? 'primary.main' : 'divider',
-                borderRadius: 1,
+                borderColor: isOngoing(event.date) ? 'primary.main' : undefined,
+                display: 'flex',
+                flexDirection: 'column',
+                height: '100%',
                 opacity: isHistory(event.date) ? 0.6 : 1,
-                p: 2.5,
               }}
             >
-              <CalendarDates {...event.date} withIcon />
-              <Typography component="h3" variant="h5">
-                {t(event.title)}
-              </Typography>
-              <Typography variant="body2" sx={{ flexGrow: 1 }}>
-                {t(event.text)}
-              </Typography>
-              <Link component={LocaleLink} to={event.href} variant="body2">
-                {t(event.cta)}
-              </Link>
-            </Stack>
-          )
-        })}
-      </Box>
+              <CardContent sx={{ flexGrow: 1 }}>
+                <CalendarDates {...event.date} withIcon />
+                <Typography component="h3" variant="h5" sx={{ my: 1 }}>
+                  {t(event.title)}
+                </Typography>
+                <Typography variant="body2">{t(event.text)}</Typography>
+              </CardContent>
+              <CardActions sx={{ px: 2, pb: 2, pt: 0 }}>
+                <Link component={LocaleLink} to={event.href} variant="body2">
+                  {t(event.cta)}
+                </Link>
+              </CardActions>
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
     </PageSection>
   )
 }
