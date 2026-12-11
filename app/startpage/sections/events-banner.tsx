@@ -7,13 +7,14 @@ import { LocaleLink } from 'app/i18n/locale-link'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { useLanguage } from 'app/i18n/use-language'
 import { PageSection } from 'app/ui/layout/page-section'
+import { useToday } from 'app/hooks/use-today'
 import { getSeason } from 'app/utils/dates'
 import { interpolate } from 'app/utils/interpolate'
 
 export const EventsBanner = () => {
   const t = useDictionary('startpage')
   const { language } = useLanguage()
-  const season = getSeason(programme)
+  const season = getSeason(programme, useToday())
 
   const day = (iso: string) =>
     new Intl.DateTimeFormat(language.dateLocale, {

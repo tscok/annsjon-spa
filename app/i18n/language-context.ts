@@ -3,7 +3,8 @@ import { createContext } from 'react'
 
 export type LanguageContextProps = {
   changeLanguage: () => void
-  cookiesEnabled: boolean
+  // undefined until the browser's storage has been read, after hydration
+  cookiesEnabled: boolean | undefined
   enableCookies: () => void
   language: Language
   localizePath: (path: string) => string

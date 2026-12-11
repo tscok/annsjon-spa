@@ -1,7 +1,7 @@
-import { Suspense } from 'react'
+import { Suspense, use } from 'react'
 import { useLanguage } from 'app/i18n/use-language'
 import { MdxComponents } from './components'
-import { LazyMdx } from './lazy-mdx'
+import { LazyMdx, MdxPromise } from './lazy-mdx'
 
 type Props = {
   files: LazyMdx
@@ -9,18 +9,23 @@ type Props = {
   fallback?: string
 }
 
+const Content = ({ load }: { load: () => MdxPromise }) => {
+  const { default: Mdx } = use(load())
+  return <Mdx components={MdxComponents} />
+}
+
 export const MdxContent = ({ files, path, fallback }: Props) => {
   const { language } = useLanguage()
   const fileName = (path: string) => `${path}-${language.locale}.mdx`
 
-  const Content =
+  const load =
     files[fileName(path)] ?? (fallback ? files[fileName(fallback)] : undefined)
 
-  if (!Content) return null
+  if (!load) return null
 
   return (
     <Suspense>
-      <Content components={MdxComponents} />
+      <Content load={load} />
     </Suspense>
   )
 }

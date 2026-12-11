@@ -14,15 +14,15 @@ import { A } from 'app/ui/text/a'
 export const CookieBanner = () => {
   const t = useDictionary('cookieDialog')
   const { cookiesEnabled, enableCookies } = useLanguage()
-  const [open, setOpen] = useState(!cookiesEnabled)
+  const [declined, setDeclined] = useState(false)
+  const open = cookiesEnabled === false && !declined
 
   const handleDecline = () => {
-    setOpen(false)
+    setDeclined(true)
   }
 
   const handleAccept = () => {
     enableCookies()
-    setOpen(false)
   }
 
   return (

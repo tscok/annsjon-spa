@@ -1,5 +1,4 @@
-import { createBrowserRouter, Outlet, RouteObject } from 'react-router'
-import { RouterProvider } from 'react-router/dom'
+import { matchRoutes, Outlet, RouteObject } from 'react-router'
 import { I18nProvider, LanguageProvider } from './i18n'
 import { ErrorBoundary } from './ui/layout/error-boundary'
 import { SiteLayout } from './ui/layout/site-layout'
@@ -66,7 +65,7 @@ const siteRoutes: RouteObject = {
   ],
 }
 
-const config = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     element: <LanguageRoot />,
     // The first page load waits for lazy route chunks. Without a fallback,
@@ -74,6 +73,16 @@ const config = createBrowserRouter([
     HydrateFallback: () => null,
     children: [siteRoutes],
   },
-])
+]
 
-export const Router = () => <RouterProvider router={config} />
+// Hydration has to render the pre-rendered page at once, so the lazy routes
+// it needs are loaded before the router is created.
+export async function loadLazyRoutes(pathname: string) {
+  const matches = matchRoutes(routes, pathname) ?? []
+  await Promise.all(
+    matches.map(async ({ route }) => {
+      if (typeof route.lazy !== 'function') return
+      Object.assign(route, await route.lazy(), { lazy: undefined })
+    }),
+  )
+}

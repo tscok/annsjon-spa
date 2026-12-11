@@ -14,13 +14,24 @@ RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://annsjon.org%{REQUEST_URI} [R=301,L]
 
-# Real files under these folders are served as is. Missing ones get a 404
-# instead of index.html, so a stale JS chunk fails cleanly.
-RewriteRule ^(assets|images|download)/ - [L]
+# Real files under these folders are served as is, and missing ones get a
+# 404, so a stale JS chunk fails cleanly.
+RewriteRule ^(assets|images|download|html)/ - [L]
 
-# Everything else that isn't a file is a client-side route, including /en/...
+# Pages have no trailing slash.
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# / is index.html, the Swedish start page. Every other page is pre-rendered
+# to html/<path>.html (scripts/build.mjs): /projects/ringing is
+# html/projects/ringing.html. They are kept in html/ because a folder with a
+# page's name, like projects/, would make Apache redirect /projects to
+# /projects/ before these rules run.
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^ /index.html [L]
+RewriteRule ^(.+)$ /html/$1.html [L]
+
+# Anything else is not a page. 404.html is the app without content, which
+# shows the not-found page in the visitor's language.
+ErrorDocument 404 /404.html
 
 
 ## CACHING ##

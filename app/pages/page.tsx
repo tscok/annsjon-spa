@@ -1,3 +1,4 @@
+import { getLocale, stripLocale } from 'app/i18n/locale-path'
 import { useLanguage } from 'app/i18n/use-language'
 import { MdxContent, MdxGlob, lazyMdx } from 'app/libs/mdx'
 
@@ -11,6 +12,13 @@ const filePath = (pathname: string, locale: string) => {
   if (pathname.endsWith('/index')) return notFound
   const index = `.${pathname}/index`
   return mdx[`${index}-${locale}.mdx`] ? index : `.${pathname}`
+}
+
+// Loads the page's MDX before pre-rendering or hydrating it, see lazyMdx.
+// The not-found page isn't loaded: unknown paths aren't hydrated.
+export const preloadPage = (url: string) => {
+  const locale = getLocale(url)
+  return mdx[`${filePath(stripLocale(url), locale)}-${locale}.mdx`]?.()
 }
 
 export const Page = () => {
