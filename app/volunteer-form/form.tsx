@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { useForm } from 'app/form/use-form'
 import { useLanguage } from 'app/i18n/use-language'
@@ -16,7 +17,6 @@ import {
   YearField,
 } from 'app/ui/form'
 import { H1 } from 'app/ui/text/heading'
-import { Span } from 'app/ui/text/span'
 import { nationalities } from 'app/data/nationalities'
 import { FormState } from './form-state'
 
@@ -145,7 +145,9 @@ export const Form = () => {
         spacing={{ xs: 2 }}
         sx={{ justifyContent: 'space-between', mt: 2 }}
       >
-        <Span small>{t('mandatory-fields')}</Span>
+        <Typography component="span" variant="body2">
+          {t('mandatory-fields')}
+        </Typography>
         <Button
           disabled={status !== 'idle'}
           size="large"
