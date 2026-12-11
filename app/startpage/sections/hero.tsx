@@ -9,6 +9,7 @@ import Typography from '@mui/material/Typography'
 
 export const Hero = () => {
   const t = useDictionary('startpage')
+  const tSite = useDictionary('site')
   return (
     <BackgroundImage
       creditProps={{
@@ -19,6 +20,7 @@ export const Hero = () => {
       position={{ xs: '35% 50%', sm: '50% 58%' }}
       src="/images/hero_mikael-carlsson.jpg"
     >
+      <title>{`${tSite('title')} · ${t('hero.title')}`}</title>
       <Box
         sx={{
           background:

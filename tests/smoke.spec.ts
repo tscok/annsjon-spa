@@ -43,6 +43,7 @@ const expectOnePageTitle = async (page: Page) => {
   const h1 = page.getByRole('heading', { level: 1 })
   await expect(h1).toBeVisible()
   await expect(h1).toHaveCount(1)
+  await expect(page).toHaveTitle(/ · /)
 }
 
 const languageToggle = (page: Page) =>
