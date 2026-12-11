@@ -16,7 +16,9 @@ export const ErrorBoundary = () => {
     <SiteLayout>
       <PageContainer>
         <Box component="article" sx={{ gridColumnStart: 2 }}>
-          <H1>{isRouteErrorResponse(error) ? error.status : t('status')}</H1>
+          <H1>
+            {isRouteErrorResponse(error) ? String(error.status) : t('status')}
+          </H1>
           <H2>{t('title')}</H2>
           <P>
             {interpolate(t('body'), {
