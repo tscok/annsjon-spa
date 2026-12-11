@@ -62,6 +62,7 @@ for (const locale of locales) {
 
       await expect(page.locator('html')).toHaveAttribute('lang', locale)
       await expectOnePageTitle(page)
+      await expect(page.locator('meta[name="description"]')).toHaveCount(1)
       await expect(
         page.getByRole('heading', { name: notFoundHeading[locale] }),
       ).toHaveCount(0)

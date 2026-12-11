@@ -34,6 +34,7 @@ export const Form = () => {
 
   return (
     <form onSubmit={handleSubmit}>
+      <meta name="description" content={t('description')} />
       <H1>{t('title')}</H1>
       {/* Honeypot: service.php rejects the application if this is filled in.
           Moved off-screen rather than display: none, which some bots skip,
