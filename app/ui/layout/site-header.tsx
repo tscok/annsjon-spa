@@ -2,7 +2,7 @@ import AppBar from '@mui/material/AppBar'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import MuiDivider from '@mui/material/Divider'
-import IconButton from '@mui/material/IconButton'
+import Button from '@mui/material/Button'
 import Toolbar from '@mui/material/Toolbar'
 import useScrollTrigger from '@mui/material/useScrollTrigger'
 import { useLanguage } from 'app/i18n/use-language'
@@ -10,7 +10,6 @@ import { useDictionary } from 'app/i18n/use-dictionary'
 import { useRoutes } from 'app/hooks/use-routes'
 import { MobileNav } from '../navigation/mobile-nav'
 import { TabletNav } from '../navigation/tablet-nav'
-import { Emoji } from '../misc/emoji'
 import { Divider } from '../misc/divider'
 import { SiteTitle } from './site-title'
 
@@ -54,13 +53,14 @@ export const SiteHeader = () => {
             sx={{ alignItems: 'center', display: { xs: 'none', sm: 'flex' } }}
           >
             <Divider vertical />
-            <IconButton
-              aria-label="change language"
-              color="inherit"
+            <Button
+              lang={nextLanguage.locale}
               onClick={changeLanguage}
+              size="small"
+              variant="outlined"
             >
-              <Emoji>{nextLanguage.emoji}</Emoji>
-            </IconButton>
+              {nextLanguage.name}
+            </Button>
           </Box>
         </Toolbar>
       </Container>

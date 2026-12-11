@@ -6,8 +6,8 @@ import { LanguageContext } from './language-context'
 import { getLocale, localizePath, stripLocale } from './locale-path'
 
 const languages: Record<Locale, Language> = {
-  en: { dateLocale: 'en-GB', emoji: '🇬🇧', locale: 'en', name: 'English' },
-  sv: { dateLocale: 'sv-SE', emoji: '🇸🇪', locale: 'sv', name: 'Svenska' },
+  en: { dateLocale: 'en-GB', locale: 'en', name: 'English' },
+  sv: { dateLocale: 'sv-SE', locale: 'sv', name: 'Svenska' },
 }
 
 function getLocalStorageLocale() {
