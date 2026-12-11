@@ -13,6 +13,7 @@ export const Hero = () => {
   return (
     <>
       <title>{`${tSite('title')} · ${t('hero.title')}`}</title>
+      <meta name="description" content={t('hero.tagline')} />
       <BackgroundImage
         creditProps={{
           content: `${t('credit.photo')} Mikael Carlsson`,
