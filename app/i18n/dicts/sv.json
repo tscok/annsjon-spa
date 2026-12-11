@@ -1,9 +1,9 @@
 {
   "cookieDialog": {
-    "body": "Vi vill spara ditt språkval i en cookie.",
+    "body": "Vill du spara ditt språkval i en cookie?",
     "readMore": "Läs mer",
-    "reject": "Neka",
-    "allow": "Godkänn"
+    "reject": "Nej",
+    "allow": "Ja"
   },
   "errorBoundary": {
     "status": "Hoppsan!",
