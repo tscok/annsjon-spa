@@ -1,8 +1,8 @@
+import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
 import CardActions from '@mui/material/CardActions'
 import CardContent from '@mui/material/CardContent'
 import Grid from '@mui/material/Grid'
-import Link from '@mui/material/Link'
 import Typography from '@mui/material/Typography'
 import { programme, seasonYear } from 'app/data/events'
 import { LocaleLink } from 'app/i18n/locale-link'
@@ -39,10 +39,10 @@ export const Events = () => {
                 </Typography>
                 <Typography variant="body2">{t(event.text)}</Typography>
               </CardContent>
-              <CardActions sx={{ px: 2, pb: 2, pt: 0 }}>
-                <Link component={LocaleLink} to={event.href} variant="body2">
+              <CardActions sx={{ px: 1, pb: 1, pt: 0 }}>
+                <Button component={LocaleLink} to={event.href}>
                   {t(event.cta)}
-                </Link>
+                </Button>
               </CardActions>
             </Card>
           </Grid>
