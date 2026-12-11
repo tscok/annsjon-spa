@@ -12,7 +12,6 @@ export type Locale = 'en' | 'sv'
 
 export type Language = {
   dateLocale: 'en-GB' | 'sv-SE'
-  emoji: string
   locale: Locale
   name: 'English' | 'Svenska'
 }

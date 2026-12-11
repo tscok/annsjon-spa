@@ -46,7 +46,9 @@ const expectOnePageTitle = async (page: Page) => {
 }
 
 const languageToggle = (page: Page) =>
-  page.getByRole('banner').getByRole('button', { name: 'change language' })
+  page.getByRole('banner').getByRole('button', {
+    name: /^(English|Svenska)$/,
+  })
 
 for (const locale of locales) {
   for (const path of pages) {

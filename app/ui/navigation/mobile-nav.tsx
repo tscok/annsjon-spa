@@ -10,12 +10,10 @@ import IconButton from '@mui/material/IconButton'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
 import ListItemButton from '@mui/material/ListItemButton'
-import ListItemIcon from '@mui/material/ListItemIcon'
 import ListItemText from '@mui/material/ListItemText'
 import MenuIcon from '@mui/icons-material/Menu'
 import { Language, Route } from 'app/types'
 import { useExpandedRoutes } from 'app/hooks/use-expanded-routes'
-import { Emoji } from '../misc/emoji'
 
 export const MobileNav = ({
   nextLanguage,
@@ -96,11 +94,9 @@ export const MobileNav = ({
             <ListItem disablePadding>
               <ListItemButton
                 aria-labelledby="mobile-nav-change-language"
+                lang={nextLanguage.locale}
                 onClick={onChangeLanguage}
               >
-                <ListItemIcon sx={{ color: 'inherit', minWidth: '32px' }}>
-                  <Emoji>{nextLanguage.emoji}</Emoji>
-                </ListItemIcon>
                 <ListItemText
                   id="mobile-nav-change-language"
                   primary={nextLanguage.name}
