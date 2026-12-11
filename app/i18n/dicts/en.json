@@ -1,9 +1,9 @@
 {
   "cookieDialog": {
-    "body": "We'd like to save your language choice in a cookie.",
+    "body": "Would you like to save your language choice in a cookie?",
     "readMore": "Read more",
-    "reject": "Deny",
-    "allow": "Allow"
+    "reject": "No thanks",
+    "allow": "Yes please"
   },
   "errorBoundary": {
     "status": "Oops!",
