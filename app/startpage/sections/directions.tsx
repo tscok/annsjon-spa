@@ -1,13 +1,14 @@
 import DirectionsCarOutlined from '@mui/icons-material/DirectionsCarOutlined'
 import TrainOutlined from '@mui/icons-material/TrainOutlined'
 import Box from '@mui/material/Box'
-import Grid from '@mui/material/Grid'
+import Container from '@mui/material/Container'
 import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
+import { alpha } from '@mui/material/styles'
 import Typography from '@mui/material/Typography'
 import { LocaleLink } from 'app/i18n/locale-link'
 import { useDictionary } from 'app/i18n/use-dictionary'
-import { PageSection } from 'app/ui/layout/page-section'
+import { BackgroundImage } from 'app/ui/image/background-image'
 
 const ways = [
   {
@@ -26,13 +27,35 @@ export const Directions = () => {
   const t = useDictionary('startpage')
 
   return (
-    <PageSection title={t('directions.title')}>
-      <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: 'center' }}>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Typography sx={{ color: 'text.secondary' }}>
-            {t('directions.body')}
+    <BackgroundImage
+      creditProps={{
+        content: `${t('credit.photo')}Mikael Carlsson`,
+        placement: 'right',
+      }}
+      position="50% 60%"
+      src="/images/road_mikael-carlsson.jpg"
+    >
+      <Container
+        maxWidth="lg"
+        sx={{
+          display: 'flex',
+          justifyContent: 'end',
+          px: { xs: 2, sm: 3 },
+          py: { xs: 6, md: 10 },
+        }}
+      >
+        <Box
+          sx={(theme) => ({
+            backgroundColor: alpha(theme.palette.primary.main, 0.85),
+            color: 'common.white',
+            maxWidth: { md: '50%' },
+            p: { xs: 3, md: 4 },
+          })}
+        >
+          <Typography component="h2" sx={{ mb: 3 }} variant="h2">
+            {t('directions.title')}
           </Typography>
-          <Stack component="ul" spacing={1.5} sx={{ my: 3, p: 0 }}>
+          <Stack component="ul" spacing={1.5} sx={{ m: 0, p: 0 }}>
             {ways.map(({ Icon, label, text }) => (
               <Stack
                 component="li"
@@ -41,7 +64,7 @@ export const Directions = () => {
                 spacing={1.5}
                 sx={{ listStyle: 'none' }}
               >
-                <Icon aria-hidden sx={{ color: 'primary.main', mt: 0.25 }} />
+                <Icon aria-hidden sx={{ mt: 0.25 }} />
                 <Typography>
                   <strong>{t(label)}</strong> {t(text)}
                 </Typography>
@@ -50,38 +73,24 @@ export const Directions = () => {
           </Stack>
           <Stack
             direction="row"
-            sx={{ columnGap: 3, flexWrap: 'wrap', rowGap: 1 }}
+            sx={{ columnGap: 3, flexWrap: 'wrap', mt: 3, rowGap: 1 }}
           >
-            <Link component={LocaleLink} to="/volunteer/information">
+            <Link
+              color="inherit"
+              component={LocaleLink}
+              to="/volunteer/information"
+            >
               {t('directions.information')}
             </Link>
-            <Link href="https://www.google.se/maps/place/63%C2%B015'30.5%22N+12%C2%B026'51.0%22E/@60.3825553,1.0879701,4.66z/data=!4m2!3m1!1s0x0:0x0">
+            <Link
+              color="inherit"
+              href="https://www.google.se/maps/place/63%C2%B015'30.5%22N+12%C2%B026'51.0%22E/@60.3825553,1.0879701,4.66z/data=!4m2!3m1!1s0x0:0x0"
+            >
               {t('directions.map')}
             </Link>
           </Stack>
-        </Grid>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Box
-            alt={t('directions.alt')}
-            component="img"
-            loading="lazy"
-            src="/images/road_mikael-carlsson.jpg"
-            sx={{
-              aspectRatio: '16 / 9',
-              display: 'block',
-              objectFit: 'cover',
-              width: '100%',
-            }}
-          />
-          <Typography
-            component="p"
-            sx={{ color: 'text.secondary', mt: 1 }}
-            variant="caption"
-          >
-            {t('credit.photo')}Mikael Carlsson
-          </Typography>
-        </Grid>
-      </Grid>
-    </PageSection>
+        </Box>
+      </Container>
+    </BackgroundImage>
   )
 }
