@@ -6,7 +6,10 @@ export const Projects = () => {
   const t = useDictionary('startpage')
 
   return (
-    <PageSection title={t('section-title.projects')}>
+    <PageSection
+      description={t('section-description.projects')}
+      title={t('section-title.projects')}
+    >
       <ProjectsGrid columns={3} />
     </PageSection>
   )
