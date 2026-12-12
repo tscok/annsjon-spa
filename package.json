@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --open",
     "check": "node scripts/check-content.mjs",
-    "prod": "npm run check && tsc -b --force && node scripts/build.mjs && node scripts/sitemap.mjs",
+    "prod": "npm run check && tsc -b --force && node scripts/build.mjs && node scripts/sitemap.mjs && node scripts/manifest.mjs",
+    "upload-list": "node scripts/upload-list.mjs",
     "preview": "vite preview",
     "test": "prettier --check . && eslint . && vitest run && npm run prod && playwright test",
     "format": "prettier --write .",
