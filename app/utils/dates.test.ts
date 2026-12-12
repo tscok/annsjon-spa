@@ -76,6 +76,16 @@ describe('the season', () => {
     expect(season()).toEqual({ state: 'after', last: ringing })
   })
 
+  test('a single-day event is announced three days ahead', () => {
+    vi.useFakeTimers()
+    at('2026-06-02T12:00:00+02:00')
+    expect(season()).toEqual({ state: 'ongoing', current: survey })
+    at('2026-06-03T00:00:00+02:00')
+    expect(season()).toEqual({ state: 'soon', next: openHouse })
+    at('2026-06-05T23:59:00+02:00')
+    expect(season()).toEqual({ state: 'soon', next: openHouse })
+  })
+
   test('of two ongoing events, the one that ends first is shown', () => {
     vi.useFakeTimers()
     at('2026-06-06T12:00:00+02:00')

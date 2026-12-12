@@ -16,11 +16,19 @@ export function isOngoing(date: DateRange, now = today()) {
 
 export type Season<T> =
   | { state: 'before'; first: T }
+  | { state: 'soon'; next: T }
   | { state: 'ongoing'; current: T }
   | { state: 'between'; next: T }
   | { state: 'after'; last: T }
 
 const endOf = (date: DateRange) => date.to ?? date.from
+
+// A single-day event is announced this many days ahead, even while a longer
+// event is under way, so that visitors can plan to come.
+const soonDays = 3
+
+const daysUntil = (iso: string, now: string) =>
+  (Date.parse(iso) - Date.parse(now)) / (24 * 60 * 60 * 1000)
 
 export function getSeason<T extends { date: DateRange }>(
   items: T[],
@@ -36,6 +44,13 @@ export function getSeason<T extends { date: DateRange }>(
     (item) => !isOngoing(item.date, now) && !isHistory(item.date, now),
   )
 
+  const soon = upcoming.find(
+    (item) => !item.date.to && daysUntil(item.date.from, now) <= soonDays,
+  )
+
+  if (ongoing.length && !ongoing[0].date.to)
+    return { state: 'ongoing', current: ongoing[0] }
+  if (soon) return { state: 'soon', next: soon }
   if (ongoing.length) return { state: 'ongoing', current: ongoing[0] }
   if (upcoming.length === byStart.length)
     return { state: 'before', first: byStart[0] }

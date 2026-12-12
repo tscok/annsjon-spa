@@ -103,15 +103,16 @@
     "event.survey": "Våtmarksinventering",
     "event.survey.cta": "Om inventering",
     "event.survey.text": "Inventering av vadare, änder och andra våtmarksfåglar på myrarna runt Ånnsjön och Storlien.",
-    "season.after": "$1 Nästa säsong startar i maj $2 – ansökan för volontärer är öppen.",
-    "season.closed": "Fågelstationen är stängd för säsongen.",
+    "season.after": "$1 Välkommen att besöka oss nästa år!",
+    "season.closed": "Säsongen är avslutad.",
     "season.apply": "Ansök som volontär",
-    "season.before": "Säsongen $1 börjar $2.",
-    "season.between": "Säsongen pågår. Nästa: $1 från $2.",
-    "season.ongoing": "Säsongen pågår: $1 till $2.",
+    "season.ongoing": "Pågående",
     "season.programme": "Se säsongens program",
+    "season.start": "Säsongen $1 börjar den $2",
     "season.title": "Säsongen $1",
-    "season.today": "Säsongen pågår: $1 i dag."
+    "season.today": "Idag",
+    "season.until": "till $1",
+    "season.upcoming": "Kommande"
   },
   "site": {
     "title": "Ånnsjöns fågelstation",

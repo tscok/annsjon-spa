@@ -103,15 +103,16 @@
     "event.survey": "Wetland bird survey",
     "event.survey.cta": "About the surveys",
     "event.survey.text": "Counting waders, ducks and other wetland birds on the mires around Lake Ånnsjön and Storlien.",
-    "season.after": "$1 The next season starts in May $2 – volunteer applications are open.",
-    "season.closed": "The bird observatory is closed for the season.",
+    "season.after": "$1 You’re welcome to visit us next year!",
+    "season.closed": "The season is over.",
     "season.apply": "Apply as a volunteer",
-    "season.before": "The $1 season starts on $2.",
-    "season.between": "The season is under way. Next: $1 from $2.",
-    "season.ongoing": "The season is under way: $1 until $2.",
+    "season.ongoing": "Ongoing",
     "season.programme": "See the season’s programme",
+    "season.start": "The $1 season starts on $2",
     "season.title": "Season $1",
-    "season.today": "The season is under way: $1 today."
+    "season.today": "Today",
+    "season.until": "until $1",
+    "season.upcoming": "Upcoming"
   },
   "site": {
     "title": "Lake Ånnsjön Bird\u00a0Observatory",
