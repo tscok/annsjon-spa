@@ -16,13 +16,7 @@ export const ProjectsGrid = ({
     <Grid container columnSpacing={4} rowSpacing={3}>
       {projects.map((project) => (
         <Grid key={project.id} size={{ sm: 12 / columns }}>
-          <MediaCard
-            {...project}
-            media={{
-              height: 200,
-              ...project.media,
-            }}
-          />
+          <MediaCard {...project} />
         </Grid>
       ))}
     </Grid>
