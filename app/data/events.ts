@@ -14,28 +14,28 @@ type EventData = {
 export const events = {
   greatSnipe: {
     cta: 'event.great-snipe.cta',
-    date: { from: '2026-05-21', to: '2026-05-24' },
+    date: { from: '2027-05-20', to: '2027-05-23' },
     href: '/projects/great-snipe',
     text: 'event.great-snipe.text',
     title: 'event.great-snipe',
   },
   survey: {
     cta: 'event.survey.cta',
-    date: { from: '2026-06-01', to: '2026-06-15' },
+    date: { from: '2027-06-01', to: '2027-06-15' },
     href: '/projects/surveys',
     text: 'event.survey.text',
     title: 'event.survey',
   },
   openHouse: {
     cta: 'event.open-house.cta',
-    date: { from: '2026-06-06' },
+    date: { from: '2027-06-05' },
     href: '/events/open-house',
     text: 'event.open-house.text',
     title: 'event.open-house',
   },
   ringing: {
     cta: 'event.ringing.cta',
-    date: { from: '2026-06-30', to: '2026-09-15' },
+    date: { from: '2027-06-30', to: '2027-09-15' },
     href: '/projects/ringing',
     text: 'event.ringing.text',
     title: 'event.ringing',
