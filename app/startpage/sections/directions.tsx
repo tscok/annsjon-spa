@@ -39,7 +39,7 @@ export const Directions = () => {
       >
         <Box
           sx={(theme) => ({
-            backgroundColor: alpha(theme.palette.primary.main, 0.85),
+            backgroundColor: alpha(theme.palette.info.main, 0.85),
             color: 'common.white',
             maxWidth: { md: '50%' },
             p: { xs: 3, md: 4 },
