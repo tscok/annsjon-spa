@@ -3,6 +3,7 @@ import EventNoteIcon from '@mui/icons-material/EventNote'
 import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
+import { Link as RouterLink } from 'react-router'
 import { programme, seasonYear } from 'app/data/events'
 import { LocaleLink } from 'app/i18n/locale-link'
 import { useDictionary } from 'app/i18n/use-dictionary'
@@ -96,7 +97,9 @@ export const EventsBanner = () => {
             {pageLink.label}
           </Link>
         ) : (
-          <Link href="#program" sx={linkSx}>
+          // A plain href="#program" adds a history entry without a key, which
+          // ScrollRestoration mixes up with the first one and scrolls to the top
+          <Link component={RouterLink} sx={linkSx} to={{ hash: 'program' }}>
             {t('season.programme')}
           </Link>
         )}
