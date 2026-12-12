@@ -45,7 +45,7 @@ export const Directions = () => {
             p: { xs: 3, md: 4 },
           })}
         >
-          <Typography component="h2" sx={{ mb: 3 }} variant="h2">
+          <Typography sx={{ fontSize: { md: '2.25rem' }, mb: 3 }} variant="h2">
             {t('directions.title')}
           </Typography>
           <Stack component="ul" spacing={1.5} sx={{ m: 0, p: 0 }}>
