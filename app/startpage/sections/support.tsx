@@ -87,6 +87,23 @@ export const Support = () => {
               })}
             </Typography>
           </Stack>
+          <Box
+            component="figure"
+            sx={{ display: { xs: 'none', md: 'block' }, mx: 0, mt: 4, mb: 0 }}
+          >
+            <Box
+              alt={t('support.qr.alt').replace('$1', swish)}
+              component="img"
+              height={160}
+              loading="lazy"
+              src="/images/swish-qr.png"
+              sx={{ backgroundColor: 'common.white', display: 'block', p: 1 }}
+              width={160}
+            />
+            <Typography component="figcaption" sx={{ mt: 1 }} variant="caption">
+              {t('support.qr.caption')}
+            </Typography>
+          </Box>
         </Grid>
         <Grid size={{ xs: 12, md: 8 }}>
           <Grid container spacing={3}>

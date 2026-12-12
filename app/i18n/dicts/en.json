@@ -115,6 +115,8 @@
     "support.fee.yearly": "$1/year",
     "support.gift.body": "Donations are welcome to support the work at the observatory.",
     "support.gift.title": "Make a donation",
+    "support.qr.alt": "QR code for Swish to $1",
+    "support.qr.caption": "Scan with the Swish app",
     "support.questions": "Questions? Email $1",
     "support.title": "Support the observatory",
     "volunteer.alt": "Lake Ånnsjön with the mountains behind",
