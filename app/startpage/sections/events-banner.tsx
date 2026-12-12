@@ -97,8 +97,6 @@ export const EventsBanner = () => {
             {pageLink.label}
           </Link>
         ) : (
-          // A plain href="#program" adds a history entry without a key, which
-          // ScrollRestoration mixes up with the first one and scrolls to the top
           <Link component={RouterLink} sx={linkSx} to={{ hash: 'program' }}>
             {t('season.programme')}
           </Link>
