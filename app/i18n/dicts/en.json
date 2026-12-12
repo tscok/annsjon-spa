@@ -129,8 +129,9 @@
   },
   "site": {
     "footer.contact": "Contact",
-    "footer.pages": "Pages",
+    "footer.more": "More",
+    "footer.published": "Last published $1",
     "title": "Lake Ånnsjön Bird\u00a0Observatory",
-    "webmaster": "Webmaster $1"
+    "webmaster": "Webmaster: $1"
   }
 }

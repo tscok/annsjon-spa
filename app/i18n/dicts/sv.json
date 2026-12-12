@@ -129,8 +129,9 @@
   },
   "site": {
     "footer.contact": "Kontakt",
-    "footer.pages": "Sidor",
+    "footer.more": "Mer",
+    "footer.published": "Senast publicerad $1",
     "title": "Ånnsjöns fågelstation",
-    "webmaster": "Webbansvarig $1"
+    "webmaster": "Webbansvarig: $1"
   }
 }
