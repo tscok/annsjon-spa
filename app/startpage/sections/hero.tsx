@@ -4,7 +4,6 @@ import { BackgroundImage } from 'app/ui/image/background-image'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Container from '@mui/material/Container'
-import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
 export const Hero = () => {
@@ -74,24 +73,20 @@ export const Hero = () => {
           >
             {t('hero.tagline')}
           </Typography>
-          <Stack
-            direction="row"
-            sx={{ flexWrap: 'wrap', gap: 1.5, textShadow: 'none' }}
+          <Button
+            component={LocaleLink}
+            disableElevation
+            sx={{
+              bgcolor: 'common.white',
+              color: 'primary.main',
+              '&:hover': { bgcolor: 'grey.100' },
+              textShadow: 'none',
+            }}
+            to="/volunteer"
+            variant="contained"
           >
-            <Button
-              component={LocaleLink}
-              disableElevation
-              sx={{
-                bgcolor: 'common.white',
-                color: 'primary.main',
-                '&:hover': { bgcolor: 'grey.100' },
-              }}
-              to="/volunteer"
-              variant="contained"
-            >
-              {t('hero.volunteer')}
-            </Button>
-          </Stack>
+            {t('hero.volunteer')}
+          </Button>
         </Container>
       </BackgroundImage>
     </>
