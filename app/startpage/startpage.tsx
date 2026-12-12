@@ -16,8 +16,8 @@ export const StartPage = () => (
     <Projects />
     <Events />
     <Volunteer />
-    <Guides />
     <Support />
+    <Guides />
     <Directions />
   </>
 )
