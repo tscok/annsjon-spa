@@ -12,7 +12,6 @@ export const GuidesGrid = ({ exclude }: { exclude?: GuideName }) => {
         <Grid key={guide.id} size={{ sm: 6 }}>
           <MediaCard
             {...guide}
-            ariaLabel="guide link"
             media={{
               height: 200,
               ...guide.media,

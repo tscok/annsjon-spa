@@ -5,21 +5,15 @@ import CardMedia from '@mui/material/CardMedia'
 import Typography from '@mui/material/Typography'
 import { MediaCardType } from 'app/types'
 
-type MediaCardProps<T extends string> = MediaCardType<T> & {
-  ariaLabel: string
-}
-
 export function MediaCard<T extends string>({
-  ariaLabel,
   body,
   id,
   media,
   title,
   to,
-}: MediaCardProps<T>) {
+}: MediaCardType<T>) {
   return (
     <Card
-      aria-label={ariaLabel}
       aria-labelledby={id}
       component={LocaleLink}
       elevation={0}
@@ -28,7 +22,7 @@ export function MediaCard<T extends string>({
         flex: 1,
         textDecoration: 'none',
         '@media (hover: hover)': {
-          '&:hover h5': { textDecoration: 'underline' },
+          '&:hover h3': { textDecoration: 'underline' },
         },
       }}
       to={to}
@@ -42,7 +36,7 @@ export function MediaCard<T extends string>({
         }}
       />
       <CardContent sx={{ px: 0 }}>
-        <Typography id={id} variant="h5">
+        <Typography component="h3" id={id} variant="h5">
           {title}
         </Typography>
         <Typography component="p" sx={{ mt: 2 }}>
