@@ -128,6 +128,8 @@
     "season.upcoming": "Kommande"
   },
   "site": {
+    "footer.contact": "Kontakt",
+    "footer.pages": "Sidor",
     "title": "Ånnsjöns fågelstation",
     "webmaster": "Webbansvarig $1"
   }

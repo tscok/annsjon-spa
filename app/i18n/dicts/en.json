@@ -128,6 +128,8 @@
     "season.upcoming": "Upcoming"
   },
   "site": {
+    "footer.contact": "Contact",
+    "footer.pages": "Pages",
     "title": "Lake Ånnsjön Bird\u00a0Observatory",
     "webmaster": "Webmaster $1"
   }
