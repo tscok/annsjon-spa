@@ -18,7 +18,6 @@ export const ProjectsGrid = ({
         <Grid key={project.id} size={{ sm: 12 / columns }}>
           <MediaCard
             {...project}
-            ariaLabel="project link"
             media={{
               height: 200,
               ...project.media,
