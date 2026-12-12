@@ -18,7 +18,7 @@ export const Hero = () => {
         creditProps={{
           content: `${t('credit.photo')} Mikael Carlsson`,
           placement: 'right',
-          variant: 'light',
+          variant: 'dark',
         }}
         position={{ xs: '35% 50%', sm: '50% 58%' }}
         src="/images/hero_mikael-carlsson.jpg"
@@ -48,7 +48,7 @@ export const Hero = () => {
             variant="h6"
             component="p"
             sx={{
-              fontSize: { xs: '0.875rem', sm: '1rem' },
+              fontSize: { xs: '0.8125rem', sm: '1rem' },
               fontWeight: 500,
               mb: 1.25,
             }}
@@ -68,7 +68,7 @@ export const Hero = () => {
             sx={{
               fontSize: { xs: '1.0625rem', sm: '1.25rem' },
               lineHeight: 1.5,
-              maxWidth: '40ch',
+              maxWidth: { xs: '40ch', md: '50ch' },
               mb: { xs: 2.5, sm: 3.5 },
             }}
           >
