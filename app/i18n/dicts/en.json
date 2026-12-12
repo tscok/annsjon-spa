@@ -108,10 +108,9 @@
     "season.apply": "Apply as a volunteer",
     "season.ongoing": "Ongoing",
     "season.programme": "See the season’s programme",
-    "season.start": "The $1 season starts on $2",
+    "season.start": "The $1 season starts on $2. Welcome!",
     "season.title": "Season $1",
     "season.today": "Today",
-    "season.until": "until $1",
     "season.upcoming": "Upcoming"
   },
   "site": {

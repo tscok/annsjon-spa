@@ -54,24 +54,27 @@ export const EventsBanner = () => {
           'season.upcoming',
           `${t(season.next.title)}, ${dates(season.next.date)}`,
         )
-      case 'ongoing': {
-        const { title, date } = season.current
-        return date.to
-          ? labelled(
-              'season.ongoing',
-              <>
-                {t(title)}{' '}
-                {interpolate(t('season.until'), {
-                  $1: dates({ from: date.to }),
-                })}
-              </>,
-            )
-          : labelled('season.today', t(title))
-      }
+      case 'ongoing':
+        return labelled(
+          season.current.date.to ? 'season.ongoing' : 'season.today',
+          t(season.current.title),
+        )
       case 'after':
         return interpolate(t('season.after'), { $1: strong('season.closed') })
     }
   }
+
+  const todaysEvent =
+    season.state === 'ongoing' && !season.current.date.to
+      ? season.current
+      : undefined
+
+  const pageLink =
+    season.state === 'after'
+      ? { label: t('season.apply'), to: '/volunteer/application' }
+      : todaysEvent && { label: t(todaysEvent.cta), to: todaysEvent.href }
+
+  const linkSx = { flexShrink: 0, fontWeight: 500, pl: { xs: 4.5, md: 0 } }
 
   return (
     <PageSection bgColor="light" dense>
@@ -88,19 +91,12 @@ export const EventsBanner = () => {
           <EventNoteIcon sx={{ color: 'primary.main', mt: 0.25 }} />
           <Typography>{message()}</Typography>
         </Stack>
-        {season.state === 'after' ? (
-          <Link
-            component={LocaleLink}
-            sx={{ flexShrink: 0, fontWeight: 500, pl: { xs: 4.5, md: 0 } }}
-            to="/volunteer/application"
-          >
-            {t('season.apply')}
+        {pageLink ? (
+          <Link component={LocaleLink} sx={linkSx} to={pageLink.to}>
+            {pageLink.label}
           </Link>
         ) : (
-          <Link
-            href="#program"
-            sx={{ flexShrink: 0, fontWeight: 500, pl: { xs: 4.5, md: 0 } }}
-          >
+          <Link href="#program" sx={linkSx}>
             {t('season.programme')}
           </Link>
         )}
