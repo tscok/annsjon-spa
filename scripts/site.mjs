@@ -8,6 +8,9 @@ export const publicDir = join(root, 'public')
 export const distDir = join(root, 'dist')
 export const locales = ['sv', 'en']
 
+// Lists every file of a build, see manifest.mjs and upload-list.mjs.
+export const manifestFile = 'deploy-manifest.json'
+
 // Explicit routes like '/volunteer/application', plus '/'. Skipped: the '*'
 // catch-all, which serves the MDX pages looked up on disk, and the absolute
 // '/en?' locale route.
