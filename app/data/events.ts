@@ -14,7 +14,7 @@ type EventData = {
 export const events = {
   greatSnipe: {
     cta: 'event.great-snipe.cta',
-    date: { from: '2027-05-21', to: '2027-05-24' },
+    date: { from: '2027-05-20', to: '2027-05-23' },
     href: '/projects/great-snipe',
     text: 'event.great-snipe.text',
     title: 'event.great-snipe',
