@@ -10,13 +10,7 @@ export const GuidesGrid = ({ exclude }: { exclude?: GuideName }) => {
     <Grid container columnSpacing={4} rowSpacing={3}>
       {guides.map((guide) => (
         <Grid key={guide.id} size={{ sm: 6 }}>
-          <MediaCard
-            {...guide}
-            media={{
-              height: 200,
-              ...guide.media,
-            }}
-          />
+          <MediaCard {...guide} />
         </Grid>
       ))}
     </Grid>

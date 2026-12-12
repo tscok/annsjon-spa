@@ -5,13 +5,13 @@ import CardMedia from '@mui/material/CardMedia'
 import Typography from '@mui/material/Typography'
 import { MediaCardType } from 'app/types'
 
-export function MediaCard<T extends string>({
+export function MediaCard({
   body,
   id,
   media,
   title,
   to,
-}: MediaCardType<T>) {
+}: Omit<MediaCardType<string>, 'name'>) {
   return (
     <Card
       aria-labelledby={id}
@@ -32,7 +32,7 @@ export function MediaCard<T extends string>({
         image={media.src}
         sx={{
           backgroundPosition: media.position,
-          height: media.height ?? 150,
+          height: media.height ?? 200,
         }}
       />
       <CardContent sx={{ px: 0 }}>
