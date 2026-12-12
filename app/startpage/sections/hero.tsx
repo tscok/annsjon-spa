@@ -94,10 +94,11 @@ export const Hero = () => {
             <Button
               component={LocaleLink}
               sx={{
+                bgcolor: 'rgba(10, 30, 40, 0.45)',
                 borderColor: 'rgba(255, 255, 255, 0.8)',
                 color: 'common.white',
                 '&:hover': {
-                  bgcolor: 'rgba(255, 255, 255, 0.1)',
+                  bgcolor: 'rgba(10, 30, 40, 0.6)',
                   borderColor: 'common.white',
                 },
               }}
