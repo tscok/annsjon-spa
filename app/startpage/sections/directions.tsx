@@ -27,14 +27,7 @@ export const Directions = () => {
   const t = useDictionary('startpage')
 
   return (
-    <BackgroundImage
-      creditProps={{
-        content: `${t('credit.photo')}Mikael Carlsson`,
-        placement: 'right',
-      }}
-      position="50% 60%"
-      src="/images/road_mikael-carlsson.jpg"
-    >
+    <BackgroundImage position="50% 60%" src="/images/road_mikael-carlsson.jpg">
       <Container
         maxWidth="lg"
         sx={{
