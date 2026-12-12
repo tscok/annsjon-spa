@@ -30,6 +30,7 @@ export const PageSection = ({
       id={id}
       sx={{
         backgroundColor,
+        color: bgColor === 'dark' ? 'common.white' : undefined,
         py: dense ? 0 : title ? { xs: 5, md: 8 } : 4,
         scrollMarginTop: 64,
       }}
