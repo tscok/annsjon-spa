@@ -1,64 +1,87 @@
+import DirectionsCarOutlined from '@mui/icons-material/DirectionsCarOutlined'
+import TrainOutlined from '@mui/icons-material/TrainOutlined'
 import Box from '@mui/material/Box'
-import Container from '@mui/material/Container'
 import Grid from '@mui/material/Grid'
+import Link from '@mui/material/Link'
+import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
+import { LocaleLink } from 'app/i18n/locale-link'
 import { useDictionary } from 'app/i18n/use-dictionary'
-import { BackgroundImage } from 'app/ui/image/background-image'
-import { A } from 'app/ui/text/a'
+import { PageSection } from 'app/ui/layout/page-section'
+
+const ways = [
+  {
+    Icon: TrainOutlined,
+    label: 'directions.train.label',
+    text: 'directions.train',
+  },
+  {
+    Icon: DirectionsCarOutlined,
+    label: 'directions.car.label',
+    text: 'directions.car',
+  },
+] as const
 
 export const Directions = () => {
   const t = useDictionary('startpage')
-  const t2 = useDictionary('pages')
 
   return (
-    <BackgroundImage position="50% 60%" src="/images/road_mikael-carlsson.jpg">
-      <Box
-        sx={{
-          px: 6,
-          py: 8,
-          backgroundColor: { xs: 'rgba(0, 0, 0, 0.5)', md: 'transparent' },
-        }}
-      >
-        <Container disableGutters maxWidth="lg">
-          <Grid container columnSpacing={4}>
-            <Grid size={{ md: 6 }}></Grid>
-            <Grid size={{ md: 6 }}>
-              <Typography
-                component="div"
-                variant="h3"
-                sx={{
-                  color: 'common.white',
-                  fontSize: '2.5rem',
-                  fontWeight: 500,
-                }}
+    <PageSection title={t('directions.title')}>
+      <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: 'center' }}>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Typography sx={{ color: 'text.secondary' }}>
+            {t('directions.body')}
+          </Typography>
+          <Stack component="ul" spacing={1.5} sx={{ my: 3, p: 0 }}>
+            {ways.map(({ Icon, label, text }) => (
+              <Stack
+                component="li"
+                direction="row"
+                key={label}
+                spacing={1.5}
+                sx={{ listStyle: 'none' }}
               >
-                {t('directions.title')}
-              </Typography>
-              <Typography
-                variant="body1"
-                sx={{ color: 'common.white', my: '1.25rem', fontWeight: 500 }}
-              >
-                {t('directions.body')}
-                <A color="white" href="/volunteer/information">
-                  {t2('volunteer.information')}
-                </A>
-              </Typography>
-              <Typography
-                variant="body2"
-                sx={{ color: 'common.white', fontWeight: 500 }}
-              >
-                {t('directions.map')}
-                <A
-                  color="white"
-                  href="https://www.google.se/maps/place/63%C2%B015'30.5%22N+12%C2%B026'51.0%22E/@60.3825553,1.0879701,4.66z/data=!4m2!3m1!1s0x0:0x0"
-                >
-                  Google Maps
-                </A>
-              </Typography>
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
-    </BackgroundImage>
+                <Icon aria-hidden sx={{ color: 'primary.main', mt: 0.25 }} />
+                <Typography>
+                  <strong>{t(label)}</strong> {t(text)}
+                </Typography>
+              </Stack>
+            ))}
+          </Stack>
+          <Stack
+            direction="row"
+            sx={{ columnGap: 3, flexWrap: 'wrap', rowGap: 1 }}
+          >
+            <Link component={LocaleLink} to="/volunteer/information">
+              {t('directions.information')}
+            </Link>
+            <Link href="https://www.google.se/maps/place/63%C2%B015'30.5%22N+12%C2%B026'51.0%22E/@60.3825553,1.0879701,4.66z/data=!4m2!3m1!1s0x0:0x0">
+              {t('directions.map')}
+            </Link>
+          </Stack>
+        </Grid>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Box
+            alt={t('directions.alt')}
+            component="img"
+            loading="lazy"
+            src="/images/road_mikael-carlsson.jpg"
+            sx={{
+              aspectRatio: '16 / 9',
+              display: 'block',
+              objectFit: 'cover',
+              width: '100%',
+            }}
+          />
+          <Typography
+            component="p"
+            sx={{ color: 'text.secondary', mt: 1 }}
+            variant="caption"
+          >
+            {t('credit.photo')}Mikael Carlsson
+          </Typography>
+        </Grid>
+      </Grid>
+    </PageSection>
   )
 }
