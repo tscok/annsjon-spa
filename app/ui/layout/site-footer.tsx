@@ -39,8 +39,8 @@ export const SiteFooter = () => {
     { label: 'Cookies', to: '/cookies' },
   ]
 
-  const published = new Intl.DateTimeFormat(language.dateLocale, {
-    dateStyle: 'long',
+  const updated = new Intl.DateTimeFormat(language.dateLocale, {
+    dateStyle: 'medium',
     timeZone: 'UTC',
   }).format(new Date(__BUILD_DAY__))
 
@@ -48,7 +48,7 @@ export const SiteFooter = () => {
     <PageSection bgColor="dark">
       <Box sx={{ color: 'rgba(255, 255, 255, 0.85)', pt: 2 }}>
         <Grid container spacing={4} sx={{ alignItems: 'start' }}>
-          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <Grid size={{ xs: 12, sm: 4 }}>
             <Typography
               sx={{ color: 'common.white', mb: 1 }}
               variant="h3"
@@ -62,7 +62,7 @@ export const SiteFooter = () => {
               830 15 Duved
             </Typography>
           </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+          <Grid size={{ xs: 12, sm: 4, md: 3 }}>
             <ColumnTitle>{t('footer.contact')}</ColumnTitle>
             <Stack spacing={0.5} sx={{ alignItems: 'start' }}>
               <FooterLink href="mailto:info@annsjon.org">
@@ -73,7 +73,7 @@ export const SiteFooter = () => {
               </FooterLink>
             </Stack>
           </Grid>
-          <Grid component="nav" size={{ xs: 12, sm: 6, md: 3 }}>
+          <Grid component="nav" size={{ xs: 12, sm: 4, md: 3 }}>
             <ColumnTitle>{t('footer.more')}</ColumnTitle>
             <Stack spacing={0.5} sx={{ alignItems: 'start' }}>
               {more.map(({ label, to }) => (
@@ -84,10 +84,10 @@ export const SiteFooter = () => {
             </Stack>
           </Grid>
           <Grid
-            size={{ xs: 12, sm: 6, md: 2 }}
+            size={{ xs: 12, md: 2 }}
             sx={{
-              display: 'flex',
-              justifyContent: { xs: 'center', sm: 'end' },
+              display: { xs: 'flex', sm: 'none', md: 'flex' },
+              justifyContent: { xs: 'center', md: 'end' },
             }}
           >
             <Avatar
@@ -111,7 +111,7 @@ export const SiteFooter = () => {
           }}
           variant="body2"
         >
-          {t('footer.published').replace('$1', published)}
+          {t('footer.updated').replace('$1', updated)}
           {' · '}
           {interpolate(t('webmaster'), {
             $1: (

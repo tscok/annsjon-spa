@@ -130,7 +130,7 @@
   "site": {
     "footer.contact": "Kontakt",
     "footer.more": "Mer",
-    "footer.published": "Senast publicerad $1",
+    "footer.updated": "Senast uppdaterad $1",
     "title": "Ånnsjöns fågelstation",
     "webmaster": "Webbansvarig: $1"
   }

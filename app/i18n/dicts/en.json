@@ -130,7 +130,7 @@
   "site": {
     "footer.contact": "Contact",
     "footer.more": "More",
-    "footer.published": "Last published $1",
+    "footer.updated": "Last updated $1",
     "title": "Lake Ånnsjön Bird\u00a0Observatory",
     "webmaster": "Webmaster: $1"
   }
