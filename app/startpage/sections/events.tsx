@@ -9,10 +9,12 @@ import { LocaleLink } from 'app/i18n/locale-link'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { PageSection } from 'app/ui/layout/page-section'
 import { CalendarDates } from 'app/ui/misc/calendar-dates'
+import { useToday } from 'app/hooks/use-today'
 import { isOngoing } from 'app/utils/dates'
 
 export const Events = () => {
   const t = useDictionary('startpage')
+  const today = useToday()
 
   return (
     <PageSection
@@ -26,7 +28,9 @@ export const Events = () => {
             <Card
               variant="outlined"
               sx={{
-                borderColor: isOngoing(event.date) ? 'primary.main' : undefined,
+                borderColor: isOngoing(event.date, today)
+                  ? 'primary.main'
+                  : undefined,
                 display: 'flex',
                 flexDirection: 'column',
                 height: '100%',

@@ -1,4 +1,9 @@
-import { PropsWithChildren, useCallback, useEffect, useState } from 'react'
+import {
+  PropsWithChildren,
+  useCallback,
+  useEffect,
+  useSyncExternalStore,
+} from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import { Language, Locale } from 'app/types'
 import { setAlternateLinks } from './alternate-links'
@@ -10,20 +15,34 @@ const languages: Record<Locale, Language> = {
   sv: { dateLocale: 'sv-SE', locale: 'sv', name: 'Svenska' },
 }
 
-function getLocalStorageLocale() {
-  return window.localStorage.getItem('locale') as Locale | null
+const listeners = new Set<() => void>()
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
 }
+
+const getLocalStorageLocale = () =>
+  window.localStorage.getItem('locale') as Locale | null
+
+// Pre-rendered pages can't know what the visitor has stored, and hydration
+// has to render the same, so the stored locale is unknown until then.
+const getUnknownLocale = () => undefined
 
 function setLocalStorageLocale(newLocale: Locale) {
   window.localStorage.setItem('locale', newLocale)
+  listeners.forEach((listener) => listener())
 }
 
 export const LanguageProvider = ({ children }: PropsWithChildren) => {
   const location = useLocation()
   const navigate = useNavigate()
-  const [cookiesEnabled, setCookiesEnabled] = useState(
-    () => !!getLocalStorageLocale(),
+  const storedLocale = useSyncExternalStore(
+    subscribe,
+    getLocalStorageLocale,
+    getUnknownLocale,
   )
+  const cookiesEnabled = storedLocale === undefined ? undefined : !!storedLocale
 
   const locale = getLocale(location.pathname)
   const pathname = stripLocale(location.pathname)
@@ -32,7 +51,6 @@ export const LanguageProvider = ({ children }: PropsWithChildren) => {
 
   const enableCookies = useCallback(() => {
     setLocalStorageLocale(locale)
-    setCookiesEnabled(true)
   }, [locale])
 
   const changeLanguage = useCallback(() => {
@@ -60,7 +78,7 @@ export const LanguageProvider = ({ children }: PropsWithChildren) => {
   const redirectToPreferred =
     location.key === 'default' &&
     location.pathname === '/' &&
-    getLocalStorageLocale() === 'en'
+    storedLocale === 'en'
 
   if (redirectToPreferred) {
     return <Navigate replace to={localizePath('/', 'en')} />

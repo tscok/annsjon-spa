@@ -47,6 +47,18 @@ const expectOnePageTitle = async (page: Page) => {
   await expect(page).toHaveTitle(/ · /)
 }
 
+// The h1 in the HTML is still the one on the page once the app has loaded:
+// the page was pre-rendered and hydrated, not rendered again.
+type MarkedWindow = Window & { firstHeading?: Element | null }
+
+const markFirstHeading = () =>
+  document.addEventListener('DOMContentLoaded', () => {
+    ;(window as MarkedWindow).firstHeading = document.querySelector('h1')
+  })
+
+const isFirstHeading = () =>
+  (window as MarkedWindow).firstHeading === document.querySelector('h1')
+
 const languageToggle = (page: Page) =>
   page.getByRole('banner').getByRole('button', {
     name: /^(English|Svenska)$/,
@@ -58,6 +70,7 @@ for (const locale of locales) {
 
     test(`${url} renders`, async ({ page }) => {
       const errors = trackErrors(page)
+      await page.addInitScript(markFirstHeading)
       await page.goto(url)
 
       await expect(page.locator('html')).toHaveAttribute('lang', locale)
@@ -67,6 +80,7 @@ for (const locale of locales) {
         page.getByRole('heading', { name: notFoundHeading[locale] }),
       ).toHaveCount(0)
       await page.waitForLoadState('networkidle')
+      expect(await page.evaluate(isFirstHeading), 'hydrated').toBe(true)
       expect(errors).toEqual([])
     })
   }
@@ -114,6 +128,9 @@ test('returning English visitor is sent from / to /en', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveURL('/en')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.getByRole('dialog', { name: 'Cookie banner' })).toHaveCount(
+    0,
+  )
 })
 
 test('drafts, partials and index paths have no URL of their own', async ({

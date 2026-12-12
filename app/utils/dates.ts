@@ -1,17 +1,17 @@
 import { DateRange } from 'app/types'
 
 // today as YYYY-MM-DD
-const today = () =>
+export const today = () =>
   new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' }).format(
     new Date(),
   )
 
-export function isHistory(date: DateRange) {
-  return today() > (date.to ?? date.from)
+export function isHistory(date: DateRange, now = today()) {
+  return now > (date.to ?? date.from)
 }
 
-export function isOngoing(date: DateRange) {
-  return today() >= date.from && !isHistory(date)
+export function isOngoing(date: DateRange, now = today()) {
+  return now >= date.from && !isHistory(date, now)
 }
 
 export type Season<T> =
@@ -24,15 +24,16 @@ const endOf = (date: DateRange) => date.to ?? date.from
 
 export function getSeason<T extends { date: DateRange }>(
   items: T[],
+  now = today(),
 ): Season<T> {
   const byStart = [...items].sort((a, b) =>
     a.date.from.localeCompare(b.date.from),
   )
   const ongoing = byStart
-    .filter((item) => isOngoing(item.date))
+    .filter((item) => isOngoing(item.date, now))
     .sort((a, b) => endOf(a.date).localeCompare(endOf(b.date)))
   const upcoming = byStart.filter(
-    (item) => !isOngoing(item.date) && !isHistory(item.date),
+    (item) => !isOngoing(item.date, now) && !isHistory(item.date, now),
   )
 
   if (ongoing.length) return { state: 'ongoing', current: ongoing[0] }

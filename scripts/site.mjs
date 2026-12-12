@@ -49,6 +49,17 @@ const unlisted = [
   /^\/projects\/great-snipe\/\d{4}$/,
 ]
 
+// Pages written to HTML at build time: every page except the not-found page,
+// which unknown paths get from 404.html, and the form confirmation, which
+// only makes sense after sending the form.
+export function prerenderedPages() {
+  return [...new Set([...appRoutes(), ...mdxPages()])]
+    .filter(
+      (path) => !['/not-found', '/volunteer/application/sent'].includes(path),
+    )
+    .sort()
+}
+
 // Every page a visitor can land on: the sitemap lists these and the smoke
 // test visits them.
 export function publicPages() {
