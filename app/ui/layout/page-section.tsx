@@ -25,14 +25,17 @@ export const PageSection = ({
   return (
     <Box
       id={id}
-      sx={{ backgroundColor, py: dense ? 0 : 4, scrollMarginTop: 64 }}
+      sx={{
+        backgroundColor,
+        py: dense ? 0 : title ? { xs: 5, md: 8 } : 4,
+        scrollMarginTop: 64,
+      }}
     >
       <Container disableGutters maxWidth="lg">
         {title && (
           <Typography
-            component="h2"
-            sx={{ mb: 4, textAlign: 'center' }}
-            variant="h6"
+            sx={{ fontSize: { md: '2.25rem' }, mb: 3, px: 3 }}
+            variant="h2"
           >
             {title}
           </Typography>
