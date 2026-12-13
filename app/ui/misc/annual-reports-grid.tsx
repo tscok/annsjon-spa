@@ -57,7 +57,7 @@ export const AnnualReportsGrid = () => {
               src={`/images/reports/annual-report-${year}.jpg`}
               sx={{
                 aspectRatio: '400 / 566',
-                bgcolor: 'grey.100',
+                bgcolor: 'sand.main',
                 boxShadow: 2,
                 display: 'block',
                 height: 'auto',

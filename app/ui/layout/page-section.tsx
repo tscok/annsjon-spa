@@ -12,7 +12,7 @@ export const PageSection = ({
   id,
   title,
 }: PropsWithChildren<{
-  bgColor?: 'dark' | 'light'
+  bgColor?: 'dark' | 'light' | 'sand'
   dense?: boolean
   description?: string
   id?: string
@@ -21,6 +21,7 @@ export const PageSection = ({
   const backgroundColor = (theme: Theme) => {
     if (bgColor === 'light') return alpha(theme.palette.primary.main, 0.05)
     if (bgColor === 'dark') return 'info.main'
+    if (bgColor === 'sand') return theme.palette.sand.main
     return 'transparent'
   }
 

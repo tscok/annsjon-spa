@@ -5,7 +5,7 @@ import Link, { LinkProps } from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { ReactNode } from 'react'
-import logotype from 'app/assets/faf_logo_white.svg'
+import logotype from 'app/assets/faf_logo.svg'
 import { LocaleLink } from 'app/i18n/locale-link'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { useLanguage } from 'app/i18n/use-language'
@@ -73,8 +73,8 @@ export const SiteFooter = () => {
   }).format(new Date(__BUILD_DAY__))
 
   return (
-    <PageSection bgColor="dark">
-      <Box sx={{ color: 'rgba(255, 255, 255, 0.85)', pt: 2 }}>
+    <PageSection bgColor="sand">
+      <Box sx={{ color: 'text.secondary', pt: 2 }}>
         <Grid container spacing={4} sx={{ alignItems: 'start' }}>
           <Grid
             aria-label={t('footer.nav')}
@@ -86,7 +86,7 @@ export const SiteFooter = () => {
                 <Grid key={title} size={{ xs: 12, sm: 4 }}>
                   <Typography
                     component="h2"
-                    sx={{ color: 'common.white', fontWeight: 700, mb: 1 }}
+                    sx={{ color: 'text.primary', fontWeight: 700, mb: 1 }}
                   >
                     {title}
                   </Typography>
@@ -112,7 +112,7 @@ export const SiteFooter = () => {
               sx={{
                 backgroundColor: 'transparent',
                 height: { xs: 150, sm: 80, md: 150 },
-                opacity: 0.25,
+                opacity: 0.2,
                 width: { xs: 150, sm: 80, md: 150 },
               }}
             >
@@ -123,8 +123,8 @@ export const SiteFooter = () => {
         <Stack
           direction={{ xs: 'column', md: 'row' }}
           sx={{
-            borderColor: 'rgba(255, 255, 255, 0.2)',
             borderTop: 1,
+            borderTopColor: 'sand.dark',
             gap: 1,
             justifyContent: 'space-between',
             mt: 4,
