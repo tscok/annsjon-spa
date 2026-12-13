@@ -128,8 +128,10 @@
     "season.upcoming": "Kommande"
   },
   "site": {
-    "footer.contact": "Kontakt",
-    "footer.more": "Mer",
+    "footer.about": "Om oss",
+    "footer.association": "Föreningen",
+    "footer.research": "Forskning",
+    "footer.visit": "Besök",
     "footer.updated": "Senast uppdaterad $1",
     "title": "Ånnsjöns fågelstation",
     "webmaster": "Webbansvarig: $1"

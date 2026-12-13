@@ -4,6 +4,7 @@ import Grid from '@mui/material/Grid'
 import Link, { LinkProps } from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
+import { ReactNode } from 'react'
 import logotype from 'app/assets/faf_logo_white.svg'
 import { LocaleLink } from 'app/i18n/locale-link'
 import { useDictionary } from 'app/i18n/use-dictionary'
@@ -21,22 +22,50 @@ const FooterLink = (props: LinkProps & { to?: string }) => (
   />
 )
 
-const ColumnTitle = ({ children }: { children: string }) => (
-  <Typography sx={{ color: 'common.white', fontWeight: 700, mb: 1 }}>
+const NoWrap = ({ children }: { children: ReactNode }) => (
+  <Box component="span" sx={{ whiteSpace: 'nowrap' }}>
     {children}
-  </Typography>
+  </Box>
 )
+
+type FooterColumn = {
+  title: string
+  links: { label: string; to?: string; href?: string }[]
+}
 
 export const SiteFooter = () => {
   const { language } = useLanguage()
   const t = useDictionary('site')
   const tPages = useDictionary('pages')
 
-  const more = [
-    { label: tPages('iba'), to: '/iba' },
-    { label: tPages('reports'), to: '/reports' },
-    { label: tPages('volunteer.information'), to: '/volunteer/information' },
-    { label: 'Cookies', to: '/cookies' },
+  const columns: FooterColumn[] = [
+    {
+      title: t('footer.research'),
+      links: [
+        { label: tPages('projects'), to: '/projects' },
+        { label: tPages('reports'), to: '/reports' },
+        { label: tPages('iba'), to: '/iba' },
+      ],
+    },
+    {
+      title: t('footer.visit'),
+      links: [
+        { label: tPages('volunteer'), to: '/volunteer' },
+        { label: tPages('guide'), to: '/guide' },
+        {
+          label: tPages('volunteer.information'),
+          to: '/volunteer/information',
+        },
+      ],
+    },
+    {
+      title: t('footer.association'),
+      links: [
+        { label: t('footer.about'), to: '/about' },
+        { label: tPages('contact'), to: '/contact' },
+        { label: 'Facebook', href: 'https://www.facebook.com/Annsjon' },
+      ],
+    },
   ]
 
   const updated = new Intl.DateTimeFormat(language.dateLocale, {
@@ -48,43 +77,29 @@ export const SiteFooter = () => {
     <PageSection bgColor="dark">
       <Box sx={{ color: 'rgba(255, 255, 255, 0.85)', pt: 2 }}>
         <Grid container spacing={4} sx={{ alignItems: 'start' }}>
-          <Grid size={{ xs: 12, sm: 4 }}>
-            <Typography
-              sx={{ color: 'common.white', mb: 1 }}
-              variant="h3"
-              component="p"
+          {columns.map(({ title, links }) => (
+            <Grid
+              component="nav"
+              aria-label={title}
+              key={title}
+              size={{ xs: 12, sm: 4, md: 3 }}
             >
-              {t('title')}
-            </Typography>
-            <Typography>
-              Handöl 563
-              <br />
-              830 15 Duved
-            </Typography>
-          </Grid>
-          <Grid size={{ xs: 12, sm: 4, md: 3 }}>
-            <ColumnTitle>{t('footer.contact')}</ColumnTitle>
-            <Stack spacing={0.5} sx={{ alignItems: 'start' }}>
-              <FooterLink href="mailto:info@annsjon.org">
-                info@annsjon.org
-              </FooterLink>
-              <FooterLink href="https://www.facebook.com/Annsjon">
-                Facebook
-              </FooterLink>
-            </Stack>
-          </Grid>
-          <Grid component="nav" size={{ xs: 12, sm: 4, md: 3 }}>
-            <ColumnTitle>{t('footer.more')}</ColumnTitle>
-            <Stack spacing={0.5} sx={{ alignItems: 'start' }}>
-              {more.map(({ label, to }) => (
-                <FooterLink key={to} to={to}>
-                  {label}
-                </FooterLink>
-              ))}
-            </Stack>
-          </Grid>
+              <Typography
+                sx={{ color: 'common.white', fontWeight: 700, mb: 1 }}
+              >
+                {title}
+              </Typography>
+              <Stack spacing={0.5} sx={{ alignItems: 'start' }}>
+                {links.map(({ label, to, href }) => (
+                  <FooterLink href={href} key={label} to={to}>
+                    {label}
+                  </FooterLink>
+                ))}
+              </Stack>
+            </Grid>
+          ))}
           <Grid
-            size={{ xs: 12, md: 2 }}
+            size={{ xs: 12, md: 3 }}
             sx={{
               display: { xs: 'flex', sm: 'none', md: 'flex' },
               justifyContent: { xs: 'center', md: 'end' },
@@ -102,25 +117,36 @@ export const SiteFooter = () => {
             </Avatar>
           </Grid>
         </Grid>
-        <Typography
+        <Stack
+          direction={{ xs: 'column', md: 'row' }}
           sx={{
             borderColor: 'rgba(255, 255, 255, 0.2)',
             borderTop: 1,
+            gap: 1,
+            justifyContent: 'space-between',
             mt: 4,
             pt: 2,
           }}
-          variant="body2"
         >
-          {t('footer.updated').replace('$1', updated)}
-          {' · '}
-          {interpolate(t('webmaster'), {
-            $1: (
-              <FooterLink href="mailto:webmaster@annsjon.org">
-                webmaster@annsjon.org
-              </FooterLink>
-            ),
-          })}
-        </Typography>
+          <Typography variant="body2">
+            {t('title')} · <NoWrap>Handöl 563, 830 15 Duved</NoWrap>
+          </Typography>
+          <Typography variant="body2">
+            <FooterLink to="/cookies">Cookies</FooterLink>
+            {' · '}
+            <NoWrap>
+              {interpolate(t('webmaster'), {
+                $1: (
+                  <FooterLink href="mailto:webmaster@annsjon.org">
+                    webmaster@annsjon.org
+                  </FooterLink>
+                ),
+              })}
+            </NoWrap>
+            {' · '}
+            <NoWrap>{t('footer.updated').replace('$1', updated)}</NoWrap>
+          </Typography>
+        </Stack>
       </Box>
     </PageSection>
   )
