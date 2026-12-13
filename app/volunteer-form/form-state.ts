@@ -7,7 +7,8 @@ export type FormState = {
   timeframe: string
   email: string
   phone: string
-  nationality: string
+  city: string
+  country: string
   car: boolean
   driver: boolean
 }
@@ -21,7 +22,8 @@ export const formState: FormState = {
   timeframe: '',
   email: '',
   phone: '',
-  nationality: '',
+  city: '',
+  country: '',
   car: false,
   driver: false,
 }
