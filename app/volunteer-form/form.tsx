@@ -1,4 +1,4 @@
-import { SubmitEvent } from 'react'
+import { SubmitEvent, useMemo } from 'react'
 import { useNavigate } from 'react-router'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -18,7 +18,7 @@ import {
   YearField,
 } from 'app/ui/form'
 import { H1 } from 'app/ui/text/heading'
-import { nationalities } from 'app/data/nationalities'
+import { countryCodes } from 'app/data/countries'
 import { FormState } from './form-state'
 
 export const Form = () => {
@@ -27,6 +27,12 @@ export const Form = () => {
   const { language, localizePath } = useLanguage()
   const { onSubmit, onUpdate, state, status } = useForm<FormState>()
   const hydrated = useHydrated()
+  const countries = useMemo(() => {
+    const names = new Intl.DisplayNames(language.locale, { type: 'region' })
+    return countryCodes
+      .map((code) => names.of(code) ?? code)
+      .sort((a, b) => a.localeCompare(b, language.locale))
+  }, [language.locale])
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -128,14 +134,21 @@ export const Form = () => {
               value={state.phone}
             />
           </Fieldset>
-          {language.locale === 'en' && (
+          <Fieldset>
             <Autocomplete
-              label={t('nationality')}
-              name="nationality"
-              onChange={(value) => onUpdate('nationality', value)}
-              options={nationalities}
+              label={t('country')}
+              name="country"
+              onChange={(value) => onUpdate('country', value)}
+              options={countries}
             />
-          )}
+            <TextField
+              id="city-text-field"
+              label={t('city')}
+              name="city"
+              onChange={(value) => onUpdate('city', value)}
+              value={state.city}
+            />
+          </Fieldset>
           <Fieldset>
             <Checkbox
               checked={state.car}

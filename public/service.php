@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   respond(405);
 }
 
-// Unticked checkboxes aren't posted, and nationality is only asked in English.
+// Unticked checkboxes aren't posted.
 function field(string $name): string
 {
   $value = $_POST[$name] ?? '';
@@ -51,7 +51,8 @@ $rows = [
   'Birthyear' => field('birth'),
   'Email' => $email,
   'Phone' => field('phone'),
-  'Nationality' => field('nationality'),
+  'Country' => field('country'),
+  'City' => field('city'),
   'Arrives by car' => field('car') === 'on' ? 'Yes' : 'No',
   'Driving license' => field('driver') === 'on' ? 'Yes' : 'No',
 ];
