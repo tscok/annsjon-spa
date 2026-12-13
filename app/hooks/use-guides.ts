@@ -10,5 +10,7 @@ export function useGuides(excludeName?: GuideName): MediaCardType<GuideName>[] {
     .map((guide) => ({
       ...guide,
       body: t(guide.body as keyof typeof t),
+      cta: t('guide.cta'),
+      subtitle: guide.subtitle && t(guide.subtitle as keyof typeof t),
     }))
 }

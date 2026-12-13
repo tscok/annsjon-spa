@@ -12,6 +12,7 @@ export function useProjects(
     .map((project) => ({
       ...project,
       body: t(project.body as keyof typeof t),
+      cta: t('project.cta'),
       title: t(project.title as keyof typeof t),
     }))
 }
