@@ -12,6 +12,11 @@ import { CalendarDates } from 'app/ui/misc/calendar-dates'
 import { useToday } from 'app/hooks/use-today'
 import { isOngoing } from 'app/utils/dates'
 
+const columnSize = (index: number, columns: number) => {
+  const rest = programme.length % columns
+  return index >= programme.length - rest ? 12 / rest : 12 / columns
+}
+
 export const Events = () => {
   const t = useDictionary('startpage')
   const today = useToday()
@@ -23,8 +28,15 @@ export const Events = () => {
       title={t('season.title').replace('$1', seasonYear)}
     >
       <Grid container spacing={3}>
-        {programme.map((event) => (
-          <Grid key={event.title} size={{ xs: 12, sm: 6, lg: 3 }}>
+        {programme.map((event, index) => (
+          <Grid
+            key={event.title}
+            size={{
+              xs: 12,
+              sm: columnSize(index, 2),
+              md: columnSize(index, 3),
+            }}
+          >
             <Card
               sx={{
                 border: isOngoing(event.date, today) ? 2 : 0,
