@@ -76,40 +76,44 @@ export const SiteFooter = () => {
     <PageSection bgColor="dark">
       <Box sx={{ color: 'rgba(255, 255, 255, 0.85)', pt: 2 }}>
         <Grid container spacing={4} sx={{ alignItems: 'start' }}>
-          {columns.map(({ title, links }) => (
-            <Grid
-              component="nav"
-              aria-label={title}
-              key={title}
-              size={{ xs: 12, sm: 4, md: 3 }}
-            >
-              <Typography
-                sx={{ color: 'common.white', fontWeight: 700, mb: 1 }}
-              >
-                {title}
-              </Typography>
-              <Stack spacing={0.5} sx={{ alignItems: 'start' }}>
-                {links.map(({ label, to, href }) => (
-                  <FooterLink href={href} key={label} to={to}>
-                    {label}
-                  </FooterLink>
-                ))}
-              </Stack>
-            </Grid>
-          ))}
           <Grid
-            size={{ xs: 12, md: 3 }}
+            aria-label={t('footer.nav')}
+            component="nav"
+            size={{ xs: 12, sm: 9 }}
+          >
+            <Grid container spacing={4}>
+              {columns.map(({ title, links }) => (
+                <Grid key={title} size={{ xs: 12, sm: 4 }}>
+                  <Typography
+                    component="h2"
+                    sx={{ color: 'common.white', fontWeight: 700, mb: 1 }}
+                  >
+                    {title}
+                  </Typography>
+                  <Stack spacing={0.5} sx={{ alignItems: 'start' }}>
+                    {links.map(({ label, to, href }) => (
+                      <FooterLink href={href} key={label} to={to}>
+                        {label}
+                      </FooterLink>
+                    ))}
+                  </Stack>
+                </Grid>
+              ))}
+            </Grid>
+          </Grid>
+          <Grid
+            size={{ xs: 12, sm: 3 }}
             sx={{
-              display: { xs: 'flex', sm: 'none', md: 'flex' },
-              justifyContent: { xs: 'center', md: 'end' },
+              display: 'flex',
+              justifyContent: { xs: 'center', sm: 'end' },
             }}
           >
             <Avatar
               sx={{
                 backgroundColor: 'transparent',
+                height: { xs: 150, sm: 80, md: 150 },
                 opacity: 0.25,
-                width: 150,
-                height: 150,
+                width: { xs: 150, sm: 80, md: 150 },
               }}
             >
               <Image alt="FÅF logotype" src={logotype} />
@@ -128,7 +132,10 @@ export const SiteFooter = () => {
           }}
         >
           <Typography variant="body2">
-            {t('title')} · <NoWrap>Handöl 563, 830 15 Duved</NoWrap>
+            {t('title')} · <NoWrap>Handöl 563, 830 15 Duved</NoWrap> ·{' '}
+            <FooterLink href="mailto:info@annsjon.org">
+              info@annsjon.org
+            </FooterLink>
           </Typography>
           <Typography variant="body2">
             <FooterLink to="/cookies">Cookies</FooterLink>

@@ -130,8 +130,9 @@
   "site": {
     "footer.about": "About us",
     "footer.association": "The association",
+    "footer.nav": "Footer",
     "footer.research": "Research",
-    "footer.visit": "Visit",
+    "footer.visit": "Visit & take part",
     "footer.updated": "Last updated $1",
     "title": "Lake Ånnsjön Bird\u00a0Observatory",
     "webmaster": "Webmaster $1"

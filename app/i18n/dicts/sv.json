@@ -130,8 +130,9 @@
   "site": {
     "footer.about": "Om oss",
     "footer.association": "Föreningen",
+    "footer.nav": "Sidfot",
     "footer.research": "Forskning",
-    "footer.visit": "Besök",
+    "footer.visit": "Besök & delta",
     "footer.updated": "Senast uppdaterad $1",
     "title": "Ånnsjöns fågelstation",
     "webmaster": "Webbansvarig $1"
