@@ -19,12 +19,19 @@ export const events = {
     text: 'event.great-snipe.text',
     title: 'event.great-snipe',
   },
-  survey: {
+  mireSurvey: {
     cta: 'event.survey.cta',
-    date: { from: '2027-06-01', to: '2027-06-15' },
+    date: { from: '2027-06-06', to: '2027-06-15' },
     href: '/projects/surveys',
-    text: 'event.survey.text',
-    title: 'event.survey',
+    text: 'event.mire-survey.text',
+    title: 'event.mire-survey',
+  },
+  mountainSurvey: {
+    cta: 'event.survey.cta',
+    date: { from: '2027-06-16', to: '2027-06-30' },
+    href: '/projects/surveys',
+    text: 'event.mountain-survey.text',
+    title: 'event.mountain-survey',
   },
   openHouse: {
     cta: 'event.open-house.cta',
