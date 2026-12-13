@@ -21,7 +21,7 @@ export const Volunteer = () => {
   const tPages = useDictionary('pages')
 
   return (
-    <PageSection title={t('volunteer.title')}>
+    <PageSection bgColor="sand" title={t('volunteer.title')}>
       <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: 'center' }}>
         <Grid size={{ xs: 12, md: 6 }}>
           <Typography sx={{ color: 'text.secondary' }}>

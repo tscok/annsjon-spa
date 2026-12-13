@@ -91,11 +91,23 @@ const typography: Partial<Theme['typography']> = {
   },
 }
 
+declare module '@mui/material/styles' {
+  interface Palette {
+    sand: Palette['primary']
+  }
+  interface PaletteOptions {
+    sand?: PaletteOptions['primary']
+  }
+}
+
+const sand = { main: '#F1EBDF', dark: '#E0D6C3' }
+
 const palette: PaletteOptions = {
   ...defaultTheme.palette,
   mode: 'light',
   primary: { main: '#1D5A73' },
   info: { main: '#17384A' },
+  sand: { ...sand, light: '#F7F3EC', contrastText: 'rgb(30, 42, 48)' },
   text: {
     primary: 'rgb(30, 42, 48)',
     secondary: 'rgba(30, 42, 48, 0.7)',
@@ -103,7 +115,7 @@ const palette: PaletteOptions = {
   },
   background: {
     ...defaultTheme.palette.background,
-    default: 'rgb(239, 237, 231)',
+    default: sand.main,
     paper: 'rgb(255, 255, 255)',
   },
 }

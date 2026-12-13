@@ -26,11 +26,9 @@ export const Events = () => {
         {programme.map((event) => (
           <Grid key={event.title} size={{ xs: 12, sm: 6, lg: 3 }}>
             <Card
-              variant="outlined"
               sx={{
-                borderColor: isOngoing(event.date, today)
-                  ? 'primary.main'
-                  : undefined,
+                border: isOngoing(event.date, today) ? 2 : 0,
+                borderColor: 'primary.main',
                 display: 'flex',
                 flexDirection: 'column',
                 height: '100%',
