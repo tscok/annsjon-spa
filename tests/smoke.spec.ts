@@ -198,7 +198,7 @@ test.describe('volunteer application', () => {
       await page.getByLabel('Last name').fill('Lovelace')
       await page.getByRole('textbox', { name: 'Presentation' }).fill('Birds!')
       await page.getByLabel('Email').fill('ada@example.com')
-      await page.getByLabel('Year of Birth').fill('1985')
+      await page.getByLabel('Year of birth').fill('1985')
       await page.getByRole('button', { name: 'Send application' }).click()
 
       await expect(page).toHaveURL('/en/volunteer/application/sent')
@@ -214,7 +214,7 @@ test.describe('volunteer application', () => {
       } else {
         await expect(alert).toContainText('could not be sent')
         await expect(
-          page.getByRole('textbox', { name: 'Your Data' }),
+          page.getByRole('textbox', { name: 'Your details' }),
         ).toHaveValue(/Ada/)
       }
     })
@@ -231,7 +231,7 @@ test.describe('mobile menu', () => {
     await page.getByRole('button', { name: 'open navigation menu' }).click()
 
     const drawer = page.locator('.MuiDrawer-paper')
-    const childLink = drawer.getByText('Great snipe', { exact: true })
+    const childLink = drawer.getByText('Great Snipe', { exact: true })
     await expect(childLink).toBeVisible()
 
     await drawer

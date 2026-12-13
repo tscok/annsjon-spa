@@ -40,7 +40,7 @@
     "alert.success": "Din ansökan har skickats! Vår rekryterare granskar den och återkommer till dig inom kort.",
     "fallback.title": "Ansök via e-post",
     "fallback.body": "Kopiera din data nedan och mejla till $1 med rubriken \"Volontär på Ånnsjöns fågelstation\".",
-    "fallback.label": "Din Data",
+    "fallback.label": "Dina uppgifter",
     "meanwhile": "Under tiden kan du bekanta dig med $1."
   },
   "pages": {
@@ -58,7 +58,7 @@
     "projects.ringing": "Ringmärkning",
     "projects.surveys": "Inventering",
     "reports": "Rapporter",
-    "reports.press-release": "Press release",
+    "reports.press-release": "Pressmeddelande",
     "volunteer": "Volontär",
     "volunteer.information": "Frågor & svar",
     "volunteer.application": "Ansökan",
@@ -87,7 +87,7 @@
     "guide.handol.best": "Bäst i juni–juli",
     "guide.hogasen": "Dubbelbeckasinerna anländer till Ånnsjö\u00adfjällen omkring 15 maj, och börjar spela omedelbart. Spelet pågår intensivt någon vecka in i juni. Därefter är de flesta honor…",
     "guide.hogasen.best": "Bäst i mitten av maj, början av juni",
-    "guide.storlien": "För den fågelintresserade är Storlien mest känt för den Dubbelbeckasin\u00adspelplats som ligger på Skurdals\u00adhöjden. Den nås enklast om man följer den liftgata, Bånggårdsliften, som…",
+    "guide.storlien": "För den fågelintresserade är Storlien mest känt för den dubbelbeckasin\u00adspelplats som ligger på Skurdals\u00adhöjden. Den nås enklast om man följer den liftgata, Bånggårdsliften, som…",
     "guide.storlien.best": "Bäst i juni–augusti",
     "guide.storulvan": "Här kan man se ripor av bägge arterna, blåhake och på högre höjd fjällpipare och snösparv. Både kungsörn och jaktfalk ses ibland vid Storulvån, men fjällvråk…",
     "guide.storulvan.best": "Bäst i juni–augusti",
