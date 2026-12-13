@@ -6,7 +6,10 @@ export const Guides = () => {
   const t = useDictionary('startpage')
 
   return (
-    <PageSection title={t('section-title.guides')}>
+    <PageSection
+      description={t('section-description.guides')}
+      title={t('section-title.guides')}
+    >
       <GuidesGrid exclude="storlien" />
     </PageSection>
   )

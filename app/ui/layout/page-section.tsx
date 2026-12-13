@@ -8,11 +8,13 @@ export const PageSection = ({
   bgColor,
   children,
   dense = false,
+  description,
   id,
   title,
 }: PropsWithChildren<{
   bgColor?: 'dark' | 'light'
   dense?: boolean
+  description?: string
   id?: string
   title?: string
 }>) => {
@@ -38,6 +40,19 @@ export const PageSection = ({
             variant="h2"
           >
             {title}
+          </Typography>
+        )}
+        {description && (
+          <Typography
+            sx={{
+              color: 'text.secondary',
+              maxWidth: '65ch',
+              mb: 4,
+              mt: -1,
+              px: 3,
+            }}
+          >
+            {description}
           </Typography>
         )}
         <Box sx={{ px: 3 }}>{children}</Box>
