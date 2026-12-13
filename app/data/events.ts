@@ -21,10 +21,17 @@ export const events = {
   },
   survey: {
     cta: 'event.survey.cta',
-    date: { from: '2027-06-01', to: '2027-06-15' },
+    date: { from: '2027-06-06', to: '2027-06-15' },
     href: '/projects/surveys',
     text: 'event.survey.text',
     title: 'event.survey',
+  },
+  moultSurvey: {
+    cta: 'event.survey.cta',
+    date: { from: '2027-06-16', to: '2027-06-30' },
+    href: '/projects/surveys',
+    text: 'event.moult-survey.text',
+    title: 'event.moult-survey',
   },
   openHouse: {
     cta: 'event.open-house.cta',
