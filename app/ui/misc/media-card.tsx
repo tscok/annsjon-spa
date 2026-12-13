@@ -2,10 +2,8 @@ import { LocaleLink } from 'app/i18n/locale-link'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import CardMedia from '@mui/material/CardMedia'
-import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import ArrowIcon from '@mui/icons-material/ArrowForwardSharp'
-import MonthIcon from '@mui/icons-material/CalendarMonthSharp'
 import { MediaCardType } from 'app/types'
 
 export function MediaCard({
@@ -51,12 +49,12 @@ export function MediaCard({
           {title}
         </Typography>
         {subtitle && (
-          <Stack direction="row" spacing={0.5} sx={{ mt: 0.5 }}>
-            <MonthIcon sx={{ fontSize: 22, color: 'text.secondary' }} />
-            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-              {subtitle}
-            </Typography>
-          </Stack>
+          <Typography
+            variant="caption"
+            sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}
+          >
+            {subtitle}
+          </Typography>
         )}
         <Typography component="p" sx={{ mt: 2 }}>
           {body}
