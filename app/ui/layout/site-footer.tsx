@@ -11,7 +11,6 @@ import { useDictionary } from 'app/i18n/use-dictionary'
 import { useLanguage } from 'app/i18n/use-language'
 import { Image } from '../image/image'
 import { PageSection } from './page-section'
-import { interpolate } from 'app/utils/interpolate'
 
 const FooterLink = (props: LinkProps & { to?: string }) => (
   <Link
@@ -134,15 +133,9 @@ export const SiteFooter = () => {
           <Typography variant="body2">
             <FooterLink to="/cookies">Cookies</FooterLink>
             {' · '}
-            <NoWrap>
-              {interpolate(t('webmaster'), {
-                $1: (
-                  <FooterLink href="mailto:webmaster@annsjon.org">
-                    webmaster@annsjon.org
-                  </FooterLink>
-                ),
-              })}
-            </NoWrap>
+            <FooterLink href="mailto:webmaster@annsjon.org">
+              webmaster@annsjon.org
+            </FooterLink>
             {' · '}
             <NoWrap>{t('footer.updated').replace('$1', updated)}</NoWrap>
           </Typography>
