@@ -4,13 +4,13 @@
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { distDir, manifestFile } from './site.mjs'
+import { distDir, isServerOnly, manifestFile } from './site.mjs'
 
 const files = readdirSync(distDir, { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile())
   .map((entry) => join(entry.parentPath, entry.name).slice(distDir.length + 1))
   .map((file) => file.split('\\').join('/'))
-  .filter((file) => file !== manifestFile)
+  .filter((file) => file !== manifestFile && !isServerOnly(file))
   .sort()
 
 const hash = (file) =>

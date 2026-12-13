@@ -11,6 +11,13 @@ export const locales = ['sv', 'en']
 // Lists every file of a build, see manifest.mjs and upload-list.mjs.
 export const manifestFile = 'deploy-manifest.json'
 
+// The annual reports (13–25 MB each) are uploaded to the server by hand and
+// kept out of git (.gitignore), so a build may lack them. They stay out of the
+// manifest: upload-list would otherwise ask to upload them, or, when a build
+// lacks them, call the ones on the server unused.
+export const isServerOnly = (file) =>
+  /^download\/reports\/annual-report-\d{4}\.pdf$/.test(file)
+
 // Explicit routes like '/volunteer/application', plus '/'. Skipped: the '*'
 // catch-all, which serves the MDX pages looked up on disk, and the absolute
 // '/en?' locale route.

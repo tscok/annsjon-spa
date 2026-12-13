@@ -148,6 +148,19 @@ test('drafts, partials and index paths have no URL of their own', async ({
   }
 })
 
+// The covers load lazily, so the page's own requests don't cover them all.
+test('every annual report has a cover', async ({ page, request }) => {
+  await page.goto('/reports')
+  const covers = page.locator('img[src^="/images/reports/"]')
+  expect(await covers.count()).toBeGreaterThan(0)
+  for (const src of await covers.evaluateAll((images) =>
+    images.map((image) => image.getAttribute('src')),
+  )) {
+    const response = await request.get(src!)
+    expect(response.headers()['content-type'], src!).toBe('image/jpeg')
+  }
+})
+
 test('Great Snipe year reports still load by URL', async ({ page }) => {
   for (const year of [2004, 2009]) {
     await page.goto(`/projects/great-snipe/${year}`)
