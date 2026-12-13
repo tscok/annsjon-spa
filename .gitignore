@@ -42,6 +42,9 @@ build/Release
 # https://www.npmjs.org/doc/misc/npm-faq.html#should-i-check-my-node_modules-folder-into-git
 node_modules
 
+# Annual reports, uploaded to the server by hand (see scripts/site.mjs)
+public/download/reports/annual-report-*.pdf
+
 # Misc
 .DS_Store
 

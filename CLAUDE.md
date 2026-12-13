@@ -43,7 +43,7 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 
 **Start page** (`app/startpage/`): sections are composed in `startpage.tsx`. Every event in `app/data/events.ts` is part of the season programme (`sections/events.tsx`), sorted by date, with its title, text and link label as `startpage` dictionary keys. The banner under the hero (`sections/events-banner.tsx`) uses `getSeason` in `app/utils/dates.ts` to say whether the season is coming, under way or over, so it follows the dates without manual changes. `isOngoing` highlights the event under way.
 
-**Static data** lives in `app/data/`: `events.ts`, `accommodators.ts`, `guides.ts`, `projects.ts` and `nationalities.ts`. These files hold plain data only. Hooks that translate or filter it, such as `useGuides` and `useProjects`, live in `app/hooks/`, and `app/utils/` holds plain helper functions. Text fields in guides, projects and events are `startpage` dictionary keys, not display text.
+**Static data** lives in `app/data/`: `events.ts`, `accommodators.ts`, `guides.ts`, `projects.ts`, `reports.ts` and `nationalities.ts`. These files hold plain data only. Hooks that translate or filter it, such as `useGuides` and `useProjects`, live in `app/hooks/`, and `app/utils/` holds plain helper functions. Text fields in guides, projects and events are `startpage` dictionary keys, not display text.
 
 **Volunteer application form** (`app/volunteer-form/`): it uses a small custom form context (`app/form/`: provider, `use-form`) and plain MUI inputs (the birth year is a numeric `YearField`, not a date picker). It submits `FormData` by POST to `/service.php` (`app/api/form-client.ts`). That endpoint is `public/service.php`, which is deployed with the site and mails the application to volunteer@annsjon.org. It answers with `{"status": 200}` or `{"status": 400}` in the body. PHP doesn't run in local dev or under `vite preview`, so the smoke test stands in for it.
 
@@ -63,6 +63,8 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 Event dates are changed each season in `app/data/events.ts` only. The start page and the event MDX pages (`<CalendarDates {...events.openHouse.date} />`) both read from it. Every event in it appears in the start page programme, and the season year is taken from the earliest date.
 
 Always edit the `sv` and `en` versions of content together.
+
+A new annual report: upload the PDF to `download/reports/annual-report-<year>.pdf` on the server by hand (the annual report PDFs are kept out of git and out of the deploy manifest, see `isServerOnly` in `scripts/site.mjs`), add a cover of about 400×566 px as `public/images/reports/annual-report-<year>.jpg`, and add the year and the PDF's size in bytes at the top of `app/data/reports.ts`. On macOS, `qlmanage -t -s 800 <pdf>` makes a cover image to scale down.
 
 ## Follow-ups
 
