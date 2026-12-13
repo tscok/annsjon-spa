@@ -135,18 +135,18 @@ export const Form = () => {
             />
           </Fieldset>
           <Fieldset>
-            <Autocomplete
-              label={t('country')}
-              name="country"
-              onChange={(value) => onUpdate('country', value)}
-              options={countries}
-            />
             <TextField
               id="city-text-field"
               label={t('city')}
               name="city"
               onChange={(value) => onUpdate('city', value)}
               value={state.city}
+            />
+            <Autocomplete
+              label={t('country')}
+              name="country"
+              onChange={(value) => onUpdate('country', value)}
+              options={countries}
             />
           </Fieldset>
           <Fieldset>

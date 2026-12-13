@@ -51,8 +51,8 @@ $rows = [
   'Birthyear' => field('birth'),
   'Email' => $email,
   'Phone' => field('phone'),
-  'Country' => field('country'),
   'City' => field('city'),
+  'Country' => field('country'),
   'Arrives by car' => field('car') === 'on' ? 'Yes' : 'No',
   'Driving license' => field('driver') === 'on' ? 'Yes' : 'No',
 ];
