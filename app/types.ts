@@ -20,9 +20,11 @@ export type DateRange = { from: string; to?: string }
 
 export type MediaCardType<T extends string> = {
   body: string
+  cta?: string
   id: string
   media: MediaType
   name: T
+  subtitle?: string
   title: string
   to: string
 }
