@@ -49,10 +49,7 @@ export function MediaCard({
           {title}
         </Typography>
         {subtitle && (
-          <Typography
-            variant="caption"
-            sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}
-          >
+          <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
             {subtitle}
           </Typography>
         )}
