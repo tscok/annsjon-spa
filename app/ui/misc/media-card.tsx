@@ -18,7 +18,6 @@ export function MediaCard({
 }: Omit<MediaCardType<string>, 'name'>) {
   return (
     <Card
-      square
       variant="outlined"
       sx={{
         display: 'flex',
