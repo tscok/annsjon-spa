@@ -15,7 +15,7 @@ export const Hero = () => {
       <meta name="description" content={t('hero.tagline')} />
       <BackgroundImage
         creditProps={{
-          content: `${t('credit.photo')} Mikael Carlsson`,
+          content: `${t('credit.photo')} Mikael Cargill-Ek`,
           placement: 'right',
           variant: 'dark',
         }}
