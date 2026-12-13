@@ -1,9 +1,10 @@
 import { LocaleLink } from 'app/i18n/locale-link'
+import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
+import CardActions from '@mui/material/CardActions'
 import CardContent from '@mui/material/CardContent'
 import CardMedia from '@mui/material/CardMedia'
 import Typography from '@mui/material/Typography'
-import ArrowIcon from '@mui/icons-material/ArrowForwardSharp'
 import { MediaCardType } from 'app/types'
 
 export function MediaCard({
@@ -17,22 +18,14 @@ export function MediaCard({
 }: Omit<MediaCardType<string>, 'name'>) {
   return (
     <Card
-      aria-labelledby={id}
-      component={LocaleLink}
-      elevation={0}
       square
+      variant="outlined"
       sx={{
         display: 'flex',
         flex: 1,
         flexDirection: 'column',
         height: '100%',
-        textDecoration: 'none',
-        '@media (hover: hover)': {
-          '&:hover h3': { textDecoration: 'underline' },
-          '&:hover .media-card-arrow': { transform: 'translateX(4px)' },
-        },
       }}
-      to={to}
     >
       <CardMedia
         component="div"
@@ -42,9 +35,7 @@ export function MediaCard({
           height: media.height ?? 200,
         }}
       />
-      <CardContent
-        sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1, px: 0 }}
-      >
+      <CardContent sx={{ flexGrow: 1 }}>
         <Typography component="h3" id={id} variant="h5">
           {title}
         </Typography>
@@ -56,28 +47,14 @@ export function MediaCard({
         <Typography component="p" sx={{ mt: 2 }}>
           {body}
         </Typography>
-        {cta && (
-          <Typography
-            component="span"
-            variant="button"
-            sx={{
-              alignItems: 'center',
-              color: 'primary.main',
-              display: 'flex',
-              gap: 0.5,
-              mt: 'auto',
-              pt: 2,
-            }}
-          >
-            {cta}
-            <ArrowIcon
-              className="media-card-arrow"
-              fontSize="small"
-              sx={{ transition: 'transform 150ms' }}
-            />
-          </Typography>
-        )}
       </CardContent>
+      {cta && (
+        <CardActions sx={{ px: 1, pb: 1, pt: 0 }}>
+          <Button aria-describedby={id} component={LocaleLink} to={to}>
+            {cta}
+          </Button>
+        </CardActions>
+      )}
     </Card>
   )
 }
