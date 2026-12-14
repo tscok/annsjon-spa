@@ -48,17 +48,25 @@ export function MediaCard({
       />
       <Box sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
         <CardContent sx={{ flexGrow: 1 }}>
-          <Typography component="h3" id={id} variant="h5">
-            {title}
-          </Typography>
-          {subtitle && (
-            <Typography
-              variant="body2"
-              sx={{ color: 'text.secondary', mt: 0.5 }}
-            >
-              {subtitle}
+          <Box
+            sx={{
+              alignItems: 'baseline',
+              columnGap: 2,
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+              rowGap: 0.5,
+            }}
+          >
+            <Typography component="h3" id={id} variant="h5">
+              {title}
             </Typography>
-          )}
+            {subtitle && (
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                {subtitle}
+              </Typography>
+            )}
+          </Box>
           <Typography component="p" sx={{ mt: 2 }}>
             {body}
           </Typography>
