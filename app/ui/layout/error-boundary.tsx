@@ -15,7 +15,7 @@ export const ErrorBoundary = () => {
   return (
     <SiteLayout>
       <PageContainer>
-        <Box component="article" sx={{ gridColumnStart: 2 }}>
+        <Box component="article">
           <H1>
             {isRouteErrorResponse(error) ? String(error.status) : t('status')}
           </H1>
