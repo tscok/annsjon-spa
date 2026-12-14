@@ -7,8 +7,8 @@ export const PageContainer = ({ children }: PropsWithChildren) => (
       display: { xs: 'block', md: 'grid' },
       columnGap: 6,
       gridTemplateColumns: {
-        md: '200px minmax(0, 640px)',
-        lg: 'minmax(0, 1fr) 640px minmax(0, 1fr)',
+        md: '200px minmax(0, 36rem)',
+        lg: 'minmax(0, 1fr) 36rem minmax(0, 1fr)',
       },
       maxWidth: 'lg',
       mx: 'auto',
