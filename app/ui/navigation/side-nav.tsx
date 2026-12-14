@@ -30,7 +30,11 @@ export const SideNav = ({
           top: `${sideNavTop}px`,
         }}
       >
-        <MenuItem component={LocaleLink} to={route.path}>
+        <MenuItem
+          component={LocaleLink}
+          to={route.path}
+          sx={{ whiteSpace: 'normal' }}
+        >
           <ListItemText
             primary={route.name}
             slotProps={{ primary: { sx: { fontWeight: 700 } } }}
@@ -57,7 +61,7 @@ export const SideNav = ({
                     component={LocaleLink}
                     selected={pathname === path}
                     to={path}
-                    sx={{ pl: 4 }}
+                    sx={{ pl: 4, whiteSpace: 'normal' }}
                   >
                     <ListItemText primary={name} />
                   </MenuItem>

@@ -5,11 +5,15 @@ export const PageContainer = ({ children }: PropsWithChildren) => (
   <Box
     sx={{
       display: { xs: 'block', md: 'grid' },
-      gap: 6,
-      gridTemplateColumns: '1fr 640px 1fr',
+      columnGap: 6,
+      gridTemplateColumns: {
+        md: '200px minmax(0, 36rem)',
+        lg: 'minmax(0, 1fr) 36rem minmax(0, 1fr)',
+      },
       maxWidth: 'lg',
       mx: 'auto',
-      px: { xs: '1rem', sm: '3rem', md: 0 },
+      width: 1,
+      px: { xs: 2, sm: 3 },
       pt: 6,
       pb: 12,
     }}

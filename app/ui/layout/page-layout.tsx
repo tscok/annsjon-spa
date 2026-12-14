@@ -13,7 +13,7 @@ export const PageLayout = () => {
 
   return (
     <PageContainer>
-      <Box component="aside" sx={{ maxWidth: { md: 150, lg: 1 } }}>
+      <Box component="aside">
         {route?.children && <SideNav pathname={pathname} route={route} />}
       </Box>
       <Box component="article">
