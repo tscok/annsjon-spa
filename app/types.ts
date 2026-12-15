@@ -18,6 +18,8 @@ export type Language = {
 
 export type DateRange = { from: string; to?: string }
 
+export type TextSize = 'small' | 'medium'
+
 export type MediaCardType<T extends string> = {
   body: string
   cta?: string

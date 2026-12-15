@@ -5,7 +5,11 @@ import CardActions from '@mui/material/CardActions'
 import CardContent from '@mui/material/CardContent'
 import CardMedia from '@mui/material/CardMedia'
 import Typography from '@mui/material/Typography'
-import { MediaCardType } from 'app/types'
+import { MediaCardType, TextSize } from 'app/types'
+
+type MediaCardProps = Omit<MediaCardType<string>, 'name'> & {
+  textSize?: TextSize
+}
 
 export function MediaCard({
   body,
@@ -13,9 +17,12 @@ export function MediaCard({
   id,
   media,
   subtitle,
+  textSize = 'small',
   title,
   to,
-}: Omit<MediaCardType<string>, 'name'>) {
+}: MediaCardProps) {
+  const bodyVariant = textSize === 'small' ? 'body2' : 'body1'
+  const subtitleVariant = textSize === 'small' ? 'caption' : 'body2'
   return (
     <Card
       variant="outlined"
@@ -39,11 +46,15 @@ export function MediaCard({
           {title}
         </Typography>
         {subtitle && (
-          <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
+          <Typography
+            component="p"
+            variant={subtitleVariant}
+            sx={{ color: 'text.secondary', mt: 0.5 }}
+          >
             {subtitle}
           </Typography>
         )}
-        <Typography component="p" sx={{ mt: 2 }}>
+        <Typography component="p" variant={bodyVariant} sx={{ mt: 2 }}>
           {body}
         </Typography>
       </CardContent>
