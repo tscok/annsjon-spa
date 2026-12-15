@@ -10,7 +10,7 @@ export const Guides = () => {
       description={t('section-description.guides')}
       title={t('section-title.guides')}
     >
-      <GuidesGrid exclude="storlien" />
+      <GuidesGrid exclude="storlien" textSize="medium" />
     </PageSection>
   )
 }
