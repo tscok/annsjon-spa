@@ -86,6 +86,7 @@ export const PaymentOption = ({
       sx={{
         borderTop: 1,
         borderColor: dark ? 'rgba(255, 255, 255, 0.25)' : 'sand.dark',
+        minHeight: { sm: 'calc(3.1em + 17px)' },
         mt: 2,
         pt: 2,
       }}
