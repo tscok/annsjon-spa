@@ -1,19 +1,24 @@
-import { Figure, Image } from 'app/ui/image'
-import { Fees } from 'app/ui/misc/fees'
 import { MailButton } from 'app/ui/misc/mail-button'
-import { PaymentDetails } from 'app/ui/misc/payment-details'
+import {
+  Fees,
+  MerchPanel,
+  PaymentOption,
+  PaymentPanel,
+  SwishCode,
+} from 'app/ui/misc/support-panels'
 
 <meta name="description" content="Stöd Ånnsjöns fågelstation: bli medlem, ge en gåva eller beställ en tröja eller keps. Medlemsavgift och gåvor betalar du med Swish eller plusgiro." />
 
 # Stöd oss
 
-”Birds and people in a unique environment” står det på våra tröjor, och det sammanfattar fågelstationen bra. Sedan 1988 har vi inventerat och ringmärkt fåglar runt Ånnsjön, tillsammans med volontärer från när och fjärran.
+Sedan 1988 har vi inventerat och ringmärkt fåglar runt Ånnsjön, tillsammans med volontärer från när och fjärran. Vi är en ideell förening, och varje medlem, gåva och såld tröja hjälper oss att fortsätta.
 
-Vi är en ideell förening. Varje medlem, gåva och såld tröja hjälper oss att fortsätta.
+<PaymentPanel>
+<PaymentOption dark footer={<>Skriv <strong>Medlem</strong> och ditt namn i meddelandet.</>}>
 
 ## Bli medlem
 
-Du blir medlem genom att betala medlemsavgiften. Är du redan medlem förnyar du på samma sätt.
+Betala avgiften, så är du med. Är du redan medlem förnyar du på samma sätt.
 
 <Fees
   fees={[
@@ -22,30 +27,25 @@ Du blir medlem genom att betala medlemsavgiften. Är du redan medlem förnyar du
   ]}
 />
 
-<PaymentDetails>
-  Skriv **”Medlem”** och ditt namn i meddelandet.
-</PaymentDetails>
+</PaymentOption>
+<PaymentOption footer={<>Skriv <strong>Gåva</strong> i meddelandet.</>}>
 
 ## Ge en gåva
 
-Du väljer själv beloppet. Stort eller litet, allt kommer fåglarna och fågelstationen till nytta.
+Du väljer själv beloppet. Stort som litet kommer det fåglarna till nytta.
 
-<PaymentDetails
-  qr={{
-    alt: 'QR-kod för att ge en gåva med Swish till 123 563 11 22',
-    caption: 'Skanna med Swish-appen och välj belopp',
-  }}
->
-  Skriv **”Gåva”** i meddelandet.
-</PaymentDetails>
+<SwishCode alt="QR-kod för att ge en gåva med Swish till 123 563 11 22" label="Skanna koden med Swish-appen, så behöver du bara fylla i beloppet." />
 
-## Beställ en tröja eller keps
+</PaymentOption>
+</PaymentPanel>
 
-<Figure caption="Tröjor i mörkblått, mörkgrått och grågrönt, kepsar i mörkblått och grått.">
-  <Image alt="Tre tröjor och två kepsar med fågelstationens tryck, en vit fågel med utbredda vingar" src="/images/merch.jpg" />
-</Figure>
+<MerchPanel alt="Tre tröjor i mörkblått, mörkgrått och grågrönt och två kepsar i mörkblått och grått, med en vit fågel med utbredda vingar som tryck">
 
-Bär Ånnsjön med dig, i fält eller på stan. Mejla oss vad du vill ha, så svarar vi med vad som finns i lager, vad det kostar med frakt och hur du betalar.
+## Bär Ånnsjön med dig
+
+Tröjor i mörkblått, mörkgrått och grågrönt. Kepsar i mörkblått och grått.
+
+Mejla oss vad du vill ha, så svarar vi med pris, frakt och vad som finns i lager.
 
 <MailButton
   label="Mejla din beställning"
@@ -66,6 +66,6 @@ Bär Ånnsjön med dig, i fält eller på stan. Mejla oss vad du vill ha, så sv
   ]}
 />
 
-Knappen öppnar ett färdigt mejl att fylla i. Du kan också skriva direkt till info@annsjon.org.
+</MerchPanel>
 
-Leveranstiden kan ibland vara lång, särskilt utanför sommarsäsongen. Intäkterna från försäljningen går oavkortat till fågelstationens verksamhet.
+Du kan också skriva direkt till info@annsjon.org. Leveranstiden kan ibland vara lång, särskilt utanför sommarsäsongen. Intäkterna från försäljningen går oavkortat till fågelstationens verksamhet.

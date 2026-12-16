@@ -11,7 +11,7 @@ type MailButtonProps = {
 export const MailButton = ({ label, lines, subject, to }: MailButtonProps) => {
   const body = encodeURIComponent(lines.join('\r\n'))
   return (
-    <Box sx={{ my: 3 }}>
+    <Box sx={{ mt: 3 }}>
       <Button
         disableElevation
         href={`mailto:${to}?subject=${encodeURIComponent(subject)}&body=${body}`}
