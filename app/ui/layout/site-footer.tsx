@@ -61,6 +61,7 @@ export const SiteFooter = () => {
       title: t('footer.association'),
       links: [
         { label: t('footer.about'), to: '/about' },
+        { label: tPages('about.support'), to: '/about/support' },
         { label: tPages('contact'), to: '/contact' },
         { label: 'Facebook', href: 'https://www.facebook.com/Annsjon' },
       ],
