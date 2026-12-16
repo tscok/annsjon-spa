@@ -1,0 +1,71 @@
+import { Figure, Image } from 'app/ui/image'
+import { Fees } from 'app/ui/misc/fees'
+import { MailButton } from 'app/ui/misc/mail-button'
+import { PaymentDetails } from 'app/ui/misc/payment-details'
+
+<meta name="description" content="Stöd Ånnsjöns fågelstation: bli medlem, ge en gåva eller beställ en tröja eller keps. Medlemsavgift och gåvor betalar du med Swish eller plusgiro." />
+
+# Stöd oss
+
+”Birds and people in a unique environment” står det på våra tröjor, och det sammanfattar fågelstationen bra. Sedan 1988 har vi inventerat och ringmärkt fåglar runt Ånnsjön, tillsammans med volontärer från när och fjärran.
+
+Vi är en ideell förening. Varje medlem, gåva och såld tröja hjälper oss att fortsätta.
+
+## Bli medlem
+
+Du blir medlem genom att betala medlemsavgiften. Är du redan medlem förnyar du på samma sätt.
+
+<Fees
+  fees={[
+    { amount: '150 kr', label: 'Privatperson' },
+    { amount: '500 kr', label: 'Organisation' },
+  ]}
+/>
+
+<PaymentDetails>
+  Skriv **”Medlem”** och ditt namn i meddelandet.
+</PaymentDetails>
+
+## Ge en gåva
+
+Du väljer själv beloppet. Stort eller litet, allt kommer fåglarna och fågelstationen till nytta.
+
+<PaymentDetails
+  qr={{
+    alt: 'QR-kod för att ge en gåva med Swish till 123 563 11 22',
+    caption: 'Skanna med Swish-appen och välj belopp',
+  }}
+>
+  Skriv **”Gåva”** i meddelandet.
+</PaymentDetails>
+
+## Beställ en tröja eller keps
+
+<Figure caption="Tröjor i mörkblått, mörkgrått och grågrönt, kepsar i mörkblått och grått.">
+  <Image alt="Tre tröjor och två kepsar med fågelstationens tryck, en vit fågel med utbredda vingar" src="/images/merch.jpg" />
+</Figure>
+
+Bär Ånnsjön med dig, i fält eller på stan. Mejla oss vad du vill ha, så svarar vi med vad som finns i lager, vad det kostar med frakt och hur du betalar.
+
+<MailButton
+  label="Mejla din beställning"
+  to="info@annsjon.org"
+  subject="Beställning av tröja eller keps"
+  lines={[
+    'Hej!',
+    '',
+    'Jag vill beställa:',
+    '',
+    'Tröja eller keps:',
+    'Antal:',
+    'Färg:',
+    'Storlek (tröja):',
+    '',
+    'Namn:',
+    'Adress:',
+  ]}
+/>
+
+Knappen öppnar ett färdigt mejl att fylla i. Du kan också skriva direkt till info@annsjon.org.
+
+Leveranstiden kan ibland vara lång, särskilt utanför sommarsäsongen. Intäkterna från försäljningen går oavkortat till fågelstationens verksamhet.

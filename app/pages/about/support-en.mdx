@@ -1,0 +1,73 @@
+import { Figure, Image } from 'app/ui/image'
+import { Fees } from 'app/ui/misc/fees'
+import { MailButton } from 'app/ui/misc/mail-button'
+import { PaymentDetails } from 'app/ui/misc/payment-details'
+
+<meta name="description" content="Support Lake Ånnsjön Bird Observatory: become a member, make a donation or order a T-shirt or cap. Pay membership and donations by Swish or plusgiro." />
+
+# Support us
+
+"Birds and people in a unique environment", it says on our T-shirts, and that sums up the observatory. Since 1988 we have surveyed and ringed birds around Lake Ånnsjön, together with volunteers from near and far.
+
+We are a non-profit association. Every member, donation and T-shirt sold helps us carry on.
+
+## Become a member
+
+You become a member by paying the membership fee. If you are already a member, you renew in the same way.
+
+<Fees
+  fees={[
+    { amount: 'SEK 150', label: 'Individual' },
+    { amount: 'SEK 500', label: 'Organisation' },
+  ]}
+/>
+
+<PaymentDetails>
+  Write **"Medlem"** (member) and your name in the message.
+</PaymentDetails>
+
+## Make a donation
+
+You choose the amount. Large or small, it all benefits the birds and the observatory.
+
+<PaymentDetails
+  qr={{
+    alt: 'QR code for making a donation by Swish to 123 563 11 22',
+    caption: 'Scan with the Swish app and choose an amount',
+  }}
+>
+  Write **"Gåva"** (gift) in the message.
+</PaymentDetails>
+
+Swish and plusgiro are Swedish payment services. If you can't use them, write to info@annsjon.org before you pay.
+
+## Order a T-shirt or cap
+
+<Figure caption="T-shirts in navy, dark grey and grey-green, caps in navy and grey.">
+  <Image alt="Three T-shirts and two caps with the observatory's print, a white bird with outstretched wings" src="/images/merch.jpg" />
+</Figure>
+
+Take Lake Ånnsjön with you, in the field or around town. Email us what you would like, and we'll reply with what is in stock, what it costs including postage and how to pay.
+
+<MailButton
+  label="Email your order"
+  to="info@annsjon.org"
+  subject="Order: T-shirt or cap"
+  lines={[
+    'Hello!',
+    '',
+    'I would like to order:',
+    '',
+    'T-shirt or cap:',
+    'Quantity:',
+    'Colour:',
+    'Size (T-shirt):',
+    '',
+    'Name:',
+    'Address:',
+  ]}
+/>
+
+The button opens a ready-made email for you to fill in. You can also write directly to info@annsjon.org.
+
+Delivery can sometimes take a while, especially outside the summer season. All proceeds go to the observatory's work.
