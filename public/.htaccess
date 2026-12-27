@@ -18,6 +18,9 @@ RewriteRule ^ https://annsjon.org%{REQUEST_URI} [R=301,L]
 # 404, so a stale JS chunk fails cleanly.
 RewriteRule ^(assets|images|download|html)/ - [L]
 
+# /contact was merged into /about in December 2026.
+RewriteRule ^(en/)?contact$ https://annsjon.org/$1about [R=301,L]
+
 # Pages have no trailing slash.
 RewriteRule ^(.+)/$ /$1 [R=301,L]
 
