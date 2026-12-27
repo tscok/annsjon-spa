@@ -60,6 +60,9 @@ export const routes: RouteData[] = [
       { name: 'reports.press-release', path: '/reports/press-release' },
     ],
   },
-  { name: 'about', path: '/about' },
-  { name: 'contact', path: '/contact' },
+  {
+    name: 'about',
+    path: '/about',
+    children: [{ name: 'about.membership', path: '/about/membership' }],
+  },
 ]
