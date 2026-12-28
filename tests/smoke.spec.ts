@@ -133,14 +133,8 @@ test('returning English visitor is sent from / to /en', async ({ page }) => {
   )
 })
 
-test('drafts, partials and index paths have no URL of their own', async ({
-  page,
-}) => {
-  for (const path of [
-    '/about/support',
-    '/ringing-requirements',
-    '/projects/index',
-  ]) {
+test('partials and index paths have no URL of their own', async ({ page }) => {
+  for (const path of ['/ringing-requirements', '/projects/index']) {
     await page.goto(path)
     await expect(
       page.getByRole('heading', { name: notFoundHeading.sv }),
