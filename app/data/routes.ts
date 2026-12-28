@@ -63,6 +63,9 @@ export const routes: RouteData[] = [
   {
     name: 'about',
     path: '/about',
-    children: [{ name: 'about.membership', path: '/about/membership' }],
+    children: [
+      { name: 'about.membership', path: '/about/membership' },
+      { name: 'about.support', path: '/about/support' },
+    ],
   },
 ]
