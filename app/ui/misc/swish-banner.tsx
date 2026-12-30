@@ -7,7 +7,7 @@ import { useDictionary } from 'app/i18n/use-dictionary'
 // unreadable on the yellow end, so the yellow sits behind the QR code and the
 // text on the green, which ends a little darker than the card's.
 const gradient =
-  'linear-gradient(90deg, #c3d302, #45b128 35%, #06a03c 60%, #008a34)'
+  'linear-gradient(135deg, #c3d302, #45b128 35%, #06a03c 60%, #008a34)'
 
 export const SwishBanner = ({
   children,
