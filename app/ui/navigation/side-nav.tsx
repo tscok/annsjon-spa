@@ -7,7 +7,7 @@ import { Route } from 'app/types'
 import { Breadcrumbs } from './breadcrumbs'
 
 // site-header height + page-container paddingTop
-const sideNavTop = 64 + 48
+export const sideNavTop = 64 + 48
 
 export const SideNav = ({
   pathname,
