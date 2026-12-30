@@ -27,7 +27,7 @@ export const SwishBanner = ({
         display: 'flex',
         gap: 4,
         my: 4,
-        p: { xs: 3, sm: 4 },
+        p: { xs: 3, sm: 4, md: 1.5 },
       }}
     >
       <Box
@@ -47,7 +47,10 @@ export const SwishBanner = ({
         sx={{ fontSize: '1.375rem', fontWeight: 700, lineHeight: 1.3 }}
       >
         {children}{' '}
-        <Box component="span" sx={{ whiteSpace: 'nowrap' }}>
+        <Box
+          component="span"
+          sx={{ display: { md: 'block' }, whiteSpace: 'nowrap' }}
+        >
           {number}
         </Box>
       </Typography>
