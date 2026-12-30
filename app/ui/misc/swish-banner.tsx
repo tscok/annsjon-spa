@@ -37,7 +37,7 @@ export const SwishBanner = ({
           borderRadius: 2,
           display: 'block',
           flexShrink: 0,
-          width: 160,
+          width: 120,
         }}
       />
       <Typography
