@@ -24,7 +24,7 @@ export const SwishBanner = ({
         color: 'common.white',
         display: { xs: 'none', md: 'flex' },
         gap: 4,
-        my: 4,
+        my: 3,
         p: 1.5,
       }}
     >
