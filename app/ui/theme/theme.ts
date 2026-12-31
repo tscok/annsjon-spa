@@ -106,6 +106,7 @@ const palette: PaletteOptions = {
   ...defaultTheme.palette,
   mode: 'light',
   primary: { main: '#1D5A73' },
+  secondary: { main: '#B4532A' },
   info: { main: '#17384A' },
   sand: { ...sand, light: '#F7F3EC', contrastText: 'rgb(30, 42, 48)' },
   text: {
