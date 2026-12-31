@@ -8,13 +8,14 @@ import useScrollTrigger from '@mui/material/useScrollTrigger'
 import { useLanguage } from 'app/i18n/use-language'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { useRoutes } from 'app/hooks/use-routes'
+import { LocaleLink } from 'app/i18n/locale-link'
 import { MobileNav } from '../navigation/mobile-nav'
 import { TabletNav } from '../navigation/tablet-nav'
-import { Divider } from '../misc/divider'
 import { SiteTitle } from './site-title'
 
 export const SiteHeader = () => {
   const t = useDictionary('site')
+  const tPages = useDictionary('pages')
   const { changeLanguage, nextLanguage, pathname } = useLanguage()
   const routes = useRoutes()
   const trigger = useScrollTrigger({ disableHysteresis: true, threshold: 0 })
@@ -50,9 +51,13 @@ export const SiteHeader = () => {
             <TabletNav pathname={pathname} routes={mainRoutes} />
           </Box>
           <Box
-            sx={{ alignItems: 'center', display: { xs: 'none', sm: 'flex' } }}
+            sx={{
+              alignItems: 'center',
+              display: { xs: 'none', sm: 'flex' },
+              gap: 1,
+              ml: 2,
+            }}
           >
-            <Divider vertical />
             <Button
               lang={nextLanguage.locale}
               onClick={changeLanguage}
@@ -60,6 +65,16 @@ export const SiteHeader = () => {
               variant="outlined"
             >
               {nextLanguage.name}
+            </Button>
+            <Button
+              color="secondary"
+              component={LocaleLink}
+              disableElevation
+              size="small"
+              to="/about/support"
+              variant="contained"
+            >
+              {tPages('about.support')}
             </Button>
           </Box>
         </Toolbar>
