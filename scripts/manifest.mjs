@@ -11,6 +11,9 @@ const files = readdirSync(distDir, { recursive: true, withFileTypes: true })
   .map((entry) => join(entry.parentPath, entry.name).slice(distDir.length + 1))
   .map((file) => file.split('\\').join('/'))
   .filter((file) => file !== manifestFile && !isServerOnly(file))
+  // Finder writes .DS_Store into folders opened on macOS, dist/ included, and
+  // Vite copies any in public/. They aren't part of the site.
+  .filter((file) => file.split('/').at(-1) !== '.DS_Store')
   .sort()
 
 const hash = (file) =>
