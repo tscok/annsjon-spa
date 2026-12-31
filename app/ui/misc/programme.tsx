@@ -12,7 +12,7 @@ export const Programme = () => {
   return programme.map((event) => (
     <Fragment key={event.title}>
       <H2>{t(event.title)}</H2>
-      <CalendarDates {...event.date} size="medium" withIcon />
+      <CalendarDates {...event.date} withIcon />
       <P>
         {t(event.text)} <A href={event.href}>{t(event.cta)}</A>
       </P>

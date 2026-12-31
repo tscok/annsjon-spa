@@ -3,36 +3,23 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import DateIcon from '@mui/icons-material/TodaySharp'
 import MonthIcon from '@mui/icons-material/CalendarMonthSharp'
-import { DateRange, TextSize } from 'app/types'
+import { DateRange } from 'app/types'
 import { useLanguage } from 'app/i18n/use-language'
 
-const Icon = ({ endDate, size }: { endDate?: string; size: TextSize }) => {
-  const sx = { color: 'text.secondary', fontSize: size === 'medium' ? 26 : 22 }
+const Icon = ({ endDate }: { endDate?: string }) => {
+  const sx = { color: 'text.secondary', fontSize: 26 }
   return endDate ? <MonthIcon sx={sx} /> : <DateIcon sx={sx} />
 }
 
-const Span = ({ children, size }: PropsWithChildren<{ size: TextSize }>) => (
-  <Typography
-    component="span"
-    variant={size === 'medium' ? 'body1' : 'caption'}
-    sx={
-      size === 'medium'
-        ? { color: 'text.primary', fontWeight: 600 }
-        : { color: 'text.secondary' }
-    }
-  >
+const Span = ({ children }: PropsWithChildren) => (
+  <Typography component="span" sx={{ color: 'text.primary', fontWeight: 600 }}>
     {children}
   </Typography>
 )
 
-type DatesProps = DateRange & { size?: TextSize; withIcon?: boolean }
+type DatesProps = DateRange & { withIcon?: boolean }
 
-export const CalendarDates = ({
-  from,
-  size = 'small',
-  to,
-  withIcon = false,
-}: DatesProps) => {
+export const CalendarDates = ({ from, to, withIcon = false }: DatesProps) => {
   const { language } = useLanguage()
 
   const format = (dateStr: string) => {
@@ -50,15 +37,15 @@ export const CalendarDates = ({
     <Stack
       component="span"
       direction="row"
-      spacing={size === 'medium' ? 1 : 0.5}
+      spacing={1}
       sx={{ alignItems: 'center' }}
     >
-      {withIcon && <Icon endDate={to} size={size} />}
-      <Span size={size}>{format(from)}</Span>
+      {withIcon && <Icon endDate={to} />}
+      <Span>{format(from)}</Span>
       {to && (
         <>
-          <Span size={size}>{`\u2013`}</Span>
-          <Span size={size}>{format(to)}</Span>
+          <Span>{`\u2013`}</Span>
+          <Span>{format(to)}</Span>
         </>
       )}
     </Stack>
