@@ -1,3 +1,6 @@
+import DateIcon from '@mui/icons-material/TodaySharp'
+import MonthIcon from '@mui/icons-material/CalendarMonthSharp'
+import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { useFormatDates } from 'app/hooks/use-format-dates'
 import { DateRange } from 'app/types'
@@ -8,19 +11,25 @@ export const CalendarDates = ({
   ...date
 }: DateRange & { withYear?: boolean }) => {
   const formatDates = useFormatDates({ year: withYear })
+  const Icon = date.to ? MonthIcon : DateIcon
 
   return (
-    <Typography
-      sx={{
-        color: 'primary.main',
-        fontFamily: serif,
-        fontSize: '1.375rem',
-        fontWeight: 500,
-        lineHeight: 1.3,
-        mb: '0.5rem',
-      }}
+    <Stack
+      direction="row"
+      spacing={1}
+      sx={{ alignItems: 'center', color: 'primary.main', mb: '0.5rem' }}
     >
-      {formatDates(date)}
-    </Typography>
+      <Icon sx={{ fontSize: 22 }} />
+      <Typography
+        sx={{
+          fontFamily: serif,
+          fontSize: '1.25rem',
+          fontWeight: 500,
+          lineHeight: 1.3,
+        }}
+      >
+        {formatDates(date)}
+      </Typography>
+    </Stack>
   )
 }
