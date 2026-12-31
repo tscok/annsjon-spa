@@ -93,9 +93,11 @@ const typography: Partial<Theme['typography']> = {
 
 declare module '@mui/material/styles' {
   interface Palette {
+    amber: Palette['primary']
     sand: Palette['primary']
   }
   interface PaletteOptions {
+    amber?: PaletteOptions['primary']
     sand?: PaletteOptions['primary']
   }
 }
@@ -108,6 +110,8 @@ const palette: PaletteOptions = {
   primary: { main: '#1D5A73' },
   secondary: { main: '#B4532A' },
   info: { main: '#17384A' },
+  // Only on navy (info.main): 5.57:1 there, too light on white or sand
+  amber: { main: '#E0A33A' },
   sand: { ...sand, light: '#F7F3EC', contrastText: 'rgb(30, 42, 48)' },
   text: {
     primary: 'rgb(30, 42, 48)',

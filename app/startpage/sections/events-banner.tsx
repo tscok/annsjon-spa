@@ -3,32 +3,19 @@ import EventNoteIcon from '@mui/icons-material/EventNote'
 import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { Link as RouterLink } from 'react-router'
 import { programme, seasonYear } from 'app/data/events'
 import { LocaleLink } from 'app/i18n/locale-link'
 import { useDictionary } from 'app/i18n/use-dictionary'
-import { useLanguage } from 'app/i18n/use-language'
 import { PageSection } from 'app/ui/layout/page-section'
-import { DateRange } from 'app/types'
+import { useFormatDates } from 'app/hooks/use-format-dates'
 import { useToday } from 'app/hooks/use-today'
 import { getSeason } from 'app/utils/dates'
 import { interpolate } from 'app/utils/interpolate'
 
 export const EventsBanner = () => {
   const t = useDictionary('startpage')
-  const { language } = useLanguage()
   const season = getSeason(programme, useToday())
-
-  const dates = ({ from, to }: DateRange) => {
-    const format = new Intl.DateTimeFormat(language.dateLocale, {
-      day: 'numeric',
-      month: 'long',
-      timeZone: 'UTC',
-    })
-    return to
-      ? format.formatRange(new Date(from), new Date(to))
-      : format.format(new Date(from))
-  }
+  const dates = useFormatDates()
 
   type Key = Parameters<typeof t>[0]
   const strong = (key: Key) => <strong>{t(key)}</strong>
@@ -92,15 +79,9 @@ export const EventsBanner = () => {
           <EventNoteIcon sx={{ color: 'primary.main', mt: 0.25 }} />
           <Typography>{message()}</Typography>
         </Stack>
-        {pageLink ? (
-          <Link component={LocaleLink} sx={linkSx} to={pageLink.to}>
-            {pageLink.label}
-          </Link>
-        ) : (
-          <Link component={RouterLink} sx={linkSx} to={{ hash: 'program' }}>
-            {t('season.programme')}
-          </Link>
-        )}
+        <Link component={LocaleLink} sx={linkSx} to={pageLink?.to ?? '/events'}>
+          {pageLink?.label ?? t('season.programme')}
+        </Link>
       </Stack>
     </PageSection>
   )
