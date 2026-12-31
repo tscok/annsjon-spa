@@ -60,7 +60,7 @@ Import from the app root with the `app/` alias (for example `import { H2 } from 
 
 ## Recurring content updates
 
-Event dates are changed each season in `app/data/events.ts` only. The start page and the event MDX pages (`<CalendarDates {...events.openHouse.date} />`) both read from it. Every event in it appears in the programme at `/events`, and the season year is taken from the earliest date.
+Event dates are changed each season in `app/data/events.ts` only. The start page and the event MDX pages (`<CalendarDates {...events.openHouse.date} withYear />`) both read from it. Every event in it appears in the programme at `/events`, and the season year is taken from the earliest date.
 
 Always edit the `sv` and `en` versions of content together.
 
