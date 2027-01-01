@@ -135,7 +135,7 @@
     "season.start": "Säsongen $1 börjar den $2. Välkommen!",
     "season.all": "Hela säsongen",
     "season.all.link": "Se alla evenemang",
-    "season.all.text": "$1 evenemang från $2 till $3.",
+    "season.all.text": "Från $1 till $2.",
     "season.then": "Därefter",
     "season.welcome": "Välkommen att besöka oss nästa år!",
     "season.title": "Säsongen $1",

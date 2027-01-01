@@ -139,9 +139,8 @@ export const Events = () => {
     .sort()
     .reverse()[0]
   const summary = t('season.all.text')
-    .replace('$1', String(programme.length))
-    .replace('$2', month.format(new Date(programme[0].date.from)))
-    .replace('$3', month.format(new Date(lastDay)))
+    .replace('$1', month.format(new Date(programme[0].date.from)))
+    .replace('$2', month.format(new Date(lastDay)))
 
   return (
     <PageSection
