@@ -1,54 +1,35 @@
-import { PropsWithChildren } from 'react'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 import DateIcon from '@mui/icons-material/TodaySharp'
 import MonthIcon from '@mui/icons-material/CalendarMonthSharp'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
+import { useFormatDates } from 'app/hooks/use-format-dates'
 import { DateRange } from 'app/types'
-import { useLanguage } from 'app/i18n/use-language'
+import { serif } from 'app/ui/theme/fonts'
 
-const Icon = ({ endDate }: { endDate?: string }) =>
-  endDate ? (
-    <MonthIcon sx={{ fontSize: 22, color: 'text.secondary' }} />
-  ) : (
-    <DateIcon sx={{ fontSize: 22, color: 'text.secondary' }} />
-  )
-
-const Span = ({ children }: PropsWithChildren) => (
-  <Typography
-    component="span"
-    variant="caption"
-    sx={{ color: 'text.secondary' }}
-  >
-    {children}
-  </Typography>
-)
-
-type DatesProps = DateRange & { withIcon?: boolean }
-
-export const CalendarDates = ({ from, to, withIcon = false }: DatesProps) => {
-  const { language } = useLanguage()
-
-  const format = (dateStr: string) => {
-    try {
-      return new Intl.DateTimeFormat(language.dateLocale, {
-        dateStyle: 'medium',
-        timeZone: 'UTC',
-      }).format(new Date(dateStr))
-    } catch {
-      return dateStr
-    }
-  }
+export const CalendarDates = ({
+  withYear = false,
+  ...date
+}: DateRange & { withYear?: boolean }) => {
+  const formatDates = useFormatDates({ year: withYear })
+  const Icon = date.to ? MonthIcon : DateIcon
 
   return (
-    <Stack component="span" direction="row" spacing={0.5}>
-      {withIcon && <Icon endDate={to} />}
-      <Span>{format(from)}</Span>
-      {to && (
-        <>
-          <Span>{`\u2013`}</Span>
-          <Span>{format(to)}</Span>
-        </>
-      )}
+    <Stack
+      direction="row"
+      spacing={1}
+      sx={{ alignItems: 'center', color: 'primary.main', mb: '0.5rem' }}
+    >
+      <Icon sx={{ fontSize: 22 }} />
+      <Typography
+        sx={{
+          fontFamily: serif,
+          fontSize: '1.25rem',
+          fontWeight: 500,
+          lineHeight: 1.3,
+        }}
+      >
+        {formatDates(date)}
+      </Typography>
     </Stack>
   )
 }
