@@ -11,9 +11,9 @@ import { Figure } from 'app/ui/image/figure'
 import { PageSection } from 'app/ui/layout/page-section'
 
 const points = [
-  'volunteer.lodging',
-  'volunteer.travel',
   'volunteer.experience',
+  'volunteer.travel',
+  'volunteer.lodging',
 ] as const
 
 export const Volunteer = () => {
