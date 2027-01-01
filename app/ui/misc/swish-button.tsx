@@ -40,7 +40,6 @@ export const SwishButton = ({ message, sx = [] }: SwishButtonProps) => {
           bgcolor: 'background.paper',
           borderColor: (theme) => alpha(theme.palette.text.primary, 0.23),
           color: 'text.primary',
-          // Phones only: a computer can't open the Swish app
           display: { md: 'none' },
           fontWeight: 600,
           pl: 1,
