@@ -75,6 +75,8 @@ const Action = ({
     </Button>
   )
 
+// Empty status and date rows keep the rows level with the cards beside it, so
+// they only take space from sm up, where cards sit side by side.
 export const EventCard = ({
   action,
   date,
@@ -100,7 +102,11 @@ export const EventCard = ({
       <Stack
         direction="row"
         spacing={1}
-        sx={{ alignItems: 'center', height: '1.25rem' }}
+        sx={{
+          alignItems: 'center',
+          display: { xs: status ? 'flex' : 'none', sm: 'flex' },
+          height: '1.25rem',
+        }}
       >
         {status && (
           <>
@@ -137,6 +143,7 @@ export const EventCard = ({
             fontSize: { xs: '1.75rem', md: '2rem' },
             fontWeight: 500,
             lineHeight: 1.2,
+            display: { xs: date ? 'block' : 'none', sm: 'block' },
             minHeight: { xs: '2.1rem', md: '2.4rem' },
           }}
         >
