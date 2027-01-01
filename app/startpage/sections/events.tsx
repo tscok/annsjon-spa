@@ -68,7 +68,7 @@ export const Events = () => {
                 to: '/volunteer/application',
               }}
               text={t('season.welcome')}
-              title={t('season.closed')}
+              title={t('season.closed.title')}
               variant="featured"
               withDate={withDate}
             />
