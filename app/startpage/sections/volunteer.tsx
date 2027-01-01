@@ -62,7 +62,10 @@ export const Volunteer = () => {
             </Link>
           </Stack>
         </Grid>
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid
+          size={{ xs: 12, md: 6 }}
+          sx={{ display: { xs: 'none', md: 'block' } }}
+        >
           <Figure caption={`${t('credit.photo')}Steve Dahlfors`} disableMargin>
             <Box
               alt={t('volunteer.alt')}
