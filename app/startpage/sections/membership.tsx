@@ -50,7 +50,7 @@ export const Membership = () => {
             direction="row"
             spacing={2.5}
             sx={{
-              alignItems: 'flex-start',
+              alignItems: { md: 'flex-start', lg: 'center' },
               bgcolor: (theme) => alpha(theme.palette.common.white, 0.08),
               borderRadius: 2,
               mb: 3,
