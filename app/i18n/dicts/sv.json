@@ -100,7 +100,7 @@
     "membership.fee": "150 kr",
     "membership.message": "Ange ditt namn och din mejl- eller postadress som meddelande.",
     "membership.per-year": "per år",
-    "membership.swish": "Swisha avgiften till 123\u00a0563\u00a011\u00a022",
+    "membership.swish": "Swisha avgiften till 123-563\u00a011\u00a022",
     "membership.title": "Bli medlem i föreningen",
     "project.cta": "Om projektet",
     "project.great-snipe.body": "Vi inventerar spelplatser och söker efter bon. Tillsammans med forskare från Lunds universitet följer vi också fåglarnas flyttning med GPS- och ljusloggers.",
@@ -159,7 +159,7 @@
     "footer.visit": "Besök & delta",
     "footer.updated": "Senast uppdaterad $1",
     "title": "Ånnsjöns fågelstation",
-    "swish.alt": "QR-kod för att swisha till Ånnsjöns fågelstation, 123 563 11 22",
+    "swish.alt": "QR-kod för att swisha till Ånnsjöns fågelstation, 123-563 11 22",
     "webmaster": "Webbansvarig $1"
   }
 }
