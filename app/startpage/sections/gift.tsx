@@ -1,6 +1,7 @@
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
+import { alpha } from '@mui/material/styles'
 import Typography from '@mui/material/Typography'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { useLanguage } from 'app/i18n/use-language'
@@ -104,9 +105,30 @@ export const Gift = () => {
               />
               <Button
                 href={swishLink}
-                size="small"
-                sx={{ display: { md: 'none' }, fontWeight: 600, mt: 1.5 }}
-                variant="contained"
+                startIcon={
+                  <Box
+                    alt=""
+                    component="img"
+                    src="/images/swish-icon.svg"
+                    sx={{ display: 'block', height: 24, width: 24 }}
+                  />
+                }
+                sx={{
+                  '&:hover': {
+                    bgcolor: 'grey.50',
+                    borderColor: (theme) =>
+                      alpha(theme.palette.text.primary, 0.5),
+                  },
+                  bgcolor: 'background.paper',
+                  borderColor: (theme) =>
+                    alpha(theme.palette.text.primary, 0.23),
+                  color: 'text.primary',
+                  display: { md: 'none' },
+                  fontWeight: 600,
+                  mt: 1.5,
+                  pl: 1,
+                }}
+                variant="outlined"
               >
                 {t('gift.swish-open')}
               </Button>
