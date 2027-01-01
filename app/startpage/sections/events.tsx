@@ -126,11 +126,8 @@ export const Events = () => {
   const [featured, next] = coming
 
   const status = () => {
-    if (isOngoing(featured.date, today))
-      return featured.date.to ? t('season.now') : t('season.today')
-    return coming.length === programme.length
-      ? t('season.first')
-      : t('season.next')
+    if (!isOngoing(featured.date, today)) return t('season.upcoming')
+    return featured.date.to ? t('season.ongoing') : t('season.today')
   }
 
   const month = new Intl.DateTimeFormat(language.dateLocale, {
