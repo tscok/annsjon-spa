@@ -63,7 +63,7 @@ export const Volunteer = () => {
           <Figure
             caption={`${t('credit.photo')}Steve Dahlfors`}
             disableMargin
-            overlayCaption
+            overlayCaption="left"
           >
             <Box
               alt={t('volunteer.alt')}

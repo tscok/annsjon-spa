@@ -1,17 +1,17 @@
 import { PropsWithChildren } from 'react'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
-import { creditStyle } from 'app/ui/image/background-image'
+import { CreditProps, creditStyle } from 'app/ui/image/background-image'
 
 export const Figure = ({
   caption,
   children,
   disableMargin = false,
-  overlayCaption = false,
+  overlayCaption,
 }: PropsWithChildren<{
   caption: string
   disableMargin?: boolean
-  overlayCaption?: boolean
+  overlayCaption?: CreditProps['placement']
 }>) => (
   <Box
     component="figure"
@@ -29,7 +29,7 @@ export const Figure = ({
           ? (theme) => ({
               position: 'absolute',
               bottom: 0,
-              left: 0,
+              [overlayCaption]: 0,
               ...creditStyle(theme),
             })
           : undefined

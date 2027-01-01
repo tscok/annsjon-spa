@@ -2,7 +2,7 @@ import { PropsWithChildren } from 'react'
 import Box from '@mui/material/Box'
 import { alpha, Breakpoint, Theme } from '@mui/material/styles'
 
-type CreditProps = {
+export type CreditProps = {
   content: string
   placement?: 'left' | 'right'
   variant?: 'dark' | 'light'
