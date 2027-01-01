@@ -33,10 +33,6 @@ export const SwishButton = ({ message, sx = [] }: SwishButtonProps) => {
       }
       sx={[
         {
-          '&:hover': {
-            bgcolor: 'grey.50',
-            borderColor: (theme) => alpha(theme.palette.text.primary, 0.5),
-          },
           bgcolor: 'background.paper',
           borderColor: (theme) => alpha(theme.palette.text.primary, 0.23),
           color: 'text.primary',
