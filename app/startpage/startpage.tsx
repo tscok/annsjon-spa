@@ -2,6 +2,7 @@ import {
   Directions,
   Events,
   EventsBanner,
+  Gift,
   Guides,
   Hero,
   Membership,
@@ -18,6 +19,7 @@ export const StartPage = () => (
     <Volunteer />
     <Membership />
     <Guides />
+    <Gift />
     <Directions />
   </>
 )
