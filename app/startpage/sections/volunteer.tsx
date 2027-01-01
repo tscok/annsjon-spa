@@ -60,7 +60,11 @@ export const Volunteer = () => {
           size={{ xs: 12, md: 6 }}
           sx={{ display: { xs: 'none', md: 'block' } }}
         >
-          <Figure caption={`${t('credit.photo')}Steve Dahlfors`} disableMargin>
+          <Figure
+            caption={`${t('credit.photo')}Steve Dahlfors`}
+            disableMargin
+            overlayCaption
+          >
             <Box
               alt={t('volunteer.alt')}
               component="img"
