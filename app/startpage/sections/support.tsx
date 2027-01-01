@@ -50,7 +50,8 @@ export const Support = () => {
               bgcolor: (theme) => alpha(theme.palette.common.white, 0.08),
               borderRadius: 2,
               mb: 3,
-              p: 2,
+              px: 2.5,
+              py: 2,
             }}
             useFlexGap
           >
