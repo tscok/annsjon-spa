@@ -47,6 +47,13 @@ export const events = {
     text: 'event.ringing.text',
     title: 'event.ringing',
   },
+  seasonEnd: {
+    cta: 'event.season-end.cta',
+    date: { from: '2027-09-18', to: '2027-09-19' },
+    href: '/events/season-end',
+    text: 'event.season-end.text',
+    title: 'event.season-end',
+  },
 } satisfies Record<string, EventData>
 
 export const programme: EventData[] = Object.values(events).sort((a, b) =>

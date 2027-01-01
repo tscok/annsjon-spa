@@ -4,6 +4,8 @@ Things to come back to, roughly most valuable first. Remove an item when it's do
 
 ## Pages and SEO
 
+- **Confirm the end-of-season dates.** `seasonEnd` in `app/data/events.ts` has placeholder dates for 2027 (18–19 September, the weekend after ringing ends); the real dates haven't been set.
+
 - **Decide whether to pick the language from browser settings.** First-time visitors to `/` always get Swedish. Using `navigator.language` would help English speakers, but Google's crawler would then be sent from `/` to `/en` and might not index the Swedish start page. If it's added, only do it for real visitors.
 
 ## Dependencies
