@@ -10,23 +10,16 @@ import { useDictionary } from 'app/i18n/use-dictionary'
 import { Figure } from 'app/ui/image/figure'
 import { PageSection } from 'app/ui/layout/page-section'
 
-const points = [
-  'volunteer.lodging',
-  'volunteer.travel',
-  'volunteer.fieldwork',
-] as const
+const points = ['volunteer.lodging', 'volunteer.travel'] as const
 
 export const Volunteer = () => {
   const t = useDictionary('startpage')
-  const tPages = useDictionary('pages')
 
   return (
     <PageSection title={t('volunteer.title')}>
       <Grid container spacing={{ xs: 4, md: 6 }}>
         <Grid size={{ xs: 12, md: 6 }}>
-          <Typography sx={{ color: 'text.secondary' }}>
-            {t('volunteer.body')}
-          </Typography>
+          <Typography>{t('volunteer.body')}</Typography>
           <Stack component="ul" spacing={1.25} sx={{ my: 3, p: 0 }}>
             {points.map((point) => (
               <Stack
@@ -48,6 +41,7 @@ export const Volunteer = () => {
             direction="row"
             spacing={2}
             sx={{ alignItems: 'center', flexWrap: 'wrap' }}
+            useFlexGap
           >
             <Button
               component={LocaleLink}
@@ -57,8 +51,8 @@ export const Volunteer = () => {
             >
               {t('volunteer.apply')}
             </Button>
-            <Link component={LocaleLink} to="/volunteer/information">
-              {tPages('volunteer.information')}
+            <Link component={LocaleLink} to="/volunteer">
+              {t('volunteer.more')}
             </Link>
           </Stack>
         </Grid>
