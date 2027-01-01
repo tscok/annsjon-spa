@@ -1,20 +1,10 @@
 import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
-import { alpha } from '@mui/material/styles'
 import Typography from '@mui/material/Typography'
 import { useDictionary } from 'app/i18n/use-dictionary'
-import { useLanguage } from 'app/i18n/use-language'
 import { PageSection } from 'app/ui/layout/page-section'
+import { SwishButton } from 'app/ui/misc/swish-button'
 import { serif } from 'app/ui/theme/fonts'
-
-const swishLink = `swish://payment?data=${encodeURIComponent(
-  JSON.stringify({
-    version: 1,
-    payee: { value: '1235631122', editable: false },
-    message: { value: 'Gåva', editable: false },
-  }),
-)}`
 
 const cardSx = {
   bgcolor: 'background.paper',
@@ -55,10 +45,6 @@ const Payment = ({
 
 export const Gift = () => {
   const t = useDictionary('startpage')
-  const { language } = useLanguage()
-
-  // Swish and plusgiro only work from Sweden, so English visitors don't get the section
-  if (language.locale !== 'sv') return null
 
   return (
     <PageSection bgColor="light" dense>
@@ -103,35 +89,10 @@ export const Gift = () => {
                 message={t('gift.swish-message')}
                 number={t('gift.swish-number')}
               />
-              <Button
-                href={swishLink}
-                startIcon={
-                  <Box
-                    alt=""
-                    component="img"
-                    src="/images/swish-icon.svg"
-                    sx={{ display: 'block', height: 24, width: 24 }}
-                  />
-                }
-                sx={{
-                  '&:hover': {
-                    bgcolor: 'grey.50',
-                    borderColor: (theme) =>
-                      alpha(theme.palette.text.primary, 0.5),
-                  },
-                  bgcolor: 'background.paper',
-                  borderColor: (theme) =>
-                    alpha(theme.palette.text.primary, 0.23),
-                  color: 'text.primary',
-                  display: { md: 'none' },
-                  fontWeight: 600,
-                  mt: 1.5,
-                  pl: 1,
-                }}
-                variant="outlined"
-              >
-                {t('gift.swish-open')}
-              </Button>
+              <SwishButton
+                message="Gåva"
+                sx={{ display: { md: 'none' }, mt: 1.5 }}
+              />
             </Box>
           </Stack>
           <Box sx={{ ...cardSx, alignItems: 'center', display: 'flex' }}>

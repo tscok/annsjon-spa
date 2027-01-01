@@ -88,7 +88,6 @@
     "gift.swish": "Swish to",
     "gift.swish-message": "Write “Gåva” (gift) as the message",
     "gift.swish-number": "123\u2011563\u00a011\u00a022",
-    "gift.swish-open": "Open Swish",
     "gift.title": "Give a gift",
     "guide.ann": "A trail leads from the railway station to the mires by the lake, with bird towers and a hide along the way. Ruffs display and Arctic Terns nest at Dolparna. Take your time: the whole walk takes just over half a day.",
     "guide.ann.best": "Best in late May, early June",
@@ -170,6 +169,7 @@
     "footer.updated": "Last updated $1",
     "title": "Lake Ånnsjön Bird\u00a0Observatory",
     "swish.alt": "QR code for paying Lake Ånnsjön Bird Observatory by Swish, 123-563 11 22",
+    "swish.open": "Open Swish",
     "webmaster": "Webmaster $1"
   }
 }

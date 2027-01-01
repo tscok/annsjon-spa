@@ -9,17 +9,23 @@ import {
   Projects,
   Volunteer,
 } from './sections'
+import { useLanguage } from 'app/i18n/use-language'
 
-export const StartPage = () => (
-  <>
-    <Hero />
-    <EventsBanner />
-    <Projects />
-    <Events />
-    <Volunteer />
-    <Membership />
-    <Guides />
-    <Gift />
-    <Directions />
-  </>
-)
+export const StartPage = () => {
+  const { language } = useLanguage()
+
+  return (
+    <>
+      <Hero />
+      <EventsBanner />
+      <Projects />
+      <Events />
+      <Volunteer />
+      <Membership />
+      <Guides />
+      {/* Swish and plusgiro only work from Sweden */}
+      {language.locale === 'sv' && <Gift />}
+      <Directions />
+    </>
+  )
+}
