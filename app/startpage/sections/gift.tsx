@@ -89,10 +89,7 @@ export const Gift = () => {
                 message={t('gift.swish-message')}
                 number={t('gift.swish-number')}
               />
-              <SwishButton
-                message="Gåva"
-                sx={{ display: { md: 'none' }, mt: 1.5 }}
-              />
+              <SwishButton message="Gåva" sx={{ mt: 1.5 }} />
             </Box>
           </Stack>
           <Box sx={{ ...cardSx, alignItems: 'center', display: 'flex' }}>
