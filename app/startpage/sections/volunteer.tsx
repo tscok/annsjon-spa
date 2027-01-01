@@ -22,7 +22,7 @@ export const Volunteer = () => {
 
   return (
     <PageSection bgColor="sand" title={t('volunteer.title')}>
-      <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: 'center' }}>
+      <Grid container spacing={{ xs: 4, md: 6 }}>
         <Grid size={{ xs: 12, md: 6 }}>
           <Typography sx={{ color: 'text.secondary' }}>
             {t('volunteer.body')}
@@ -63,7 +63,7 @@ export const Volunteer = () => {
           </Stack>
         </Grid>
         <Grid size={{ xs: 12, md: 6 }}>
-          <Figure caption={`${t('credit.photo')}Steve Dahlfors`}>
+          <Figure caption={`${t('credit.photo')}Steve Dahlfors`} sx={{ my: 0 }}>
             <Box
               alt={t('volunteer.alt')}
               component="img"
