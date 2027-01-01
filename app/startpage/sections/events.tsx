@@ -177,6 +177,7 @@ export const Events = () => {
                 p: { xs: 3, md: 3.5 },
               }}
             >
+              {/* Puts the date on the navy card's date baseline, below its status */}
               <Typography
                 sx={{
                   color: 'primary.main',
@@ -184,6 +185,7 @@ export const Events = () => {
                   fontSize: '1.375rem',
                   fontWeight: 500,
                   lineHeight: 1.3,
+                  mt: { md: '34px' },
                 }}
               >
                 {formatDates(next.date)}
