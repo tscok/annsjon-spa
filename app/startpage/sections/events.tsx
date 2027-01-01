@@ -170,8 +170,9 @@ export const Events = () => {
         {next && (
           <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Card
-              elevation={0}
+              variant="outlined"
               sx={{
+                borderColor: (theme) => alpha(theme.palette.primary.main, 0.3),
                 display: 'flex',
                 flexDirection: 'column',
                 height: '100%',
@@ -186,7 +187,7 @@ export const Events = () => {
                   fontSize: '1.375rem',
                   fontWeight: 500,
                   lineHeight: 1.3,
-                  mt: { md: '34px' },
+                  mt: { md: '33px' },
                 }}
               >
                 {formatDates(next.date)}
