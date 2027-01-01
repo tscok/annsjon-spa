@@ -21,8 +21,6 @@ type Props = {
 
 const outline = (theme: Theme) => alpha(theme.palette.primary.main, 0.3)
 
-// The dashed border is 1px wider than the others, so its padding is 1px less
-// to keep every row at the same height across the cards.
 const frames = {
   featured: {
     bgcolor: 'info.main',
@@ -37,8 +35,8 @@ const frames = {
     p: { xs: 3, md: 3.5 },
   },
   link: {
-    border: (theme: Theme) => `2px dashed ${outline(theme)}`,
-    p: { xs: '23px', md: '27px' },
+    border: (theme: Theme) => `1px solid ${outline(theme)}`,
+    p: { xs: 3, md: 3.5 },
   },
 }
 
@@ -75,8 +73,6 @@ const Action = ({
     </Button>
   )
 
-// Empty status and date rows keep the rows level with the cards beside it, so
-// they only take space from sm up, where cards sit side by side.
 export const EventCard = ({
   action,
   date,
