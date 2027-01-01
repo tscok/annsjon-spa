@@ -8,8 +8,9 @@ import { serif } from 'app/ui/theme/fonts'
 const cardSx = {
   bgcolor: 'background.paper',
   borderRadius: 2,
-  px: 2.5,
-  py: 2,
+  flex: { sm: '1 1 0', lg: 'none' },
+  px: { xs: 2, sm: 2.5 },
+  py: { xs: 1.5, sm: 2 },
 } as const
 
 const Payment = ({
@@ -49,7 +50,7 @@ export const Gift = () => {
       <Stack
         direction={{ xs: 'column', lg: 'row' }}
         spacing={{ xs: 3, lg: 6 }}
-        sx={{ alignItems: { lg: 'center' }, py: 5 }}
+        sx={{ alignItems: { lg: 'center' }, py: { xs: 4, md: 5 } }}
         useFlexGap
       >
         <Box sx={{ flex: '1 1 0' }}>
@@ -60,7 +61,7 @@ export const Gift = () => {
         </Box>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
-          spacing={2}
+          spacing={{ xs: 1.5, sm: 2 }}
           sx={{ alignItems: { sm: 'stretch' } }}
           useFlexGap
         >
