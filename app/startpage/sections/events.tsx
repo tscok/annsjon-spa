@@ -178,12 +178,6 @@ export const Events = () => {
               }}
             >
               <Typography
-                variant="caption"
-                sx={{ ...caps, color: 'text.secondary', fontWeight: 400 }}
-              >
-                {t('season.then')}
-              </Typography>
-              <Typography
                 sx={{
                   color: 'primary.main',
                   fontFamily: serif,
@@ -201,7 +195,7 @@ export const Events = () => {
               >
                 {t(next.title)}
               </Typography>
-              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              <Typography sx={{ color: 'text.secondary' }}>
                 {t(next.text)}
               </Typography>
               <Box sx={{ mt: 'auto', pt: 2 }}>
