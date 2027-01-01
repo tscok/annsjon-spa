@@ -10,7 +10,11 @@ import { useDictionary } from 'app/i18n/use-dictionary'
 import { Figure } from 'app/ui/image/figure'
 import { PageSection } from 'app/ui/layout/page-section'
 
-const points = ['volunteer.lodging', 'volunteer.travel'] as const
+const points = [
+  'volunteer.lodging',
+  'volunteer.travel',
+  'volunteer.experience',
+] as const
 
 export const Volunteer = () => {
   const t = useDictionary('startpage')
