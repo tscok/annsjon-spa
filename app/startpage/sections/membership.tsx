@@ -32,8 +32,15 @@ export const Membership = () => {
         size={{ xs: 12, md: 6 }}
         sx={{ alignItems: 'center', display: 'flex' }}
       >
-        <Box sx={{ maxWidth: 560, px: { xs: 3, md: 7 }, py: { xs: 5, md: 8 } }}>
-          <Typography sx={{ fontSize: { md: '2.25rem' }, mb: 2 }} variant="h2">
+        <Box
+          sx={{
+            maxWidth: 560,
+            pl: { xs: 3, md: 7 },
+            pr: { xs: 3, md: 6 },
+            py: { xs: 5, md: 8 },
+          }}
+        >
+          <Typography sx={{ fontSize: { lg: '2.25rem' }, mb: 2 }} variant="h2">
             {t('membership.title')}
           </Typography>
           <Typography sx={{ mb: 4, opacity: 0.92 }}>
@@ -43,7 +50,7 @@ export const Membership = () => {
             direction="row"
             spacing={2.5}
             sx={{
-              alignItems: 'center',
+              alignItems: { md: 'flex-start', lg: 'center' },
               bgcolor: (theme) => alpha(theme.palette.common.white, 0.08),
               borderRadius: 2,
               mb: 3,
