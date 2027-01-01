@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { getSeason, isHistory, isOngoing } from './dates'
+import { getSeason, isHistory, isOngoing, seasonEvent } from './dates'
 
 const day = { from: '2026-06-06' }
 const range = { from: '2026-06-01', to: '2026-06-15' }
@@ -92,5 +92,17 @@ describe('the season', () => {
     expect(season()).toEqual({ state: 'ongoing', current: openHouse })
     at('2026-06-07T12:00:00+02:00')
     expect(season()).toEqual({ state: 'ongoing', current: survey })
+  })
+
+  test('the event in focus', () => {
+    vi.useFakeTimers()
+    at('2026-04-01T12:00:00+02:00')
+    expect(seasonEvent(season())).toBe(snipe)
+    at('2026-06-04T12:00:00+02:00')
+    expect(seasonEvent(season())).toBe(openHouse)
+    at('2026-06-10T12:00:00+02:00')
+    expect(seasonEvent(season())).toBe(survey)
+    at('2026-10-01T12:00:00+02:00')
+    expect(seasonEvent(season())).toBeUndefined()
   })
 })

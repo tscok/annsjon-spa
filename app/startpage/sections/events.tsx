@@ -5,7 +5,7 @@ import { useToday } from 'app/hooks/use-today'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { useLanguage } from 'app/i18n/use-language'
 import { PageSection } from 'app/ui/layout/page-section'
-import { isHistory, isOngoing } from 'app/utils/dates'
+import { getSeason, isHistory, seasonEvent } from 'app/utils/dates'
 import { EventCard } from 'app/startpage/sections/event-card'
 
 export const Events = () => {
@@ -14,12 +14,16 @@ export const Events = () => {
   const formatDates = useFormatDates()
   const today = useToday()
 
-  const coming = programme.filter((event) => !isHistory(event.date, today))
-  const [featured, next] = coming
+  const season = getSeason(programme, today)
+  const featured = seasonEvent(season)
+  const ongoing = season.state === 'ongoing'
+  const next = programme.find(
+    (event) => event !== featured && !isHistory(event.date, today),
+  )
 
   const status = () => {
-    if (!isOngoing(featured.date, today)) return t('season.upcoming')
-    return featured.date.to ? t('season.ongoing') : t('season.today')
+    if (!ongoing) return t('season.upcoming')
+    return featured?.date.to ? t('season.ongoing') : t('season.today')
   }
 
   const month = new Intl.DateTimeFormat(language.dateLocale, {
@@ -50,7 +54,7 @@ export const Events = () => {
               date={formatDates(featured.date)}
               status={{
                 label: status(),
-                ongoing: isOngoing(featured.date, today),
+                ongoing,
               }}
               text={t(featured.text)}
               title={t(featured.title)}
@@ -84,7 +88,7 @@ export const Events = () => {
         )}
         <Grid size={{ xs: 12, sm: next ? 6 : 12, md: next ? 3 : 7 }}>
           <EventCard
-            action={{ label: t('season.all.link'), to: '/events' }}
+            action={{ label: t('season.programme'), to: '/events' }}
             text={summary}
             title={t('season.all')}
             variant="link"

@@ -1,66 +1,48 @@
-import { ReactNode } from 'react'
 import EventNoteIcon from '@mui/icons-material/EventNote'
 import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { programme, seasonYear } from 'app/data/events'
+import { programme } from 'app/data/events'
 import { LocaleLink } from 'app/i18n/locale-link'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { PageSection } from 'app/ui/layout/page-section'
 import { useFormatDates } from 'app/hooks/use-format-dates'
 import { useToday } from 'app/hooks/use-today'
-import { getSeason } from 'app/utils/dates'
+import { getSeason, seasonEvent } from 'app/utils/dates'
 import { interpolate } from 'app/utils/interpolate'
 
 export const EventsBanner = () => {
   const t = useDictionary('startpage')
   const season = getSeason(programme, useToday())
+  const event = seasonEvent(season)
   const dates = useFormatDates()
 
-  type Key = Parameters<typeof t>[0]
-  const strong = (key: Key) => <strong>{t(key)}</strong>
-
-  const labelled = (label: Key, text: ReactNode) => (
-    <>
-      <strong>{t(label)}:</strong> {text}
-    </>
-  )
-
   const message = () => {
-    switch (season.state) {
-      case 'before':
-        return labelled(
-          'season.upcoming',
-          interpolate(t('season.start'), {
-            $1: seasonYear,
-            $2: dates({ from: season.first.date.from }),
-          }),
-        )
-      case 'soon':
-      case 'between':
-        return labelled(
-          'season.upcoming',
-          `${t(season.next.title)}, ${dates(season.next.date)}`,
-        )
-      case 'ongoing':
-        return labelled(
-          season.current.date.to ? 'season.ongoing' : 'season.today',
-          t(season.current.title),
-        )
-      case 'after':
-        return interpolate(t('season.after'), { $1: strong('season.closed') })
-    }
+    if (!event)
+      return interpolate(t('season.after'), {
+        $1: <strong>{t('season.closed')}</strong>,
+      })
+    if (season.state !== 'ongoing')
+      return (
+        <>
+          <strong>{t('season.upcoming')}:</strong> {t(event.title)},{' '}
+          {dates(event.date)}
+        </>
+      )
+    return (
+      <>
+        <strong>{t(event.date.to ? 'season.ongoing' : 'season.today')}:</strong>{' '}
+        {t(event.title)}
+      </>
+    )
   }
 
   const todaysEvent =
-    season.state === 'ongoing' && !season.current.date.to
-      ? season.current
-      : undefined
+    season.state === 'ongoing' && !event?.date.to ? event : undefined
 
-  const pageLink =
-    season.state === 'after'
-      ? { label: t('season.apply'), to: '/volunteer/application' }
-      : todaysEvent && { label: t(todaysEvent.cta), to: todaysEvent.href }
+  const pageLink = !event
+    ? { label: t('season.apply'), to: '/volunteer/application' }
+    : todaysEvent && { label: t(todaysEvent.cta), to: todaysEvent.href }
 
   const linkSx = { flexShrink: 0, fontWeight: 500, pl: { xs: 4.5, md: 0 } }
 

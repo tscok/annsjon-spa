@@ -60,3 +60,17 @@ export function getSeason<T extends { date: DateRange }>(
   )
   return { state: 'after', last: byEnd[byEnd.length - 1] }
 }
+
+export function seasonEvent<T>(season: Season<T>) {
+  switch (season.state) {
+    case 'before':
+      return season.first
+    case 'soon':
+    case 'between':
+      return season.next
+    case 'ongoing':
+      return season.current
+    case 'after':
+      return undefined
+  }
+}
