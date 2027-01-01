@@ -33,9 +33,6 @@ export const Membership = () => {
         sx={{ alignItems: 'center', display: 'flex' }}
       >
         <Box sx={{ maxWidth: 560, px: { xs: 3, md: 7 }, py: { xs: 5, md: 8 } }}>
-          <Typography component="p" sx={{ mb: 1.5, opacity: 0.8 }} variant="h6">
-            {t('membership.eyebrow')}
-          </Typography>
           <Typography sx={{ fontSize: { md: '2.25rem' }, mb: 2 }} variant="h2">
             {t('membership.title')}
           </Typography>

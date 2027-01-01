@@ -95,9 +95,8 @@
     "hero.tagline": "Vi inventerar och ringmärker fåglar runt Ånnsjön och följer ett sextiotal arter varje år. Sjön är ett Ramsarområde och här upptäcks förändringar i fågellivet tidigt.",
     "hero.title": "Fågelforskning vid fjällkanten",
     "hero.volunteer": "Bli volontär",
-    "membership.body": "Som medlem stödjer du vårt arbete, och avgiften finansierar inköp av nät och ringar samt driften av fågelstationen.",
+    "membership.body": "Som medlem stödjer du vårt arbete och avgiften finansierar inköp av nät och ringar samt driften av fågelstationen. Bor du i Sverige får du också den tryckta årsrapporten på posten.",
     "membership.cta": "Om medlemskap",
-    "membership.eyebrow": "Medlemskap",
     "membership.fee": "150 kr",
     "membership.message": "Ange ditt namn och din mejl- eller postadress som meddelande.",
     "membership.per-year": "per år",
@@ -160,7 +159,7 @@
     "footer.visit": "Besök & delta",
     "footer.updated": "Senast uppdaterad $1",
     "title": "Ånnsjöns fågelstation",
-    "swish.alt": "QR-kod för att swisha till Ånnsjöns fågelstation, 123 563 11 22",
+    "swish.alt": "QR-kod för att swisha till Ånnsjöns fågelstation, 123-563 11 22",
     "webmaster": "Webbansvarig $1"
   }
 }
