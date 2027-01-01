@@ -4,8 +4,8 @@ import {
   EventsBanner,
   Guides,
   Hero,
+  Membership,
   Projects,
-  Support,
   Volunteer,
 } from './sections'
 
@@ -16,7 +16,7 @@ export const StartPage = () => (
     <Projects />
     <Events />
     <Volunteer />
-    <Support />
+    <Membership />
     <Guides />
     <Directions />
   </>
