@@ -1,8 +1,8 @@
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import CheckIcon from '@mui/icons-material/Check'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Grid from '@mui/material/Grid'
-import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { LocaleLink } from 'app/i18n/locale-link'
@@ -55,9 +55,14 @@ export const Volunteer = () => {
             >
               {t('volunteer.apply')}
             </Button>
-            <Link component={LocaleLink} to="/volunteer">
+            <Button
+              component={LocaleLink}
+              endIcon={<ArrowForwardIcon />}
+              sx={{ fontWeight: 600 }}
+              to="/volunteer"
+            >
               {t('volunteer.more')}
-            </Link>
+            </Button>
           </Stack>
         </Grid>
         <Grid
