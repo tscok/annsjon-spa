@@ -23,7 +23,6 @@ export const StartPage = () => {
       <Volunteer />
       <Membership />
       <Guides />
-      {/* Swish and plusgiro only work from Sweden */}
       {language.locale === 'sv' && <Gift />}
       <Directions />
     </>
