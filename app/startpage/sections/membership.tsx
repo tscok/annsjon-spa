@@ -9,7 +9,7 @@ import { useDictionary } from 'app/i18n/use-dictionary'
 import { BackgroundImage } from 'app/ui/image/background-image'
 import { serif } from 'app/ui/theme/fonts'
 
-export const Support = () => {
+export const Membership = () => {
   const t = useDictionary('startpage')
   const tSite = useDictionary('site')
 
@@ -34,13 +34,13 @@ export const Support = () => {
       >
         <Box sx={{ maxWidth: 560, px: { xs: 3, md: 7 }, py: { xs: 5, md: 8 } }}>
           <Typography component="p" sx={{ mb: 1.5, opacity: 0.8 }} variant="h6">
-            {t('support.eyebrow')}
+            {t('membership.eyebrow')}
           </Typography>
           <Typography sx={{ fontSize: { md: '2.25rem' }, mb: 2 }} variant="h2">
-            {t('support.title')}
+            {t('membership.title')}
           </Typography>
           <Typography sx={{ mb: 4, opacity: 0.92 }}>
-            {t('support.body')}
+            {t('membership.body')}
           </Typography>
           <Stack
             direction="row"
@@ -72,21 +72,21 @@ export const Support = () => {
               <Typography
                 sx={{ fontFamily: serif, fontSize: '2rem', lineHeight: 1 }}
               >
-                {t('support.fee')}{' '}
+                {t('membership.fee')}{' '}
                 <Box
                   component="span"
                   sx={{ fontSize: '1.125rem', opacity: 0.75 }}
                 >
-                  {t('support.per-year')}
+                  {t('membership.per-year')}
                 </Box>
               </Typography>
               <Typography sx={{ fontWeight: 700, mt: 1.25 }}>
-                {t('support.swish')}
+                {t('membership.swish')}
               </Typography>
               <Typography
                 sx={{ fontSize: '0.9375rem', mt: 0.5, opacity: 0.85 }}
               >
-                {t('support.message')}
+                {t('membership.message')}
               </Typography>
             </Box>
           </Stack>
@@ -100,7 +100,7 @@ export const Support = () => {
             to="/about/membership"
             variant="outlined"
           >
-            {t('support.cta')}
+            {t('membership.cta')}
           </Button>
         </Box>
       </Grid>
