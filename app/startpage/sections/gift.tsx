@@ -1,9 +1,19 @@
 import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { useDictionary } from 'app/i18n/use-dictionary'
+import { useLanguage } from 'app/i18n/use-language'
 import { PageSection } from 'app/ui/layout/page-section'
 import { serif } from 'app/ui/theme/fonts'
+
+const swishLink = `swish://payment?data=${encodeURIComponent(
+  JSON.stringify({
+    version: 1,
+    payee: { value: '1235631122', editable: false },
+    message: { value: 'Gåva', editable: false },
+  }),
+)}`
 
 const cardSx = {
   bgcolor: 'background.paper',
@@ -44,6 +54,10 @@ const Payment = ({
 
 export const Gift = () => {
   const t = useDictionary('startpage')
+  const { language } = useLanguage()
+
+  // Swish and plusgiro only work from Sweden, so English visitors don't get the section
+  if (language.locale !== 'sv') return null
 
   return (
     <PageSection bgColor="light" dense>
@@ -82,11 +96,21 @@ export const Gift = () => {
                 width: 96,
               }}
             />
-            <Payment
-              label={t('gift.swish')}
-              message={t('gift.swish-message')}
-              number={t('gift.swish-number')}
-            />
+            <Box>
+              <Payment
+                label={t('gift.swish')}
+                message={t('gift.swish-message')}
+                number={t('gift.swish-number')}
+              />
+              <Button
+                href={swishLink}
+                size="small"
+                sx={{ display: { md: 'none' }, fontWeight: 600, mt: 1.5 }}
+                variant="contained"
+              >
+                {t('gift.swish-open')}
+              </Button>
+            </Box>
           </Stack>
           <Box sx={{ ...cardSx, alignItems: 'center', display: 'flex' }}>
             <Payment
