@@ -2,34 +2,43 @@ import { PropsWithChildren } from 'react'
 import Box from '@mui/material/Box'
 import { alpha, Breakpoint, Theme } from '@mui/material/styles'
 
-type CreditProps = {
+export type CreditProps = {
   content: string
   placement?: 'left' | 'right'
   variant?: 'dark' | 'light'
 }
 
-const getCreditStyle = (
-  { content, placement = 'left', variant = 'dark' }: CreditProps,
+export const creditStyle = (
   theme: Theme,
+  variant: CreditProps['variant'] = 'dark',
 ) => {
   const bgColor = variant === 'dark' ? 'black' : 'white'
   const color = variant === 'dark' ? 'white' : 'black'
   return {
-    '&:after': {
-      content: `"${content}"`,
-      display: 'block',
-      position: 'absolute',
-      bottom: 0,
-      left: placement === 'left' && 0,
-      right: placement === 'right' && 0,
-      px: 1,
-      py: 0.5,
-      fontSize: '0.625rem',
-      backgroundColor: alpha(theme.palette.common[bgColor], 0.35),
-      color: theme.palette.common[color],
-    },
+    px: 1,
+    py: 0.5,
+    fontSize: '0.625rem',
+    letterSpacing: 'normal',
+    lineHeight: 1.6,
+    backgroundColor: alpha(theme.palette.common[bgColor], 0.35),
+    color: theme.palette.common[color],
   }
 }
+
+const getCreditStyle = (
+  { content, placement = 'left', variant }: CreditProps,
+  theme: Theme,
+) => ({
+  '&:after': {
+    content: `"${content}"`,
+    display: 'block',
+    position: 'absolute',
+    bottom: 0,
+    left: placement === 'left' && 0,
+    right: placement === 'right' && 0,
+    ...creditStyle(theme, variant),
+  },
+})
 
 export const BackgroundImage = ({
   children,

@@ -1,8 +1,8 @@
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import CheckIcon from '@mui/icons-material/Check'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Grid from '@mui/material/Grid'
-import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { LocaleLink } from 'app/i18n/locale-link'
@@ -11,22 +11,19 @@ import { Figure } from 'app/ui/image/figure'
 import { PageSection } from 'app/ui/layout/page-section'
 
 const points = [
-  'volunteer.lodging',
+  'volunteer.experience',
   'volunteer.travel',
-  'volunteer.fieldwork',
+  'volunteer.lodging',
 ] as const
 
 export const Volunteer = () => {
   const t = useDictionary('startpage')
-  const tPages = useDictionary('pages')
 
   return (
-    <PageSection bgColor="sand" title={t('volunteer.title')}>
-      <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: 'center' }}>
+    <PageSection title={t('volunteer.title')}>
+      <Grid container spacing={{ xs: 4, md: 6 }}>
         <Grid size={{ xs: 12, md: 6 }}>
-          <Typography sx={{ color: 'text.secondary' }}>
-            {t('volunteer.body')}
-          </Typography>
+          <Typography>{t('volunteer.body')}</Typography>
           <Stack component="ul" spacing={1.25} sx={{ my: 3, p: 0 }}>
             {points.map((point) => (
               <Stack
@@ -48,6 +45,7 @@ export const Volunteer = () => {
             direction="row"
             spacing={2}
             sx={{ alignItems: 'center', flexWrap: 'wrap' }}
+            useFlexGap
           >
             <Button
               component={LocaleLink}
@@ -57,13 +55,25 @@ export const Volunteer = () => {
             >
               {t('volunteer.apply')}
             </Button>
-            <Link component={LocaleLink} to="/volunteer/information">
-              {tPages('volunteer.information')}
-            </Link>
+            <Button
+              component={LocaleLink}
+              endIcon={<ArrowForwardIcon />}
+              sx={{ fontWeight: 600 }}
+              to="/volunteer"
+            >
+              {t('volunteer.more')}
+            </Button>
           </Stack>
         </Grid>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Figure caption={`${t('credit.photo')}Steve Dahlfors`}>
+        <Grid
+          size={{ xs: 12, md: 6 }}
+          sx={{ display: { xs: 'none', md: 'block' } }}
+        >
+          <Figure
+            caption={`${t('credit.photo')}Steve Dahlfors`}
+            disableMargin
+            overlayCaption="left"
+          >
             <Box
               alt={t('volunteer.alt')}
               component="img"
