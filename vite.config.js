@@ -5,6 +5,7 @@ import mdx from '@mdx-js/rollup'
 import remarkGfm from 'remark-gfm'
 import { existsSync } from 'fs'
 import path from 'path'
+import { today } from './app/utils/dates.ts'
 
 // Libraries that every page loads go in their own chunks, so a content or
 // code change doesn't make returning visitors download them again. Only
@@ -33,13 +34,11 @@ const vendorChunk = (id, ctx) => {
 }
 
 // Pre-rendered pages show the season as of this day, and hydration renders
-// the same day (app/hooks/use-today.ts). scripts/build.mjs sets BUILD_DAY so
-// the browser and pre-render builds agree even across midnight.
-const buildDay =
-  process.env.BUILD_DAY ??
-  new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' }).format(
-    new Date(),
-  )
+// the same day (app/hooks/use-today.ts). scripts/build.mjs runs the browser
+// and pre-render builds in one process and loads this config for each, so
+// keeping the first day in BUILD_DAY makes them agree even across midnight.
+process.env.BUILD_DAY ??= today()
+const buildDay = process.env.BUILD_DAY
 
 // vite preview serves the pre-rendered pages the way public/.htaccess does:
 // /projects/ringing is dist/html/projects/ringing.html.

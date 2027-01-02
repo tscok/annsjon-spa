@@ -5,7 +5,7 @@ import { useToday } from 'app/hooks/use-today'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { useLanguage } from 'app/i18n/use-language'
 import { PageSection } from 'app/ui/layout/page-section'
-import { getSeason, isHistory, seasonEvent } from 'app/utils/dates'
+import { formatDate, getSeason, isHistory, seasonEvent } from 'app/utils/dates'
 import { EventCard } from 'app/startpage/sections/event-card'
 
 export const Events = () => {
@@ -26,17 +26,15 @@ export const Events = () => {
     return featured?.date.to ? t('season.ongoing') : t('season.today')
   }
 
-  const month = new Intl.DateTimeFormat(language.dateLocale, {
-    month: 'long',
-    timeZone: 'UTC',
-  })
+  const month = (iso: string) =>
+    formatDate(iso, language.dateLocale, { month: 'long' })
   const lastDay = programme
     .map((event) => event.date.to ?? event.date.from)
     .sort()
     .reverse()[0]
   const summary = t('season.all.text')
-    .replace('$1', month.format(new Date(programme[0].date.from)))
-    .replace('$2', month.format(new Date(lastDay)))
+    .replace('$1', month(programme[0].date.from))
+    .replace('$2', month(lastDay))
 
   const withDate = Boolean(featured)
 

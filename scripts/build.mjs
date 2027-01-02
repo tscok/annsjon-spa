@@ -20,11 +20,6 @@ import {
 const origin = 'https://annsjon.org'
 const ssrDir = join(root, 'node_modules/.tmp/ssr')
 
-// One day for both builds, see vite.config.js.
-process.env.BUILD_DAY = new Intl.DateTimeFormat('sv-SE', {
-  timeZone: 'Europe/Stockholm',
-}).format(new Date())
-
 await build()
 await build({
   logLevel: 'warn',

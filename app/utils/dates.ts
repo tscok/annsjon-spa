@@ -1,10 +1,39 @@
-import { DateRange } from 'app/types'
+import type { DateRange } from 'app/types'
 
-// today as YYYY-MM-DD
-export const today = () =>
-  new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' }).format(
-    new Date(),
+const stockholmDay = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Europe/Stockholm',
+})
+
+// today in Stockholm as YYYY-MM-DD
+export const today = () => stockholmDay.format(new Date())
+
+// Dates are YYYY-MM-DD, which Date parses as UTC midnight, so they are
+// formatted in UTC to stay on the same day. Node's ICU puts thin spaces around
+// the dash in English ranges, browsers plain ones, so pre-rendered text would
+// fail to hydrate without the replace.
+const displayFormat = (locale: string, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' })
+
+const plainSpaces = (text: string) => text.replace(/\s/g, ' ')
+
+export const formatDate = (
+  iso: string,
+  locale: string,
+  options: Intl.DateTimeFormatOptions,
+) => plainSpaces(displayFormat(locale, options).format(new Date(iso)))
+
+export const formatDateRange = (
+  { from, to }: DateRange,
+  locale: string,
+  options: Intl.DateTimeFormatOptions,
+) => {
+  const format = displayFormat(locale, options)
+  return plainSpaces(
+    to
+      ? format.formatRange(new Date(from), new Date(to))
+      : format.format(new Date(from)),
   )
+}
 
 export function isHistory(date: DateRange, now = today()) {
   return now > (date.to ?? date.from)
