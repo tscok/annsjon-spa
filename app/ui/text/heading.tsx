@@ -7,7 +7,7 @@ const Heading = ({
   mb,
   ...props
 }: TypographyProps & { mt: string; mb: string }) => (
-  <Typography {...props} sx={{ mt, mb, '&:first-child': { mt: 0 } }} />
+  <Typography {...props} sx={{ mt: 0, mb, '* + &': { mt } }} />
 )
 
 // <title> only takes a single string, so headings can't have inline markup.
