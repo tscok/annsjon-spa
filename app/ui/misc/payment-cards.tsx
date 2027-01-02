@@ -46,7 +46,7 @@ const Card = ({
     direction="row"
     spacing={2.5}
     sx={{
-      alignItems: 'center',
+      alignItems: { xs: 'flex-end', md: 'center' },
       bgcolor: (theme) => alpha(theme.palette.primary.main, 0.05),
       borderRadius: 2,
       flex: { md: grow ? '1 1 auto' : 'none' },
