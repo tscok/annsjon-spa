@@ -1,6 +1,6 @@
 import { Route } from 'app/types'
 
-const isWithin = (pathname: string, path: string) =>
+export const isWithin = (pathname: string, path: string) =>
   path === '/' || pathname === path || pathname.startsWith(`${path}/`)
 
 export function getBreadcrumbs(route: Route, pathname: string) {

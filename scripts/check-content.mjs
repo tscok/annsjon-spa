@@ -1,5 +1,6 @@
 // Fails the build when content is broken: an MDX page missing its other
-// locale, or an internal path that doesn't resolve. It matches patterns in the
+// locale, an MDX page left out of the menu by mistake, or an internal path
+// that doesn't resolve. It matches patterns in the
 // source, so paths built at runtime (template strings) aren't checked.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -8,6 +9,7 @@ import {
   appRoutes,
   isMdxPage,
   locales,
+  mdxPages,
   publicDir,
   root,
 } from './site.mjs'
@@ -29,6 +31,31 @@ for (const file of sourceFiles.filter((file) => file.endsWith('.mdx'))) {
         `${rel(file)}: missing ${other} version ${rel(`${base}-${other}.mdx`)}`,
       )
     }
+  }
+}
+
+// Pages reached only through links, deliberately not in app/data/menu.ts.
+const notInMenu = [
+  /^\/events(\/|$)/,
+  /^\/cookies$/,
+  /^\/projects\/great-snipe\/\d{4}$/,
+  /^\/not-found$/,
+]
+
+const menuFile = join(appDir, 'data', 'menu.ts')
+const menuPaths = new Set(
+  [...readFileSync(menuFile, 'utf8').matchAll(/\bpath: '([^']*)'/g)].map(
+    ([, path]) => path,
+  ),
+)
+for (const page of mdxPages()) {
+  if (
+    !menuPaths.has(page) &&
+    !notInMenu.some((pattern) => pattern.test(page))
+  ) {
+    errors.push(
+      `${page} is not in ${rel(menuFile)}; add it or list it in notInMenu in ${rel(import.meta.filename)}`,
+    )
   }
 }
 
