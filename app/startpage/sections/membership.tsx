@@ -107,6 +107,10 @@ export const Membership = () => {
               component={LocaleLink}
               endIcon={<ArrowForwardIcon />}
               sx={{
+                '&:hover': {
+                  bgcolor: (theme) => alpha(theme.palette.common.white, 0.08),
+                  borderColor: 'common.white',
+                },
                 borderColor: (theme) => alpha(theme.palette.common.white, 0.6),
                 color: 'common.white',
                 fontWeight: 600,
