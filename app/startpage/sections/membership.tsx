@@ -109,14 +109,11 @@ export const Membership = () => {
               sx={{
                 '&:hover': {
                   bgcolor: (theme) => alpha(theme.palette.common.white, 0.08),
-                  borderColor: 'common.white',
                 },
-                borderColor: (theme) => alpha(theme.palette.common.white, 0.6),
                 color: 'common.white',
                 fontWeight: 600,
               }}
               to="/about/membership"
-              variant="outlined"
             >
               {t('membership.cta')}
             </Button>
