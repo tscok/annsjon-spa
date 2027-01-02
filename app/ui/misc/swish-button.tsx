@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
-import { alpha, SxProps, Theme } from '@mui/material/styles'
+import { SxProps, Theme } from '@mui/material/styles'
 import { useDictionary } from 'app/i18n/use-dictionary'
 
 type SwishButtonProps = {
@@ -34,7 +34,6 @@ export const SwishButton = ({ message, sx = [] }: SwishButtonProps) => {
       sx={[
         {
           bgcolor: 'background.paper',
-          borderColor: (theme) => alpha(theme.palette.text.primary, 0.23),
           color: 'text.primary',
           display: { md: 'none' },
         },
