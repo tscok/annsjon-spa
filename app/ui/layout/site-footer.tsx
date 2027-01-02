@@ -28,6 +28,9 @@ const NoWrap = ({ children }: { children: ReactNode }) => (
   </Box>
 )
 
+const street = 'Handöl 563'
+const postcode = '830 15 Duved'
+
 type FooterColumn = {
   title: string
   links: { label: string; to?: string; href?: string }[]
@@ -66,7 +69,7 @@ export const SiteFooter = () => {
           label: tPages('about.membership'),
           to: '/about/membership',
         },
-        { label: 'Facebook', href: 'https://www.facebook.com/Annsjon' },
+        { label: tPages('about.support'), to: '/about/support' },
       ],
     },
   ]
@@ -80,9 +83,28 @@ export const SiteFooter = () => {
       <Box sx={{ color: 'text.secondary', pt: 2 }}>
         <Grid container spacing={4} sx={{ alignItems: 'start' }}>
           <Grid
+            size={{ xs: 12, sm: 3 }}
+            sx={{ display: { xs: 'none', sm: 'block' } }}
+          >
+            <Typography
+              component="h2"
+              sx={{ color: 'text.primary', fontWeight: 700, mb: 1 }}
+            >
+              {t('title')}
+            </Typography>
+            <Stack
+              component="address"
+              spacing={0.5}
+              sx={{ fontStyle: 'normal' }}
+            >
+              <span>{street}</span>
+              <span>{postcode}</span>
+            </Stack>
+          </Grid>
+          <Grid
             aria-label={t('footer.nav')}
             component="nav"
-            size={{ xs: 12, sm: 9 }}
+            size={{ xs: 12, sm: 9, md: 6 }}
           >
             <Grid container spacing={4}>
               {columns.map(({ title, links }) => (
@@ -105,10 +127,12 @@ export const SiteFooter = () => {
             </Grid>
           </Grid>
           <Grid
-            size={{ xs: 12, sm: 3 }}
+            size={{ xs: 12, md: 3 }}
             sx={{
+              alignItems: { xs: 'center', md: 'end' },
               display: 'flex',
-              justifyContent: { xs: 'center', sm: 'end' },
+              flexDirection: 'column',
+              gap: 1,
             }}
           >
             <Avatar
@@ -121,13 +145,34 @@ export const SiteFooter = () => {
             >
               <Image alt="FÅF logotype" src={logotype} />
             </Avatar>
+            <Box
+              component="address"
+              sx={{
+                display: { sm: 'none' },
+                fontStyle: 'normal',
+                textAlign: 'center',
+              }}
+            >
+              <Box
+                component="span"
+                sx={{
+                  color: 'text.primary',
+                  display: 'block',
+                  fontWeight: 700,
+                }}
+              >
+                {t('title')}
+              </Box>
+              {street}, {postcode}
+            </Box>
           </Grid>
         </Grid>
         <Stack
-          direction={{ xs: 'column', md: 'row' }}
+          direction="row"
           sx={{
             borderTop: 1,
             borderTopColor: 'sand.dark',
+            flexWrap: 'wrap',
             gap: 1,
             justifyContent: 'space-between',
             mt: 4,
@@ -135,18 +180,9 @@ export const SiteFooter = () => {
           }}
         >
           <Typography variant="body2">
-            {t('title')} · <NoWrap>Handöl 563, 830 15 Duved</NoWrap> ·{' '}
-            <FooterLink href="mailto:info@annsjon.org">
-              info@annsjon.org
-            </FooterLink>
+            <FooterLink to="/cookies">{t('footer.cookies')}</FooterLink>
           </Typography>
           <Typography variant="body2">
-            <FooterLink to="/cookies">Cookies</FooterLink>
-            {' · '}
-            <FooterLink href="mailto:webmaster@annsjon.org">
-              webmaster@annsjon.org
-            </FooterLink>
-            {' · '}
             <NoWrap>{t('footer.updated').replace('$1', updated)}</NoWrap>
           </Typography>
         </Stack>
