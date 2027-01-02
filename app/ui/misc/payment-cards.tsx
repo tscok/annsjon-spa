@@ -52,7 +52,7 @@ const Card = ({
       flex: { md: grow ? '1 1 auto' : 'none' },
       flexWrap: 'wrap',
       justifyContent: 'space-between',
-      pl: { xs: 1.5, md: 1 },
+      pl: { xs: 1.5, md: qr ? 1 : 2.5 },
       pr: { xs: 2, md: 2.5 },
       py: { xs: 1, md: 1 },
     }}
