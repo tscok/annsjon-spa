@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
-import { routes } from 'app/data/routes'
+import { routes } from 'app/data/menu'
 import { Route } from 'app/types'
+import { isWithin } from 'app/utils/get-breadcrumbs'
 
 type ExpandedRoutes = Record<string, boolean>
 type ToggleExpanded = (route: Route) => void
@@ -9,7 +10,7 @@ const expandedFor = (pathname: string): ExpandedRoutes =>
   Object.fromEntries(
     routes
       .filter((route) => route.children)
-      .map((route) => [route.path, pathname.startsWith(route.path)]),
+      .map((route) => [route.path, isWithin(pathname, route.path)]),
   )
 
 export function useExpandedRoutes(

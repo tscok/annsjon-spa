@@ -1,4 +1,4 @@
-import { routes } from 'app/data/routes'
+import { routes } from 'app/data/menu'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { Route, RouteData } from 'app/types'
 
