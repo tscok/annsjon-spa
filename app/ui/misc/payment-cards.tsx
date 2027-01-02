@@ -44,7 +44,7 @@ const Card = ({
 }) => (
   <Stack
     direction="row"
-    spacing={2.5}
+    spacing={2}
     sx={{
       alignItems: { xs: 'flex-end', md: 'center' },
       bgcolor: (theme) => alpha(theme.palette.primary.main, 0.05),
@@ -52,8 +52,9 @@ const Card = ({
       flex: { md: grow ? '1 1 auto' : 'none' },
       flexWrap: 'wrap',
       justifyContent: 'space-between',
-      px: { xs: 2, md: 2.5 },
-      py: { xs: 1.5, md: 2 },
+      pl: { xs: 1.5, md: 1 },
+      pr: { xs: 2, md: 2.5 },
+      py: { xs: 1, md: 1 },
     }}
     useFlexGap
   >
