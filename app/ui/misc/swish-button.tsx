@@ -37,8 +37,6 @@ export const SwishButton = ({ message, sx = [] }: SwishButtonProps) => {
           borderColor: (theme) => alpha(theme.palette.text.primary, 0.23),
           color: 'text.primary',
           display: { md: 'none' },
-          fontWeight: 600,
-          pl: 1,
         },
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}
