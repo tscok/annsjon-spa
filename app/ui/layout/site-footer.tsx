@@ -28,6 +28,9 @@ const NoWrap = ({ children }: { children: ReactNode }) => (
   </Box>
 )
 
+const street = 'Handöl 563'
+const postcode = '830 15 Duved'
+
 type FooterColumn = {
   title: string
   links: { label: string; to?: string; href?: string }[]
@@ -79,7 +82,10 @@ export const SiteFooter = () => {
     <PageSection bgColor="sand">
       <Box sx={{ color: 'text.secondary', pt: 2 }}>
         <Grid container spacing={4} sx={{ alignItems: 'start' }}>
-          <Grid size={{ xs: 12, sm: 3 }}>
+          <Grid
+            size={{ xs: 12, sm: 3 }}
+            sx={{ display: { xs: 'none', sm: 'block' } }}
+          >
             <Typography
               component="h2"
               sx={{ color: 'text.primary', fontWeight: 700, mb: 1 }}
@@ -91,8 +97,8 @@ export const SiteFooter = () => {
               spacing={0.5}
               sx={{ fontStyle: 'normal' }}
             >
-              <span>Handöl 563</span>
-              <span>830 15 Duved</span>
+              <span>{street}</span>
+              <span>{postcode}</span>
             </Stack>
           </Grid>
           <Grid
@@ -123,8 +129,10 @@ export const SiteFooter = () => {
           <Grid
             size={{ xs: 12, md: 3 }}
             sx={{
+              alignItems: { xs: 'center', md: 'end' },
               display: 'flex',
-              justifyContent: { xs: 'center', md: 'end' },
+              flexDirection: 'column',
+              gap: 1,
             }}
           >
             <Avatar
@@ -137,6 +145,12 @@ export const SiteFooter = () => {
             >
               <Image alt="FÅF logotype" src={logotype} />
             </Avatar>
+            <Box
+              component="address"
+              sx={{ display: { sm: 'none' }, fontStyle: 'normal' }}
+            >
+              {street}, {postcode}
+            </Box>
           </Grid>
         </Grid>
         <Stack
