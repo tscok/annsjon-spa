@@ -73,43 +73,48 @@ export const Membership = () => {
                 width: 112,
               }}
             />
-            <Stack spacing={2} sx={{ alignItems: 'flex-start' }} useFlexGap>
-              <Box>
-                <Typography
-                  sx={{ fontFamily: serif, fontSize: '2rem', lineHeight: 1 }}
+            <Box>
+              <Typography
+                sx={{ fontFamily: serif, fontSize: '2rem', lineHeight: 1 }}
+              >
+                {t('membership.fee')}{' '}
+                <Box
+                  component="span"
+                  sx={{ fontSize: '1.125rem', opacity: 0.75 }}
                 >
-                  {t('membership.fee')}{' '}
-                  <Box
-                    component="span"
-                    sx={{ fontSize: '1.125rem', opacity: 0.75 }}
-                  >
-                    {t('membership.per-year')}
-                  </Box>
-                </Typography>
-                <Typography sx={{ fontWeight: 700, mt: 1.25 }}>
-                  {t('membership.swish')}
-                </Typography>
-                <Typography
-                  sx={{ fontSize: '0.9375rem', mt: 0.5, opacity: 0.85 }}
-                >
-                  {t('membership.message')}
-                </Typography>
-              </Box>
-              <SwishButton />
-            </Stack>
+                  {t('membership.per-year')}
+                </Box>
+              </Typography>
+              <Typography sx={{ fontWeight: 700, mt: 1.25 }}>
+                {t('membership.swish')}
+              </Typography>
+              <Typography
+                sx={{ fontSize: '0.9375rem', mt: 0.5, opacity: 0.85 }}
+              >
+                {t('membership.message')}
+              </Typography>
+            </Box>
           </Stack>
-          <Button
-            component={LocaleLink}
-            sx={{
-              borderColor: (theme) => alpha(theme.palette.common.white, 0.6),
-              color: 'common.white',
-              fontWeight: 600,
-            }}
-            to="/about/membership"
-            variant="outlined"
+          <Stack
+            direction="row"
+            spacing={1.5}
+            sx={{ flexWrap: 'wrap' }}
+            useFlexGap
           >
-            {t('membership.cta')}
-          </Button>
+            <SwishButton />
+            <Button
+              component={LocaleLink}
+              sx={{
+                borderColor: (theme) => alpha(theme.palette.common.white, 0.6),
+                color: 'common.white',
+                fontWeight: 600,
+              }}
+              to="/about/membership"
+              variant="outlined"
+            >
+              {t('membership.cta')}
+            </Button>
+          </Stack>
         </Box>
       </Grid>
     </Grid>
