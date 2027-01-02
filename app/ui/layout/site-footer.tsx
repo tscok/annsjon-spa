@@ -147,8 +147,22 @@ export const SiteFooter = () => {
             </Avatar>
             <Box
               component="address"
-              sx={{ display: { sm: 'none' }, fontStyle: 'normal' }}
+              sx={{
+                display: { sm: 'none' },
+                fontStyle: 'normal',
+                textAlign: 'center',
+              }}
             >
+              <Box
+                component="span"
+                sx={{
+                  color: 'text.primary',
+                  display: 'block',
+                  fontWeight: 700,
+                }}
+              >
+                {t('title')}
+              </Box>
               {street}, {postcode}
             </Box>
           </Grid>
