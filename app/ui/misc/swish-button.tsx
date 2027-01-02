@@ -1,11 +1,9 @@
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
-import { SxProps, Theme } from '@mui/material/styles'
 import { useDictionary } from 'app/i18n/use-dictionary'
 
 type SwishButtonProps = {
   message?: string
-  sx?: SxProps<Theme>
 }
 
 const swishLink = (message?: string) =>
@@ -17,7 +15,7 @@ const swishLink = (message?: string) =>
     }),
   )}`
 
-export const SwishButton = ({ message, sx = [] }: SwishButtonProps) => {
+export const SwishButton = ({ message }: SwishButtonProps) => {
   const t = useDictionary('site')
 
   return (
@@ -31,14 +29,11 @@ export const SwishButton = ({ message, sx = [] }: SwishButtonProps) => {
           sx={{ display: 'block', height: 24, width: 24 }}
         />
       }
-      sx={[
-        {
-          bgcolor: 'background.paper',
-          color: 'text.primary',
-          display: { md: 'none' },
-        },
-        ...(Array.isArray(sx) ? sx : [sx]),
-      ]}
+      sx={{
+        bgcolor: 'background.paper',
+        color: 'text.primary',
+        display: { md: 'none' },
+      }}
       variant="outlined"
     >
       {t('swish.open')}

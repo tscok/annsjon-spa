@@ -1,3 +1,4 @@
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Grid from '@mui/material/Grid'
@@ -7,6 +8,7 @@ import Typography from '@mui/material/Typography'
 import { LocaleLink } from 'app/i18n/locale-link'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { BackgroundImage } from 'app/ui/image/background-image'
+import { SwishButton } from 'app/ui/misc/swish-button'
 import { serif } from 'app/ui/theme/fonts'
 
 export const Membership = () => {
@@ -94,18 +96,28 @@ export const Membership = () => {
               </Typography>
             </Box>
           </Stack>
-          <Button
-            component={LocaleLink}
-            sx={{
-              borderColor: (theme) => alpha(theme.palette.common.white, 0.6),
-              color: 'common.white',
-              fontWeight: 600,
-            }}
-            to="/about/membership"
-            variant="outlined"
+          <Stack
+            direction="row"
+            spacing={1.5}
+            sx={{ flexWrap: 'wrap' }}
+            useFlexGap
           >
-            {t('membership.cta')}
-          </Button>
+            <SwishButton />
+            <Button
+              component={LocaleLink}
+              endIcon={<ArrowForwardIcon />}
+              sx={{
+                '&:hover': {
+                  bgcolor: (theme) => alpha(theme.palette.common.white, 0.08),
+                },
+                color: 'common.white',
+                fontWeight: 600,
+              }}
+              to="/about/membership"
+            >
+              {t('membership.cta')}
+            </Button>
+          </Stack>
         </Box>
       </Grid>
     </Grid>
