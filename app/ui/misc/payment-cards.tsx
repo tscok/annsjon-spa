@@ -6,10 +6,9 @@ import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 import { alpha } from '@mui/material/styles'
 import CopyAllIcon from '@mui/icons-material/CopyAll'
-import LaunchIcon from '@mui/icons-material/Launch'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { serif } from 'app/ui/theme/fonts'
-import { swishLink } from './swish-button'
+import { SwishButton } from './swish-button'
 
 const swishNumber = '123\u2011563\u00a011\u00a022'
 const plusgiroNumber = '85\u00a045\u00a051\u20119'
@@ -31,11 +30,13 @@ const numberButtonSx = {
 } as const
 
 const Card = ({
+  action,
   children,
   grow,
   label,
   qr,
 }: {
+  action?: ReactNode
   children: ReactNode
   grow?: boolean
   label: string
@@ -49,6 +50,8 @@ const Card = ({
       bgcolor: (theme) => alpha(theme.palette.primary.main, 0.05),
       borderRadius: 2,
       flex: { md: grow ? '1 1 auto' : 'none' },
+      flexWrap: 'wrap',
+      justifyContent: 'space-between',
       px: { xs: 2, md: 2.5 },
       py: { xs: 1.5, md: 2 },
     }}
@@ -61,6 +64,7 @@ const Card = ({
       </Typography>
       {children}
     </Box>
+    {action}
   </Stack>
 )
 
@@ -112,6 +116,7 @@ export const PaymentCards = () => {
       useFlexGap
     >
       <Card
+        action={<SwishButton />}
         label={t('payment.swish')}
         qr={
           <Box
@@ -127,16 +132,7 @@ export const PaymentCards = () => {
           />
         }
       >
-        <Button
-          endIcon={<LaunchIcon />}
-          href={swishLink()}
-          sx={{ ...numberButtonSx, display: { md: 'none' } }}
-        >
-          {swishNumber}
-        </Button>
-        <Typography sx={{ ...numberSx, display: { xs: 'none', md: 'block' } }}>
-          {swishNumber}
-        </Typography>
+        <Typography sx={numberSx}>{swishNumber}</Typography>
       </Card>
       <Card grow label={t('payment.plusgiro')}>
         <CopyNumber />
