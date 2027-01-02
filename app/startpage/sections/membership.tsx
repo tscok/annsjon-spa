@@ -1,3 +1,4 @@
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Grid from '@mui/material/Grid'
@@ -104,6 +105,7 @@ export const Membership = () => {
             <SwishButton />
             <Button
               component={LocaleLink}
+              endIcon={<ArrowForwardIcon />}
               sx={{
                 borderColor: (theme) => alpha(theme.palette.common.white, 0.6),
                 color: 'common.white',
