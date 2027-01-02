@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useRef, useState } from 'react'
 import { LocaleLink } from 'app/i18n/locale-link'
 import Box from '@mui/material/Box'
 import Collapse from '@mui/material/Collapse'
@@ -28,16 +28,27 @@ export const MobileNav = ({
 }) => {
   const [expanded, toggleExpanded] = useExpandedRoutes(pathname)
   const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
 
   return (
     <>
       <IconButton
         aria-label="open navigation menu"
+        ref={menuButton}
         onClick={() => setOpen(true)}
       >
         <MenuIcon />
       </IconButton>
-      <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
+      {/* MUI restores focus before it removes aria-hidden from #root, which the browser blocks */}
+      <Drawer
+        anchor="right"
+        disableRestoreFocus
+        open={open}
+        onClose={() => setOpen(false)}
+        slotProps={{
+          transition: { onExited: () => menuButton.current?.focus() },
+        }}
+      >
         <Box sx={{ width: 300 }}>
           <List component="nav">
             {routes.map((route) => (
