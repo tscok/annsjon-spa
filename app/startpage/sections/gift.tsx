@@ -83,14 +83,14 @@ export const Gift = () => {
                 width: 96,
               }}
             />
-            <Box>
+            <Stack spacing={1.5} sx={{ alignItems: 'flex-start' }} useFlexGap>
               <Payment
                 label={t('gift.swish')}
                 message={t('gift.swish-message')}
                 number={t('gift.swish-number')}
               />
-              <SwishButton message="Gåva" sx={{ mt: 1.5 }} />
-            </Box>
+              <SwishButton message="Gåva" />
+            </Stack>
           </Stack>
           <Box sx={{ ...cardSx, alignItems: 'center', display: 'flex' }}>
             <Payment

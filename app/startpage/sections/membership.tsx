@@ -7,6 +7,7 @@ import Typography from '@mui/material/Typography'
 import { LocaleLink } from 'app/i18n/locale-link'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { BackgroundImage } from 'app/ui/image/background-image'
+import { SwishButton } from 'app/ui/misc/swish-button'
 import { serif } from 'app/ui/theme/fonts'
 
 export const Membership = () => {
@@ -72,27 +73,30 @@ export const Membership = () => {
                 width: 112,
               }}
             />
-            <Box>
-              <Typography
-                sx={{ fontFamily: serif, fontSize: '2rem', lineHeight: 1 }}
-              >
-                {t('membership.fee')}{' '}
-                <Box
-                  component="span"
-                  sx={{ fontSize: '1.125rem', opacity: 0.75 }}
+            <Stack spacing={2} sx={{ alignItems: 'flex-start' }} useFlexGap>
+              <Box>
+                <Typography
+                  sx={{ fontFamily: serif, fontSize: '2rem', lineHeight: 1 }}
                 >
-                  {t('membership.per-year')}
-                </Box>
-              </Typography>
-              <Typography sx={{ fontWeight: 700, mt: 1.25 }}>
-                {t('membership.swish')}
-              </Typography>
-              <Typography
-                sx={{ fontSize: '0.9375rem', mt: 0.5, opacity: 0.85 }}
-              >
-                {t('membership.message')}
-              </Typography>
-            </Box>
+                  {t('membership.fee')}{' '}
+                  <Box
+                    component="span"
+                    sx={{ fontSize: '1.125rem', opacity: 0.75 }}
+                  >
+                    {t('membership.per-year')}
+                  </Box>
+                </Typography>
+                <Typography sx={{ fontWeight: 700, mt: 1.25 }}>
+                  {t('membership.swish')}
+                </Typography>
+                <Typography
+                  sx={{ fontSize: '0.9375rem', mt: 0.5, opacity: 0.85 }}
+                >
+                  {t('membership.message')}
+                </Typography>
+              </Box>
+              <SwishButton />
+            </Stack>
           </Stack>
           <Button
             component={LocaleLink}
