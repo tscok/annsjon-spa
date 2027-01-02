@@ -6,7 +6,7 @@ type SwishButtonProps = {
   message?: string
 }
 
-const swishLink = (message?: string) =>
+export const swishLink = (message?: string) =>
   `swish://payment?data=${encodeURIComponent(
     JSON.stringify({
       version: 1,
