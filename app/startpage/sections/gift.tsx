@@ -30,14 +30,14 @@ export const Gift = () => {
         >
           <PaymentCard
             action={<SwishButton message="Gåva" />}
-            message={t('gift.swish-message')}
+            message={t('gift.message')}
             method="swish"
             paper
             qr={{ alt: t('gift.qr-alt'), src: '/images/swish-qr-gift.png' }}
           />
           <PaymentCard
             grow
-            message={t('gift.plusgiro-message')}
+            message={t('gift.message')}
             method="plusgiro"
             paper
           />
