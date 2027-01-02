@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { getSeason, isHistory, isOngoing, seasonEvent } from './dates'
+import {
+  formatDate,
+  formatDateRange,
+  getSeason,
+  isHistory,
+  isOngoing,
+  seasonEvent,
+} from './dates'
 
 const day = { from: '2026-06-06' }
 const range = { from: '2026-06-01', to: '2026-06-15' }
@@ -104,5 +111,20 @@ describe('the season', () => {
     expect(seasonEvent(season())).toBe(survey)
     at('2026-10-01T12:00:00+02:00')
     expect(seasonEvent(season())).toBeUndefined()
+  })
+})
+
+describe('formatting', () => {
+  const dayMonth = { day: 'numeric', month: 'long' } as const
+
+  test('a day keeps its date in any time zone', () => {
+    expect(formatDate('2026-06-06', 'sv-SE', dayMonth)).toBe('6 juni')
+    expect(formatDate('2026-06-06', 'en-GB', { month: 'long' })).toBe('June')
+  })
+
+  test('ranges use plain spaces', () => {
+    expect(formatDateRange(range, 'en-GB', dayMonth)).toBe('1 – 15 June')
+    expect(formatDateRange(range, 'sv-SE', dayMonth)).toBe('1–15 juni')
+    expect(formatDateRange(day, 'sv-SE', dayMonth)).toBe('6 juni')
   })
 })

@@ -9,6 +9,7 @@ import logotype from 'app/assets/faf_logo.svg'
 import { LocaleLink } from 'app/i18n/locale-link'
 import { useDictionary } from 'app/i18n/use-dictionary'
 import { useLanguage } from 'app/i18n/use-language'
+import { formatDate } from 'app/utils/dates'
 import { Image } from '../image/image'
 import { PageSection } from './page-section'
 
@@ -70,10 +71,9 @@ export const SiteFooter = () => {
     },
   ]
 
-  const updated = new Intl.DateTimeFormat(language.dateLocale, {
+  const updated = formatDate(__BUILD_DAY__, language.dateLocale, {
     dateStyle: 'medium',
-    timeZone: 'UTC',
-  }).format(new Date(__BUILD_DAY__))
+  })
 
   return (
     <PageSection bgColor="sand">
